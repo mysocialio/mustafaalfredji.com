@@ -12,7 +12,8 @@ layout, or feature names — those live in `src/features/*`.
 | `tokens.css` | Raw palette plus semantic aliases for color, surface, text, border, gradient, elevation, radius, spacing, typography, layout width, z-index, and motion. |
 | `base.css` | Reset, rendering defaults, selection, focus-visible, media defaults, reduced-motion handling. |
 | `utilities.css` | Reusable primitives: layout, cards, buttons, inputs, badges, entrance motion. |
-| `index.css` | Single import point for the three files above. |
+| `prose.css` | Long-form article typography (`.ma-rich`), applied to rendered markdown. |
+| `index.css` | Single import point for the files above. |
 
 ## How styles reach the page
 
@@ -69,6 +70,8 @@ equivalents are interchangeable: `text-ma-muted`, `bg-ma-sand`,
 - `.ma-button`, `.ma-button--primary`, `.ma-button--ghost` — actions with press depth.
 - `.ma-input` — accessible form field.
 - `.ma-motion-settle`, `.ma-motion-settle-delayed` — restrained entrance motion.
+- `.ma-rich` — article prose wrapper for rendered markdown; `.ma-not-rich` is
+  the escape hatch for custom MDX components that style themselves.
 
 Prefer the typed Astro wrappers in `src/components/ui/` over writing these
 class names by hand; they exist so prop-level intent survives refactors.

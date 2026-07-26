@@ -1,0 +1,13 @@
+---
+import { BLOG_HUBS } from '@/consts/hubs';
+import type { BlogHub } from '@/consts/hubs';
+import HubPage from '@/features/blog/pages/HubPage.astro';
+
+export function getStaticPaths() {
+  return BLOG_HUBS.map(hub => ({ params: { hub } }));
+}
+
+const hub = Astro.params.hub as BlogHub;
+---
+
+<HubPage hub={hub} />

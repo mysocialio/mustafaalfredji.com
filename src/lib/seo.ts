@@ -23,11 +23,17 @@ export function absoluteUrl(pathOrUrl: string, origin: string = SITE.url): strin
   return new URL(pathOrUrl, `${origin}/`).href;
 }
 
-/** Strip the trailing slash from a canonical URL, except for the root path. */
+/**
+ * Canonical URL for a pathname. The static build emits directory-format
+ * pages (`/blog/foo/index.html`), and the sitemap lists them with trailing
+ * slashes — so canonicals are normalized *to* a trailing slash, except for
+ * file routes like `/rss.xml`.
+ */
 export function canonicalUrl(pathname: string, origin: string = SITE.url): string {
   const url = new URL(pathname, `${origin}/`);
-  if (url.pathname !== '/' && url.pathname.endsWith('/')) {
-    url.pathname = url.pathname.replace(/\/+$/, '');
+  const isFile = /\.[a-z0-9]+$/i.test(url.pathname);
+  if (!isFile && !url.pathname.endsWith('/')) {
+    url.pathname = `${url.pathname}/`;
   }
   return url.href;
 }
@@ -42,5 +48,87 @@ export function personSchema(origin: string = SITE.url): Record<string, unknown>
     jobTitle: SITE.jobTitle,
     description: SITE.description,
     ...(SITE.sameAs.length > 0 ? { sameAs: [...SITE.sameAs] } : {}),
+  };
+}
+
+/** `Person` reference used as author/publisher inside other nodes. */
+function personRef(origin: string): Record<string, unknown> {
+  return {
+    '@type': 'Person',
+    name: SITE.name,
+    url: `${origin}/`,
+  };
+}
+
+/** schema.org `BlogPosting` node for an article page. */
+export function blogPostingSchema(input: {
+  title: string;
+  description: string;
+  /** Absolute canonical URL of the post. */
+  url: string;
+  /** Absolute URL of the hero image, if any. */
+  imageUrl?: string;
+  datePublished: Date;
+  dateModified?: Date;
+  origin?: string;
+}): Record<string, unknown> {
+  const origin = input.origin ?? SITE.url;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: input.title,
+    description: input.description,
+    url: input.url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
+    ...(input.imageUrl ? { image: input.imageUrl } : {}),
+    datePublished: input.datePublished.toISOString(),
+    dateModified: (input.dateModified ?? input.datePublished).toISOString(),
+    author: personRef(origin),
+    publisher: personRef(origin),
+  };
+}
+
+/** schema.org `BreadcrumbList` node. Items are ordered root-first. */
+export function breadcrumbSchema(
+  items: ReadonlyArray<{ name: string; url: string }>,
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/** schema.org `FAQPage` node, built from `quickAnswers` frontmatter. */
+export function faqSchema(
+  questions: ReadonlyArray<{ question: string; answer: string }>,
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: questions.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+}
+
+/** schema.org `HowTo` node. Steps are plain-text, in order. */
+export function howToSchema(name: string, steps: readonly string[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    step: steps.map((text, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      text,
+    })),
   };
 }

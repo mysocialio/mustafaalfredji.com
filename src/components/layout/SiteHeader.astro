@@ -1,0 +1,31 @@
+---
+/** Site-wide top chrome: monogram home link plus primary nav. */
+import Container from '@/components/ui/Container.astro';
+import { SITE } from '@/lib/site';
+
+const { pathname } = Astro.url;
+const onBlog = pathname.startsWith('/blog');
+---
+
+<header class="border-b border-ma-line">
+  <Container class="flex h-[var(--ma-nav-height)] items-center justify-between">
+    <a
+      href="/"
+      class="font-serif text-xl text-ma-text no-underline transition-colors hover:text-ma-highlight"
+    >
+      {SITE.name}
+    </a>
+    <nav class="flex items-center gap-6 text-sm font-medium">
+      <a
+        href="/blog/"
+        class:list={[
+          'no-underline transition-colors hover:text-ma-text',
+          onBlog ? 'text-ma-text' : 'text-ma-muted',
+        ]}
+        aria-current={onBlog ? 'page' : undefined}
+      >
+        Blog
+      </a>
+    </nav>
+  </Container>
+</header>

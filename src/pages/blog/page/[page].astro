@@ -1,0 +1,17 @@
+---
+import BlogIndexPage from '@/features/blog/pages/BlogIndexPage.astro';
+import { getPublishedPosts, paginatePosts } from '@/features/blog/lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const { totalPages } = paginatePosts(posts, 1);
+  // Page 1 is /blog/ itself; deeper pages start at 2.
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => ({
+    params: { page: String(index + 2) },
+  }));
+}
+
+const page = Number(Astro.params.page);
+---
+
+<BlogIndexPage page={page} />

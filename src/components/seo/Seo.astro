@@ -15,8 +15,8 @@ type Props = {
   image?: string | null;
   type?: 'website' | 'article';
   noindex?: boolean;
-  /** JSON-LD node to embed, built by the helpers in `@/lib/seo`. */
-  schema?: Record<string, unknown> | null;
+  /** JSON-LD node(s) to embed, built by the helpers in `@/lib/seo`. */
+  schema?: Record<string, unknown> | Array<Record<string, unknown>> | null;
 };
 
 const {
@@ -27,6 +27,8 @@ const {
   noindex = false,
   schema = null,
 } = Astro.props;
+
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
 const origin = Astro.site?.origin ?? SITE.url;
 const canonical = canonicalUrl(Astro.url.pathname, origin);
@@ -53,4 +55,4 @@ const shareImage = image ? absoluteUrl(image, origin) : null;
 <meta name="twitter:description" content={description} />
 {shareImage && <meta name="twitter:image" content={shareImage} />}
 
-{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+{schemas.map(node => <script is:inline type="application/ld+json" set:html={JSON.stringify(node)} />)}

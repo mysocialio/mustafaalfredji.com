@@ -14,7 +14,7 @@ type Props = {
   image?: string | null;
   type?: 'website' | 'article';
   noindex?: boolean;
-  schema?: Record<string, unknown> | null;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>> | null;
   bodyClass?: string;
 };
 

@@ -1,0 +1,70 @@
+---
+/**
+ * On-this-page navigation built from the headings Astro extracts when
+ * rendering MDX. Highlights the section in view via IntersectionObserver.
+ */
+import type { MarkdownHeading } from 'astro';
+
+type Props = {
+  headings: MarkdownHeading[];
+};
+
+const { headings } = Astro.props;
+const items = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+  items.length >= 2 && (
+    <nav aria-label="On this page" class="flex flex-col gap-3" data-toc>
+      <p class="ma-kicker m-0">On this page</p>
+      <ul class="m-0 flex list-none flex-col gap-2 p-0 text-sm">
+        {items.map(item => (
+          <li class:list={[item.depth === 3 && 'pl-4']}>
+            <a
+              href={`#${item.slug}`}
+              data-toc-link={item.slug}
+              class="text-ma-muted no-underline transition-colors hover:text-ma-text aria-[current=true]:text-ma-highlight"
+            >
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  function initToc() {
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+    if (links.length === 0) return;
+
+    const bySlug = new Map<string, HTMLAnchorElement>();
+    for (const link of links) {
+      const slug = link.dataset.tocLink;
+      if (slug) bySlug.set(slug, link);
+    }
+
+    const setCurrent = (slug: string) => {
+      for (const [key, link] of bySlug) {
+        link.setAttribute('aria-current', key === slug ? 'true' : 'false');
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px' },
+    );
+
+    for (const slug of bySlug.keys()) {
+      const heading = document.getElementById(slug);
+      if (heading) observer.observe(heading);
+    }
+  }
+
+  initToc();
+</script>

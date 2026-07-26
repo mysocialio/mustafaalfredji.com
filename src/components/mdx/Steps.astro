@@ -1,0 +1,92 @@
+---
+/**
+ * Numbered step list for MDX. Children are plain `<li>` elements:
+ *
+ *   <Steps schema="How to do the thing">
+ *     <li>First step…</li>
+ *   </Steps>
+ *
+ * When `schema` is set, the steps are also emitted as `HowTo` JSON-LD so
+ * answer engines can lift the procedure. The schema text is derived from the
+ * same rendered markup — single source, no drift.
+ */
+import { howToSchema } from '@/lib/seo';
+
+type Props = {
+  /** HowTo name, e.g. "How to deploy a static Worker". Omit to skip JSON-LD. */
+  schema?: string;
+};
+
+const { schema } = Astro.props;
+
+const html = await Astro.slots.render('default');
+
+const stepTexts = schema
+  ? [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
+      .map(match =>
+        (match[1] ?? '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+          .replace(/\s+/g, ' ')
+          .trim(),
+      )
+      .filter(text => text.length > 0)
+  : [];
+
+const jsonLd = schema && stepTexts.length > 0 ? howToSchema(schema, stepTexts) : null;
+---
+
+<ol class="ma-steps" set:html={html} />
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+<style>
+  .ma-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ma-step;
+  }
+
+  .ma-steps :global(> li) {
+    position: relative;
+    padding-inline-start: var(--ma-space-12);
+    padding-block-end: var(--ma-space-6);
+    counter-increment: ma-step;
+  }
+
+  .ma-steps :global(> li + li) {
+    margin-block-start: 0;
+  }
+
+  .ma-steps :global(> li:not(:last-child))::after {
+    content: '';
+    position: absolute;
+    inset-block: 34px 4px;
+    inset-inline-start: 15px;
+    width: 1px;
+    background: var(--ma-border-strong);
+  }
+
+  .ma-steps :global(> li)::before {
+    content: counter(ma-step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--ma-border-strong);
+    border-radius: var(--ma-radius-pill);
+    background: var(--ma-surface-solid);
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: 600;
+    line-height: 1;
+  }
+</style>

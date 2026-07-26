@@ -1,0 +1,60 @@
+---
+/** The blog index (and its deeper pages): hub nav, post grid, pagination. */
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import HubNav from '@/features/blog/components/HubNav.astro';
+import Pagination from '@/features/blog/components/Pagination.astro';
+import PostCard from '@/features/blog/components/PostCard.astro';
+import { getPublishedPosts, paginatePosts } from '@/features/blog/lib/content';
+import { blogPath } from '@/features/blog/lib/paths';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema, canonicalUrl } from '@/lib/seo';
+
+type Props = {
+  page?: number;
+};
+
+const { page = 1 } = Astro.props;
+
+const allPosts = await getPublishedPosts();
+const { posts, page: currentPage, totalPages } = paginatePosts(allPosts, page);
+
+const origin = Astro.site?.origin;
+const title = currentPage > 1 ? `Blog — Page ${currentPage}` : 'Blog';
+const description =
+  'Writing on building products, AI engineering, and what running a company actually teaches you.';
+
+const schema = breadcrumbSchema([
+  { name: 'Home', url: canonicalUrl('/', origin) },
+  { name: 'Blog', url: canonicalUrl(blogPath.index(), origin) },
+]);
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <SiteHeader />
+
+  <main class="py-12 md:py-16">
+    <Container class="flex flex-col gap-10">
+      <header class="flex flex-col gap-4">
+        <h1
+          class="m-0 font-serif text-4xl leading-[var(--ma-line-tight)] tracking-[var(--ma-tracking-tight)] md:text-5xl"
+        >
+          Blog
+        </h1>
+        <p class="m-0 max-w-[var(--ma-prose-max)] text-lg leading-relaxed text-ma-muted">
+          {description}
+        </p>
+        <HubNav />
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {posts.map((post, index) => <PostCard post={post} priority={index < 2} />)}
+      </div>
+
+      <Pagination page={currentPage} totalPages={totalPages} />
+    </Container>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

@@ -49,4 +49,9 @@ lets components stay purely structural.
 | Feature | Route |
 | :--- | :--- |
 | `home` | `/` |
+| `blog` | `/blog/`, `/blog/{slug}/`, `/blog/hub/{hub}/`, `/blog/page/{n}/` |
 | `not-found` | `/404` |
+
+Blog *content* lives in `src/content/blog/`, not under the feature folder. The
+feature owns queries, related-post scoring, reading time, and the page
+templates that render that content.

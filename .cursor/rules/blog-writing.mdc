@@ -1,0 +1,96 @@
+---
+description: Blog post writing and internal linking rules for AI agents
+globs: src/content/blog/**/*.mdx
+alwaysApply: false
+---
+
+# Blog Post Writing Rules
+
+When creating or editing blog posts in `src/content/blog/`, follow these instructions precisely.
+
+## 1. Read the Blog Registry
+
+Before writing any blog content, read `.cursor/blog-registry.txt`.
+
+If the file does not exist, run `npm run blog:registry` to generate it.
+
+**Format:** Each line is pipe-delimited: `slug | title | hubs | intent`
+- Hubs are comma-separated; `-` means none
+- URL pattern: `/blog/{slug}/`
+- Hub pages: `/blog/hub/{hub-slug}/`
+
+Use this registry to create accurate in-body internal links to related posts.
+
+## 2. Internal Linking Rules
+
+Every blog post MUST contain at least 1–2 internal links to other blog posts or hub pages within the body text. Aim for 2–4 once the archive has grown past a handful of posts.
+
+**Link format:**
+```markdown
+[descriptive anchor text](/blog/{slug}/)
+```
+
+**How to choose which posts to link:**
+1. Prefer posts that share the same `hubs` as the post you are writing
+2. Use the `hubs` and `intent` fields from the registry to find relevant matches
+3. Vary the linked posts — do not link the same post twice
+4. Also link to hub pillar pages (`/blog/hub/{hub-slug}/`) where it fits naturally
+
+**Anchor text rules:**
+- Use natural, descriptive anchor text that tells the reader what they will find
+- NEVER use "click here", "this post", or "read more" as anchor text
+- Good: `[how this site talks to LLMs](/blog/how-this-site-talks-to-llms/)`
+- Bad: `[click here](/blog/how-this-site-talks-to-llms/)`
+
+**Placement:**
+- Distribute links naturally throughout the body, not clustered in one section
+- Link within the first 300 words when possible
+- Never put internal links inside Quick Answers (the frontmatter `quickAnswers` field)
+
+## 3. Frontmatter
+
+Follow the schema in `src/content.config.ts`. Copy-paste this template:
+
+```yaml
+---
+title: ''
+description: ''
+pubDate: 'YYYY-MM-DDT00:00:00.000Z'
+# updatedDate: 'YYYY-MM-DDT00:00:00.000Z'
+heroImage: './hero.svg'
+heroAlt: ''
+hubs:
+  - engineering-craft
+intent: essay
+# quickAnswers:
+#   - question: ''
+#     answer: ''
+draft: false
+---
+```
+
+**Field rules:**
+- `title`: ≤ 70 characters, specific, no trailing period
+- `description`: 50–160 characters; this is the meta description and Open Graph copy
+- `hubs`: at least one value from `src/consts/hubs.ts` (required)
+- `intent`: one of `essay`, `tutorial`, `note`, `announcement` (default `essay`)
+- `heroImage`: colocated next to the post (`./hero.svg` or `./hero.png`)
+- `heroAlt`: required, describe the image; never empty
+- `quickAnswers`: optional, max 5; each pair renders as a visible FAQ *and* FAQPage JSON-LD
+- `draft: true` keeps the post out of production builds and the registry
+
+## 4. Post structure
+
+Posts live at `src/content/blog/{slug}/index.mdx` with the hero image beside them. The folder name *is* the slug.
+
+Recommended shape for longer posts:
+1. Opening paragraph that states the claim (no heading above it)
+2. 2–5 `##` sections with short paragraphs
+3. Use MDX components where they earn it: `<Callout>`, `<Steps schema="…">`, `<StatGrid>`, `<Figure>`
+4. Close with a forward link to a related post or hub
+
+## 5. After writing
+
+1. Run `npm run blog:registry` so the catalog stays current
+2. Run `npm run validate` — the build will refuse a post with broken links or missing frontmatter
+3. Preview with `npm run dev` at `/blog/{slug}/`

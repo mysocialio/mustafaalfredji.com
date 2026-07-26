@@ -1,0 +1,136 @@
+---
+/**
+ * Article shell for blog posts. Extends BaseLayout with the article header,
+ * hero image, prose column + table of contents, quick answers, and related
+ * posts. Emits `BlogPosting` + `BreadcrumbList` JSON-LD for every post.
+ */
+import { Image } from 'astro:assets';
+import type { MarkdownHeading } from 'astro';
+
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import { HUB_META } from '@/consts/hubs';
+import QuickAnswers from '@/features/blog/components/QuickAnswers.astro';
+import ReadingProgress from '@/features/blog/components/ReadingProgress.astro';
+import RelatedPosts from '@/features/blog/components/RelatedPosts.astro';
+import TableOfContents from '@/features/blog/components/TableOfContents.astro';
+import { formatDate, getPublishedPosts } from '@/features/blog/lib/content';
+import type { BlogPost } from '@/features/blog/lib/content';
+import { blogPath } from '@/features/blog/lib/paths';
+import { formatReadingTime } from '@/features/blog/lib/reading-time';
+import { getRelatedPosts } from '@/features/blog/lib/related';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { absoluteUrl, blogPostingSchema, breadcrumbSchema, canonicalUrl } from '@/lib/seo';
+
+type Props = {
+  post: BlogPost;
+  headings: MarkdownHeading[];
+};
+
+const { post, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, hubs, quickAnswers } =
+  post.data;
+
+const origin = Astro.site?.origin;
+const postUrl = canonicalUrl(blogPath.post(post.id), origin);
+
+const allPosts = await getPublishedPosts();
+const relatedPosts = getRelatedPosts(post, allPosts);
+
+const schemas = [
+  blogPostingSchema({
+    title,
+    description,
+    url: postUrl,
+    imageUrl: absoluteUrl(heroImage.src, origin),
+    datePublished: pubDate,
+    dateModified: updatedDate,
+    origin,
+  }),
+  breadcrumbSchema([
+    { name: 'Home', url: canonicalUrl('/', origin) },
+    { name: 'Blog', url: canonicalUrl(blogPath.index(), origin) },
+    { name: title, url: postUrl },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} image={heroImage.src} type="article" schema={schemas}>
+  <ReadingProgress />
+  <SiteHeader />
+
+  <main class="py-12 md:py-16">
+    <Container class="flex flex-col gap-12">
+      <article class="flex flex-col gap-10">
+        <header class="mx-auto flex w-full max-w-[var(--ma-prose-max)] flex-col gap-4">
+          <p class="ma-kicker m-0">
+            {hubs.map(hub => HUB_META[hub].label).join(' · ')}
+          </p>
+          <h1
+            class="m-0 font-serif text-4xl leading-[var(--ma-line-tight)] tracking-[var(--ma-tracking-tight)] md:text-5xl"
+          >
+            {title}
+          </h1>
+          <p class="m-0 text-lg leading-relaxed text-ma-muted">{description}</p>
+          <p class="m-0 text-sm text-ma-soft">
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+            {
+              updatedDate && (
+                <>
+                  {' · Updated '}
+                  <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+                </>
+              )
+            }
+            {' · '}
+            {formatReadingTime(post.body ?? '')}
+          </p>
+        </header>
+
+        <Image
+          src={heroImage}
+          alt={heroAlt}
+          widths={[760, 1200, 1600]}
+          sizes="(min-width: 1024px) 960px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="mx-auto w-full max-w-[960px] rounded-[var(--ma-radius-lg)] border border-ma-line shadow-ma-sm"
+        />
+
+        <div
+          class="mx-auto grid w-full max-w-[var(--ma-prose-max)] gap-12 xl:mx-0 xl:max-w-none xl:grid-cols-[minmax(0,1fr)_220px] xl:justify-center"
+        >
+          <div class="ma-rich xl:justify-self-end">
+            <slot />
+          </div>
+          <aside class="hidden xl:block">
+            <div class="sticky top-[calc(var(--ma-nav-height)+2rem)]">
+              <TableOfContents headings={headings} />
+            </div>
+          </aside>
+        </div>
+
+        {
+          quickAnswers && quickAnswers.length > 0 && (
+            <div class="mx-auto w-full max-w-[var(--ma-prose-max)]">
+              <QuickAnswers items={quickAnswers} />
+            </div>
+          )
+        }
+      </article>
+
+      <hr class="m-0 border-0 border-t border-ma-line" />
+
+      <RelatedPosts posts={relatedPosts} />
+
+      <p class="m-0 text-sm">
+        <a href={blogPath.index()} class="text-ma-muted no-underline hover:text-ma-text">
+          ← All posts
+        </a>
+      </p>
+    </Container>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

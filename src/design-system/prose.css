@@ -1,0 +1,160 @@
+/**
+ * Long-form article styling.
+ *
+ * Applied by wrapping rendered markdown in `.ma-rich`. Everything targets
+ * semantic tokens so article typography stays in lockstep with the rest of
+ * the system. Custom MDX components that need to opt out of these element
+ * defaults wrap themselves in `.ma-not-rich`.
+ *
+ * Lives in `@layer components` so Tailwind utilities (a later layer) can
+ * still override any of it locally.
+ */
+@import './tokens.css';
+
+@layer components {
+  .ma-rich {
+    max-width: var(--ma-prose-max);
+    color: var(--ma-text);
+    font-size: 1.0625rem;
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .ma-rich > * + * {
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .ma-rich h2,
+  .ma-rich h3,
+  .ma-rich h4 {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-4));
+    line-height: var(--ma-line-tight);
+  }
+
+  .ma-rich h2 {
+    margin-block-start: var(--ma-space-12);
+    font-family: var(--ma-font-display);
+    font-size: 1.875rem;
+    font-weight: 400;
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  .ma-rich h3 {
+    margin-block-start: var(--ma-space-8);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .ma-rich h4 {
+    margin-block-start: var(--ma-space-6);
+    font-size: var(--ma-text-md);
+    font-weight: 600;
+  }
+
+  .ma-rich a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--ma-highlight-soft);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: color var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .ma-rich a:hover {
+    color: var(--ma-highlight);
+  }
+
+  .ma-rich strong {
+    font-weight: 600;
+  }
+
+  .ma-rich ul,
+  .ma-rich ol {
+    padding-inline-start: var(--ma-space-6);
+  }
+
+  .ma-rich li + li {
+    margin-block-start: var(--ma-space-2);
+  }
+
+  .ma-rich li::marker {
+    color: var(--ma-text-soft);
+  }
+
+  .ma-rich blockquote {
+    margin-inline: 0;
+    padding-inline-start: var(--ma-space-5);
+    border-inline-start: 3px solid var(--ma-highlight-soft);
+    color: var(--ma-text-muted);
+    font-style: italic;
+  }
+
+  .ma-rich code {
+    font-family: var(--ma-font-mono);
+    font-size: 0.875em;
+  }
+
+  .ma-rich :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-xs);
+    background: var(--ma-bg-soft);
+  }
+
+  .ma-rich pre {
+    padding: var(--ma-space-5);
+    border-radius: var(--ma-radius-md);
+    line-height: var(--ma-line-body);
+    overflow-x: auto;
+  }
+
+  .ma-rich img,
+  .ma-rich video {
+    border-radius: var(--ma-radius-md);
+    box-shadow: var(--ma-shadow-sm);
+  }
+
+  .ma-rich figure {
+    margin-inline: 0;
+  }
+
+  .ma-rich figcaption {
+    margin-block-start: var(--ma-space-3);
+    color: var(--ma-text-soft);
+    font-size: var(--ma-text-sm);
+    text-align: center;
+  }
+
+  .ma-rich table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--ma-text-sm);
+  }
+
+  .ma-rich th,
+  .ma-rich td {
+    padding: var(--ma-space-3) var(--ma-space-4);
+    border-bottom: 1px solid var(--ma-border);
+    text-align: left;
+  }
+
+  .ma-rich th {
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-xs);
+    font-weight: 600;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .ma-rich hr {
+    margin-block: var(--ma-space-12);
+    border: 0;
+    border-top: 1px solid var(--ma-border);
+  }
+
+  /* Escape hatch for custom MDX components: revert the element defaults
+     above so the component styles itself from a clean slate. */
+  .ma-rich .ma-not-rich,
+  .ma-rich .ma-not-rich * {
+    all: revert-layer;
+  }
+}

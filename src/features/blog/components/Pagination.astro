@@ -1,0 +1,37 @@
+---
+/** Previous/next pagination for the blog index. */
+import { blogPath } from '@/features/blog/lib/paths';
+
+type Props = {
+  page: number;
+  totalPages: number;
+};
+
+const { page, totalPages } = Astro.props;
+const prevHref = page > 1 ? blogPath.page(page - 1) : null;
+const nextHref = page < totalPages ? blogPath.page(page + 1) : null;
+---
+
+{
+  totalPages > 1 && (
+    <nav aria-label="Pagination" class="flex items-center justify-between gap-4 text-sm">
+      {prevHref ? (
+        <a href={prevHref} class="ma-badge no-underline hover:border-ma-line-strong hover:text-ma-text">
+          ← Newer posts
+        </a>
+      ) : (
+        <span />
+      )}
+      <span class="text-ma-soft">
+        Page {page} of {totalPages}
+      </span>
+      {nextHref ? (
+        <a href={nextHref} class="ma-badge no-underline hover:border-ma-line-strong hover:text-ma-text">
+          Older posts →
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )
+}

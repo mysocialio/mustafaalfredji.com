@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+
+import { mdxComponents } from '@/components/mdx';
+import { getPublishedPosts } from '@/features/blog/lib/content';
+import type { BlogPost } from '@/features/blog/lib/content';
+import BlogLayout from '@/layouts/BlogLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+type Props = {
+  post: BlogPost;
+};
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<BlogLayout post={post} headings={headings}>
+  <Content components={mdxComponents} />
+</BlogLayout>

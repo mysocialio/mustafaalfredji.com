@@ -1,0 +1,18 @@
+---
+/**
+ * Captioned figure for MDX. The image goes in the slot so Astro's built-in
+ * MDX image handling (optimization, dimensions) still applies:
+ *
+ *   <Figure caption="The build pipeline">![alt](./pipeline.png)</Figure>
+ */
+type Props = {
+  caption: string;
+};
+
+const { caption } = Astro.props;
+---
+
+<figure>
+  <slot />
+  <figcaption>{caption}</figcaption>
+</figure>
