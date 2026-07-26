@@ -1,0 +1,30 @@
+---
+import PulseMark from '@/features/home/components/hero/PulseMark';
+import { HERO } from '@/features/home/lib/content';
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+---
+
+<Section id="hero" innerClass="flex flex-col items-start gap-6 pt-6">
+  <!-- Decorative, so it waits for idle rather than competing with first paint. -->
+  <PulseMark client:idle />
+
+  <p class="ma-kicker ma-motion-settle">{HERO.kicker}</p>
+
+  <h1
+    class="ma-motion-settle m-0 font-serif text-[length:var(--ma-text-display)] font-normal leading-[var(--ma-line-tight)] tracking-[var(--ma-tracking-tight)]"
+  >
+    {HERO.headline}
+  </h1>
+
+  <p class="ma-prose ma-motion-settle-delayed m-0 text-lg text-ma-muted md:text-xl">
+    {HERO.lede}
+  </p>
+
+  <div class="ma-motion-settle-delayed mt-2 flex flex-wrap items-center gap-3">
+    <Button href={HERO.primaryCta.href}>{HERO.primaryCta.label}</Button>
+    <Button href={HERO.secondaryCta.href} variant="ghost" target="_blank">
+      {HERO.secondaryCta.label}
+    </Button>
+  </div>
+</Section>

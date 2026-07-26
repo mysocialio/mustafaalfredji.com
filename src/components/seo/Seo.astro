@@ -1,0 +1,56 @@
+---
+/**
+ * Every `<head>` tag that search engines and social platforms read.
+ *
+ * Rendered once by `BaseLayout`, so a page only ever supplies intent (title,
+ * description, share image, structured data) and never hand-writes meta tags.
+ */
+import { absoluteUrl, buildTitle, canonicalUrl } from '@/lib/seo';
+import { SITE } from '@/lib/site';
+
+type Props = {
+  title: string;
+  description?: string;
+  /** Path in `public/` or an absolute URL. Falls back to the site default. */
+  image?: string | null;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  /** JSON-LD node to embed, built by the helpers in `@/lib/seo`. */
+  schema?: Record<string, unknown> | null;
+};
+
+const {
+  title,
+  description = SITE.description,
+  image = SITE.ogImage,
+  type = 'website',
+  noindex = false,
+  schema = null,
+} = Astro.props;
+
+const origin = Astro.site?.origin ?? SITE.url;
+const canonical = canonicalUrl(Astro.url.pathname, origin);
+const pageTitle = buildTitle(title);
+const shareImage = image ? absoluteUrl(image, origin) : null;
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.ogLocale} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{shareImage && <meta property="og:image" content={shareImage} />}
+
+<meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+{SITE.twitterHandle && <meta name="twitter:site" content={SITE.twitterHandle} />}
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+{shareImage && <meta name="twitter:image" content={shareImage} />}
+
+{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}

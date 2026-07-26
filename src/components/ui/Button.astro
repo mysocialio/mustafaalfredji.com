@@ -1,0 +1,54 @@
+---
+/**
+ * The action primitive. Renders an anchor when `href` is set and a button
+ * otherwise, so callers express intent rather than picking an element.
+ *
+ * The prop surface is deliberately narrow: a design-system button that accepts
+ * arbitrary attributes stops being a design-system button.
+ */
+type Props = {
+  variant?: 'primary' | 'ghost';
+  href?: string;
+  target?: '_blank' | '_self';
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  id?: string;
+  class?: string;
+  'aria-label'?: string;
+};
+
+const {
+  variant = 'primary',
+  href,
+  target,
+  rel,
+  type = 'button',
+  id,
+  class: className = '',
+  'aria-label': ariaLabel,
+} = Astro.props;
+
+const classes = ['ma-button', `ma-button--${variant}`, className];
+// Opening a new tab without `noopener` hands the destination a live
+// `window.opener` reference, so backfill it when the caller forgets.
+const resolvedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      target={target}
+      rel={resolvedRel}
+      id={id}
+      aria-label={ariaLabel}
+      class:list={classes}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button type={type} id={id} aria-label={ariaLabel} class:list={classes}>
+      <slot />
+    </button>
+  )
+}

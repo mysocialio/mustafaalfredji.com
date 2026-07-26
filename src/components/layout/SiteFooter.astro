@@ -1,0 +1,14 @@
+---
+/** Site-wide footer chrome. Shared by every page, so it lives outside features. */
+import Container from '@/components/ui/Container.astro';
+import { SITE } from '@/lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ma-line py-8 text-sm text-ma-muted">
+  <Container class="flex flex-wrap items-center justify-between gap-3">
+    <span>© {year} {SITE.name}</span>
+    <span class="text-ma-soft">Built with Astro</span>
+  </Container>
+</footer>

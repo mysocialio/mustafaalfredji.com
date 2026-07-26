@@ -1,0 +1,87 @@
+/**
+ * Element-level defaults: reset, rendering, focus, and motion preferences.
+ *
+ * Wrapped in `@layer base` so Tailwind utilities (which live in the later
+ * `utilities` layer) always win over these defaults. Unlayered rules would
+ * otherwise beat single-class utilities on specificity ties.
+ */
+@import './tokens.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--ma-bg);
+    color: var(--ma-text);
+    font-family: var(--ma-font-body);
+    font-size: 16px;
+    line-height: var(--ma-line-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote {
+    margin-top: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+::selection {
+  background: var(--ma-highlight-tint);
+  color: var(--ma-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ma-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

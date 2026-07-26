@@ -1,0 +1,69 @@
+/**
+ * The single stylesheet entry point. Only `BaseLayout.astro` imports this;
+ * pages and components never import CSS directly.
+ *
+ * Order matters: Tailwind first, then the design system, then the `@theme`
+ * bridge that republishes `--ma-*` tokens into Tailwind's own namespaces so
+ * utilities like `text-ma-muted` or `rounded-ma-lg` resolve to the same source
+ * of truth as the hand-written primitives.
+ */
+@import 'tailwindcss';
+
+@import '../design-system/index.css';
+
+@theme {
+  /* Fonts → font-serif / font-sans / font-mono */
+  --font-serif: var(--ma-font-serif);
+  --font-sans: var(--ma-font-sans);
+  --font-mono: var(--ma-font-mono);
+
+  /* Surfaces → bg-ma-paper, bg-ma-sand, … */
+  --color-ma-paper: var(--ma-paper);
+  --color-ma-sand: var(--ma-sand);
+  --color-ma-surface: var(--ma-surface);
+  --color-ma-surface-solid: var(--ma-surface-solid);
+
+  /* Text and accents → text-ma-muted, bg-ma-accent, … */
+  --color-ma-text: var(--ma-text);
+  --color-ma-muted: var(--ma-text-muted);
+  --color-ma-soft: var(--ma-text-soft);
+  --color-ma-on-accent: var(--ma-text-on-accent);
+  --color-ma-accent: var(--ma-accent);
+  --color-ma-highlight: var(--ma-highlight);
+  --color-ma-highlight-soft: var(--ma-highlight-soft);
+
+  /* Lines → border-ma-line */
+  --color-ma-line: var(--ma-border);
+  --color-ma-line-strong: var(--ma-border-strong);
+
+  /* Radii → rounded-ma-md, … */
+  --radius-ma-sm: var(--ma-radius-sm);
+  --radius-ma-md: var(--ma-radius-md);
+  --radius-ma-lg: var(--ma-radius-lg);
+  --radius-ma-xl: var(--ma-radius-xl);
+  --radius-ma-pill: var(--ma-radius-pill);
+
+  /* Elevation → shadow-ma-md, … */
+  --shadow-ma-sm: var(--ma-shadow-sm);
+  --shadow-ma-md: var(--ma-shadow-md);
+  --shadow-ma-lg: var(--ma-shadow-lg);
+
+  /* Easing → ease-settle, ease-standard */
+  --ease-settle: var(--ma-ease-settle);
+  --ease-standard: var(--ma-ease-standard);
+}
+
+/*
+ * Gradient utilities.
+ *
+ * The `--ma-grad-*` tokens are multi-stop images rather than single colors, so
+ * they cannot be registered in `@theme` as `--color-*`. Expose them as
+ * first-class Tailwind utilities instead.
+ */
+@utility bg-grad-page {
+  background-image: var(--ma-grad-page);
+}
+
+@utility bg-grad-accent {
+  background-image: var(--ma-grad-accent);
+}

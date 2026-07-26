@@ -1,0 +1,29 @@
+---
+/**
+ * Standard vertical rhythm for a page section, with the container gutter
+ * applied by default. Set `contained={false}` for full-bleed sections that
+ * manage their own layout.
+ */
+import Container from '@/components/ui/Container.astro';
+
+type Props = {
+  id?: string;
+  contained?: boolean;
+  class?: string;
+  innerClass?: string;
+};
+
+const { id, contained = true, class: className = '', innerClass = '' } = Astro.props;
+---
+
+<section id={id} class:list={['ma-section', className]}>
+  {
+    contained ? (
+      <Container class={innerClass}>
+        <slot />
+      </Container>
+    ) : (
+      <slot />
+    )
+  }
+</section>

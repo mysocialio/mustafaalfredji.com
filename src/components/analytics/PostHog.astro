@@ -1,0 +1,15 @@
+---
+/**
+ * Boots analytics in `<head>` on every page.
+ *
+ * The heavy lifting lives in `@/lib/analytics/posthog` so there is a single
+ * init path shared with React islands. This script only triggers it, and the
+ * `posthog-js` chunk is never fetched when `PUBLIC_POSTHOG_KEY` is unset.
+ */
+---
+
+<script>
+  import { initAnalytics } from '@/lib/analytics/posthog';
+
+  void initAnalytics();
+</script>

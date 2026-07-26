@@ -1,0 +1,62 @@
+---
+/**
+ * The document shell. Owns `<html>`, the `<head>`, fonts, analytics, and the
+ * only CSS import in the project. Every page renders through it.
+ */
+import PostHog from '@/components/analytics/PostHog.astro';
+import Seo from '@/components/seo/Seo.astro';
+import { SITE } from '@/lib/site';
+import '@/styles/global.css';
+
+type Props = {
+  title: string;
+  description?: string;
+  image?: string | null;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  schema?: Record<string, unknown> | null;
+  bodyClass?: string;
+};
+
+const {
+  title,
+  description,
+  image,
+  type,
+  noindex,
+  schema,
+  bodyClass = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Seo
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      noindex={noindex}
+      schema={schema}
+    />
+
+    <PostHog />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class:list={['min-h-dvh bg-grad-page text-ma-text antialiased', bodyClass]}>
+    <slot />
+  </body>
+</html>

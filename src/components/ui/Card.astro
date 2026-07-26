@@ -1,0 +1,13 @@
+---
+/** Standard translucent surface. Wraps the `.ma-card` primitive. */
+export type Props = {
+  as?: 'div' | 'article' | 'li';
+  class?: string;
+};
+
+const { as: Tag = 'div', class: className = '' } = Astro.props;
+---
+
+<Tag class:list={['ma-card', className]}>
+  <slot />
+</Tag>

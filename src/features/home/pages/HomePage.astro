@@ -1,0 +1,16 @@
+---
+import HeroSection from '@/features/home/components/HeroSection.astro';
+import SystemSection from '@/features/home/components/SystemSection.astro';
+import { PAGE } from '@/features/home/lib/content';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { personSchema } from '@/lib/seo';
+---
+
+<BaseLayout title={PAGE.title} description={PAGE.description} schema={personSchema()}>
+  <main>
+    <HeroSection />
+    <SystemSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>

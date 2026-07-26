@@ -1,0 +1,163 @@
+/**
+ * Reusable visual primitives.
+ *
+ * These describe brand behaviour (how a card, button, or section feels), never
+ * page composition. Anything that only one page needs belongs in that
+ * feature's scoped styles or Tailwind utilities instead.
+ */
+@import './tokens.css';
+
+.ma-container {
+  width: min(100% - clamp(32px, 7vw, 80px), var(--ma-content-max));
+  margin-inline: auto;
+}
+
+.ma-prose {
+  max-width: var(--ma-prose-max);
+}
+
+.ma-section {
+  padding-block: clamp(var(--ma-space-16), 9vw, var(--ma-space-24));
+}
+
+.ma-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ma-stack-gap, var(--ma-space-5));
+}
+
+.ma-card {
+  border: 1px solid var(--ma-border);
+  border-radius: var(--ma-radius-lg);
+  padding: var(--ma-space-6);
+  background: var(--ma-surface);
+  box-shadow: var(--ma-shadow-sm);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.ma-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  color: var(--ma-text-muted);
+  font-size: var(--ma-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--ma-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ma-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ma-space-2);
+  width: max-content;
+  padding: 6px 14px;
+  border: 1px solid var(--ma-border);
+  border-radius: var(--ma-radius-pill);
+  background: var(--ma-surface-solid);
+  box-shadow: var(--ma-shadow-xs);
+  color: var(--ma-text-muted);
+  font-size: var(--ma-text-sm);
+  font-weight: 500;
+}
+
+.ma-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ma-space-2);
+  min-height: 44px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--ma-radius-md);
+  cursor: pointer;
+  font-size: var(--ma-text-md);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    transform var(--ma-duration-fast) var(--ma-ease-standard),
+    box-shadow var(--ma-duration-fast) var(--ma-ease-standard),
+    background var(--ma-duration-fast) var(--ma-ease-standard),
+    color var(--ma-duration-fast) var(--ma-ease-standard);
+}
+
+.ma-button:hover {
+  transform: translateY(-1px);
+}
+
+.ma-button:active {
+  transform: scale(0.98);
+}
+
+.ma-button--primary {
+  color: var(--ma-text-on-accent);
+  background: var(--ma-grad-accent);
+  border-color: var(--ma-border-strong);
+  box-shadow: var(--ma-shadow-sm);
+}
+
+.ma-button--primary:hover {
+  box-shadow: var(--ma-shadow-md);
+}
+
+.ma-button--ghost {
+  color: var(--ma-text-muted);
+  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--ma-border);
+}
+
+.ma-button--ghost:hover {
+  color: var(--ma-text);
+  background: var(--ma-surface-solid);
+}
+
+.ma-input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid var(--ma-border);
+  border-radius: var(--ma-radius-md);
+  background: var(--ma-surface-solid);
+  box-shadow: var(--ma-shadow-inset);
+  color: var(--ma-text);
+  font-size: var(--ma-text-md);
+  transition:
+    border-color var(--ma-duration-fast) var(--ma-ease-standard),
+    box-shadow var(--ma-duration-fast) var(--ma-ease-standard);
+}
+
+.ma-input::placeholder {
+  color: var(--ma-text-soft);
+}
+
+.ma-input:focus {
+  outline: none;
+  border-color: var(--ma-border-strong);
+  box-shadow:
+    0 0 0 3px var(--ma-focus),
+    var(--ma-shadow-inset);
+}
+
+.ma-motion-settle {
+  animation: ma-settle var(--ma-duration-slow) var(--ma-ease-settle) both;
+}
+
+.ma-motion-settle-delayed {
+  animation: ma-settle 850ms 150ms var(--ma-ease-settle) both;
+}
+
+@keyframes ma-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}

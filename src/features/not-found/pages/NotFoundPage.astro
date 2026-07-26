@@ -1,0 +1,23 @@
+---
+import { NOT_FOUND } from '@/features/not-found/lib/content';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={NOT_FOUND.title} description={NOT_FOUND.lede} noindex bodyClass="flex flex-col">
+  <main class="flex-1">
+    <Section innerClass="flex flex-col items-start gap-5">
+      <p class="ma-kicker">{NOT_FOUND.code}</p>
+      <h1
+        class="m-0 font-serif text-4xl font-normal leading-tight tracking-[var(--ma-tracking-tight)] md:text-5xl"
+      >
+        {NOT_FOUND.title}
+      </h1>
+      <p class="ma-prose m-0 text-lg text-ma-muted">{NOT_FOUND.lede}</p>
+      <Button href={NOT_FOUND.cta.href}>{NOT_FOUND.cta.label}</Button>
+    </Section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
