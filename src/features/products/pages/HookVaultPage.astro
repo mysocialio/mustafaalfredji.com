@@ -1,0 +1,18 @@
+---
+import ProductPage from '@/features/products/components/ProductPage.astro';
+import blueprintThumbnail from '@/features/products/assets/social-media-blueprint.svg';
+import thumbnail from '@/features/products/assets/hook-vault.svg';
+import viralThreadsGptThumbnail from '@/features/products/assets/viral-threads-gpt.svg';
+import { HOOK_VAULT, PRODUCT_CARDS } from '@/features/products/lib/content';
+
+/** /products/hook-vault — checkout page for the hook library. */
+---
+
+<ProductPage
+  product={HOOK_VAULT}
+  thumbnail={thumbnail}
+  others={[
+    { ...PRODUCT_CARDS.viralThreadsGpt, thumbnail: viralThreadsGptThumbnail },
+    { ...PRODUCT_CARDS.socialMediaBlueprint, thumbnail: blueprintThumbnail },
+  ]}
+/>

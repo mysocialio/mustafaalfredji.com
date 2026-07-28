@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A thread of three connected posts being assembled, with a highlighted opening card">
+  <!-- Quiet Sovereign palette: bone canvas, clay mist cards, graphite text bars,
+       slate GPT node, brass thread indices as the only accents. -->
+  <rect width="1600" height="900" fill="#F5F1EA"/>
+
+  <!-- The GPT node, feeding the thread -->
+  <circle cx="330" cy="270" r="86" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+  <circle cx="330" cy="270" r="34" fill="#536A83"/>
+  <path d="M416 270 C 520 270, 540 210, 640 196" fill="none" stroke="#CFC6BA" stroke-width="3"/>
+  <text x="268" y="416" fill="#7A7163" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="6">GPT</text>
+
+  <!-- The thread rail -->
+  <line x1="712" y1="196" x2="712" y2="768" stroke="#CFC6BA" stroke-width="3"/>
+
+  <!-- Post 1: the opening card carries the emphasis -->
+  <g transform="translate(660 120)">
+    <circle cx="52" cy="76" r="26" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+    <rect x="110" y="16" width="740" height="180" rx="20" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+    <text x="150" y="80" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" letter-spacing="4">1/</text>
+    <rect x="216" y="58" width="440" height="24" rx="12" fill="#17191C"/>
+    <rect x="150" y="118" width="560" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="150" y="152" width="480" height="13" rx="6.5" fill="#3A3E44"/>
+  </g>
+
+  <!-- Post 2 -->
+  <g transform="translate(660 350)">
+    <circle cx="52" cy="66" r="24" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2.5"/>
+    <rect x="110" y="10" width="680" height="160" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <text x="150" y="72" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" letter-spacing="4">2/</text>
+    <rect x="150" y="98" width="520" height="13" rx="6.5" fill="#B9AE9F"/>
+    <rect x="150" y="130" width="440" height="13" rx="6.5" fill="#CFC6BA"/>
+  </g>
+
+  <!-- Post 3 -->
+  <g transform="translate(660 556)">
+    <circle cx="52" cy="66" r="24" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2.5"/>
+    <rect x="110" y="10" width="620" height="160" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <text x="150" y="72" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" letter-spacing="4">3/</text>
+    <rect x="150" y="98" width="470" height="13" rx="6.5" fill="#B9AE9F"/>
+    <rect x="150" y="130" width="380" height="13" rx="6.5" fill="#CFC6BA"/>
+  </g>
+
+  <!-- The payoff: growth ticking up beside the thread -->
+  <g transform="translate(1180 640)">
+    <rect width="250" height="72" rx="36" fill="#FBF8F3" stroke="#A78450" stroke-width="2.5"/>
+    <circle cx="44" cy="36" r="10" fill="#A78450"/>
+    <rect x="74" y="28" width="140" height="16" rx="8" fill="#8A6B3F"/>
+  </g>
+</svg>

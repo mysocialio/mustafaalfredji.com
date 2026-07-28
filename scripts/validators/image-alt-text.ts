@@ -59,16 +59,12 @@ function checkContent(
     const line = lines[i] ?? '';
     const lineNum = i + 1;
 
-    if (/<img\b(?![^>]*\balt=)/i.test(line)) {
-      collector.error(file, 'img tag missing alt attribute', lineNum);
-    }
-
     if (/!\[\s*\]\(/g.test(line)) {
       collector.warn(file, 'markdown image with empty alt text', lineNum);
     }
   }
 
-  for (const tagName of ['Figure', 'Image'] as const) {
+  for (const tagName of ['img', 'Figure', 'Image'] as const) {
     for (const { tag, line } of openingTags(content, tagName)) {
       if (!/\balt=/.test(tag)) {
         collector.error(file, `${tagName} missing alt prop`, line);

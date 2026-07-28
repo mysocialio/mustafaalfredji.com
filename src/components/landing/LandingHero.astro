@@ -13,11 +13,12 @@ type Props = {
   heading: string;
   lede: string;
   cta?: { label: string; href: string; external?: boolean };
+  secondaryCta?: { label: string; href: string; external?: boolean };
   microcopy?: string;
   breadcrumb?: { label: string; href: string };
 };
 
-const { eyebrow, heading, lede, cta, microcopy, breadcrumb } = Astro.props;
+const { eyebrow, heading, lede, cta, secondaryCta, microcopy, breadcrumb } = Astro.props;
 ---
 
 <section class="landing-hero">
@@ -36,6 +37,16 @@ const { eyebrow, heading, lede, cta, microcopy, breadcrumb } = Astro.props;
         <Button href={cta.href} target={cta.external ? '_blank' : undefined}>
           {cta.label}
         </Button>
+        {secondaryCta && (
+          <a
+            class="landing-hero__secondary"
+            href={secondaryCta.href}
+            target={secondaryCta.external ? '_blank' : undefined}
+            rel={secondaryCta.external ? 'noopener noreferrer' : undefined}
+          >
+            {secondaryCta.label} {secondaryCta.external ? '↗' : '→'}
+          </a>
+        )}
         {microcopy && <small>{microcopy}</small>}
       </div>
     )}
@@ -50,7 +61,8 @@ const { eyebrow, heading, lede, cta, microcopy, breadcrumb } = Astro.props;
   }
 
   .landing-hero__breadcrumb {
-    display: inline-block;
+    display: block;
+    width: max-content;
     margin-block-end: var(--ma-space-6);
     color: var(--ma-text-meta);
     font-size: var(--ma-text-sm);
@@ -86,7 +98,16 @@ const { eyebrow, heading, lede, cta, microcopy, breadcrumb } = Astro.props;
     margin-block-start: var(--ma-space-9);
   }
 
+  .landing-hero__secondary {
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+
   .landing-hero__action small {
+    flex-basis: 100%;
     color: var(--ma-text-meta);
     font-size: var(--ma-text-xs);
   }

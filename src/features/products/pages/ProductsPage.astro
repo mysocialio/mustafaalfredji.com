@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  HOOK_VAULT,
+  INDEX,
+  LINKS,
+  SOCIAL_MEDIA_BLUEPRINT,
+  VIRAL_THREADS_GPT,
+} from '@/features/products/lib/content';
+import hookVaultThumbnail from '@/features/products/assets/hook-vault.svg';
+import blueprintThumbnail from '@/features/products/assets/social-media-blueprint.svg';
+import viralThreadsGptThumbnail from '@/features/products/assets/viral-threads-gpt.svg';
+
+/**
+ * /products — a small storefront. Product cards with thumbnails, then
+ * where the ecosystem goes when a product is not enough.
+ */
+const PRODUCTS = [
+  {
+    product: VIRAL_THREADS_GPT,
+    href: LINKS.viralThreadsGpt,
+    thumbnail: viralThreadsGptThumbnail,
+  },
+  { product: HOOK_VAULT, href: LINKS.hookVault, thumbnail: hookVaultThumbnail },
+  {
+    product: SOCIAL_MEDIA_BLUEPRINT,
+    href: LINKS.socialMediaBlueprint,
+    thumbnail: blueprintThumbnail,
+  },
+] as const;
+---
+
+<BaseLayout title={INDEX.title} description={INDEX.description}>
+  <SiteHeader />
+  <main id="main-content">
+    <section class="shop">
+      <Container wide>
+        <p class="ma-kicker">{INDEX.kicker}</p>
+        <h1>{INDEX.heading}</h1>
+        <p class="shop__lede">{INDEX.lede}</p>
+
+        <div class="shop__grid">
+          {PRODUCTS.map(({ product, href, thumbnail }) => (
+            <a class="shop__card" href={href}>
+              <div class="shop__media">
+                <Image src={thumbnail} alt={product.thumbnailAlt} widths={[560, 1120]} sizes="(max-width: 760px) 100vw, 560px" />
+              </div>
+              <div class="shop__meta">
+                <h2>{product.title}</h2>
+                <p>{product.description}</p>
+                <span class="shop__price">{product.checkout.price}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <LandingSection kicker={INDEX.beyond.kicker} heading={INDEX.beyond.heading}>
+      <LinkRows items={INDEX.beyond.items} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .shop {
+    padding-block: clamp(var(--ma-space-12), 6vw, var(--ma-space-20));
+  }
+
+  .shop h1 {
+    max-width: 56rem;
+    margin: var(--ma-space-5) 0 0;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+  }
+
+  .shop__lede {
+    max-width: 44rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .shop__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-6);
+    margin-block-start: clamp(var(--ma-space-10), 5vw, var(--ma-space-14));
+  }
+
+  .shop__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-text);
+    text-decoration: none;
+    transition:
+      border-color var(--ma-duration-standard) var(--ma-ease-standard),
+      box-shadow var(--ma-duration-standard) var(--ma-ease-standard),
+      transform var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .shop__card:hover,
+  .shop__card:focus-visible {
+    border-color: var(--ma-border-strong);
+    box-shadow: var(--ma-shadow-md);
+    transform: translateY(calc(var(--ma-motion-distance-sm) * -1));
+  }
+
+  .shop__media {
+    border-block-end: 1px solid var(--ma-border);
+    background: var(--ma-surface-subtle);
+  }
+
+  .shop__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .shop__meta {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--ma-space-6);
+  }
+
+  .shop__meta h2 {
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.2;
+  }
+
+  .shop__meta p {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.6;
+  }
+
+  .shop__price {
+    margin-block-start: var(--ma-space-5);
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-sm);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  @media (max-width: 760px) {
+    .shop__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Abstract blueprint diagram: platforms, topics and formats converging into one path to business">
+  <!-- Quiet Sovereign palette: clay mist canvas, graphite nodes, slate-blue
+       paths, one brass endpoint as the only warm accent. -->
+  <rect width="1600" height="900" fill="#E6DED2"/>
+
+  <!-- faint plan grid -->
+  <g stroke="#CFC6BA" stroke-width="1">
+    <path d="M200 0 V900 M500 0 V900 M800 0 V900 M1100 0 V900 M1400 0 V900"/>
+    <path d="M0 190 H1600 M0 450 H1600 M0 710 H1600"/>
+  </g>
+
+  <!-- column 1: many options considered -->
+  <g fill="#F5F1EA" stroke="#17191C" stroke-width="2.5">
+    <circle cx="360" cy="230" r="34"/>
+    <circle cx="360" cy="450" r="34"/>
+    <circle cx="360" cy="670" r="34"/>
+  </g>
+
+  <!-- column 2: fewer, chosen -->
+  <g fill="#F5F1EA" stroke="#17191C" stroke-width="2.5">
+    <rect x="680" y="290" width="120" height="76" rx="14"/>
+    <rect x="680" y="534" width="120" height="76" rx="14"/>
+  </g>
+
+  <!-- connections: thin slate monolines -->
+  <g fill="none" stroke="#536A83" stroke-width="2.5" stroke-linecap="round">
+    <path d="M398 240 C 540 260, 560 310, 676 322"/>
+    <path d="M398 450 C 520 440, 560 360, 676 340"/>
+    <path d="M398 460 C 520 480, 560 550, 676 566"/>
+    <path d="M398 660 C 540 640, 560 590, 676 578"/>
+    <path d="M804 328 C 960 340, 1000 420, 1114 442"/>
+    <path d="M804 572 C 960 560, 1000 480, 1114 458"/>
+  </g>
+
+  <!-- endpoint: the business, marked in brass -->
+  <circle cx="1180" cy="450" r="56" fill="#F5F1EA" stroke="#17191C" stroke-width="2.5"/>
+  <circle cx="1180" cy="450" r="22" fill="#A78450"/>
+
+  <!-- discarded option, quietly crossed out -->
+  <g stroke="#B9AE9F" stroke-width="2.5" stroke-linecap="round">
+    <path d="M342 652 L378 688 M378 652 L342 688"/>
+  </g>
+</svg>

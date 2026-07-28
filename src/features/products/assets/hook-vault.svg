@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Abstract stack of hook cards, one lifted forward">
+  <!-- Quiet Sovereign palette: bone canvas, clay mist cards, graphite text bars,
+       one oxblood hook line and a brass index as the only accents. -->
+  <rect width="1600" height="900" fill="#F5F1EA"/>
+
+  <!-- Back card -->
+  <g transform="translate(330 150) rotate(-1.2 320 180)">
+    <rect width="640" height="360" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="56" y="64" width="360" height="22" rx="11" fill="#B9AE9F"/>
+    <rect x="56" y="118" width="500" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="56" y="150" width="460" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="56" y="182" width="380" height="12" rx="6" fill="#CFC6BA"/>
+  </g>
+
+  <!-- Middle card -->
+  <g transform="translate(560 210) rotate(0.9 320 180)">
+    <rect width="640" height="360" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="56" y="64" width="410" height="22" rx="11" fill="#B9AE9F"/>
+    <rect x="56" y="118" width="480" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="56" y="150" width="520" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="56" y="182" width="400" height="12" rx="6" fill="#CFC6BA"/>
+  </g>
+
+  <!-- Front card: the hook line carries the only emphasis on the canvas -->
+  <g transform="translate(430 330)">
+    <rect width="740" height="420" rx="20" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+    <text x="64" y="96" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" letter-spacing="6">01</text>
+    <rect x="64" y="132" width="480" height="26" rx="13" fill="#6B3E38"/>
+    <rect x="64" y="196" width="560" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="64" y="230" width="600" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="64" y="264" width="520" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="64" y="298" width="440" height="13" rx="6.5" fill="#3A3E44"/>
+    <!-- underline flourish beneath the hook line -->
+    <path d="M64 172 H360" stroke="#A78450" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
