@@ -1,14 +1,172 @@
 ---
-/** Site-wide footer chrome. Shared by every page, so it lives outside features. */
 import Container from '@/components/ui/Container.astro';
 import { SITE } from '@/lib/site';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-ma-line py-8 text-sm text-ma-muted">
-  <Container class="flex flex-wrap items-center justify-between gap-3">
-    <span>© {year} {SITE.name}</span>
-    <span class="text-ma-soft">Built with Astro</span>
+<footer class="site-footer">
+  <Container wide>
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a href="/">{SITE.name}</a>
+        <p>Clarity. Standards. Execution.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <section>
+          <h2>Mustafa</h2>
+          <a href="/about">About</a>
+          <a href="/rebuild">Rebuild Yourself</a>
+          <a href="/social-growth">Social Growth</a>
+          <a href="/ai">AI Transformation</a>
+        </section>
+
+        <section>
+          <h2>Companies</h2>
+          <a href="https://mysocial.io" target="_blank" rel="noopener noreferrer">
+            MySocial <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://elitestandard.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Elite Standard <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <section>
+          <h2>Resources</h2>
+          <a href="/blog/">Insights</a>
+          <a href="/results">Results</a>
+        </section>
+
+        <section>
+          <h2>Connect</h2>
+          <span>Instagram</span>
+          <span>TikTok</span>
+          <span>YouTube</span>
+          <span>LinkedIn</span>
+        </section>
+
+        <section>
+          <h2>Legal</h2>
+          <span>Privacy</span>
+          <span>Terms</span>
+          <span>Cookies</span>
+        </section>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>© {year} {SITE.name}</span>
+      <strong>Quiet Sovereign</strong>
+    </div>
   </Container>
 </footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--ma-space-16) var(--ma-space-8);
+    border-top: 1px solid var(--ma-border-inverse);
+    background: var(--ma-surface-inverse);
+    color: var(--ma-text-on-inverse);
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(var(--ma-space-12), 8vw, var(--ma-space-24));
+  }
+
+  .site-footer__identity > a {
+    font-size: 0.72rem;
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wordmark);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .site-footer__identity p {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-xl);
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 0.8fr 0.8fr 0.65fr;
+    gap: var(--ma-space-6);
+  }
+
+  .site-footer__nav section {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ma-space-2);
+  }
+
+  .site-footer__nav h2 {
+    margin: 0 0 var(--ma-space-3);
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-body);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .site-footer__nav a,
+  .site-footer__nav section > span {
+    color: var(--ma-text-on-inverse);
+    font-size: var(--ma-text-xs);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .site-footer__nav a:hover {
+    color: var(--ma-text-muted-on-inverse);
+  }
+
+  .site-footer__nav section > span {
+    color: var(--ma-text-muted-on-inverse);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ma-space-4);
+    margin-block-start: var(--ma-space-16);
+    padding-block-start: var(--ma-space-5);
+    border-top: 1px solid var(--ma-border-inverse);
+    color: var(--ma-text-muted-on-inverse);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .site-footer__bottom strong {
+    color: var(--ma-detail);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  @media (max-width: 980px) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-footer__nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-footer__nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ma-space-8) var(--ma-space-5);
+    }
+  }
+</style>

@@ -79,6 +79,11 @@ place, autocapture is off, and every custom event must be added to
 `src/lib/analytics/events.ts` before it can be sent. With
 `PUBLIC_POSTHOG_KEY` unset the `posthog-js` chunk is never downloaded.
 
+**Meta Pixel is consent-gated.** Set `PUBLIC_META_PIXEL_ID` to enable it. The
+pixel only loads after the visitor allows measurement; consent is stored
+client-side (`localStorage` + cookie) because the site has no server runtime.
+`AdvertisingMeasurementControl` is ready for a future privacy page.
+
 **Islands must earn hydration.** Pages are static HTML. React and `motion` are
 available for genuinely interactive pieces, loaded with the narrowest client
 directive that works.

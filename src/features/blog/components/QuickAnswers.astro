@@ -19,16 +19,16 @@ const { items } = Astro.props;
 ---
 
 <section aria-labelledby="quick-answers-heading" class="flex flex-col gap-4">
-  <h2 id="quick-answers-heading" class="font-serif text-3xl text-ma-text">Quick answers</h2>
+  <h2 id="quick-answers-heading" class="font-deck text-3xl text-ma-text">Quick answers</h2>
   <div class="flex flex-col gap-3">
     {
       items.map(({ question, answer }) => (
-        <details class="ma-card group p-0">
+        <details class="ma-card ma-card--quiet group p-0">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-base font-semibold text-ma-text [&::-webkit-details-marker]:hidden">
             {question}
             <span
               aria-hidden="true"
-              class="text-ma-soft transition-transform duration-200 group-open:rotate-45"
+              class="text-ma-meta transition-transform duration-200 group-open:rotate-45"
             >
               +
             </span>

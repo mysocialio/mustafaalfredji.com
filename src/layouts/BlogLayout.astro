@@ -60,7 +60,7 @@ const schemas = [
   <ReadingProgress />
   <SiteHeader />
 
-  <main class="py-12 md:py-16">
+  <main id="main-content" class="py-12 md:py-16">
     <Container class="flex flex-col gap-12">
       <article class="flex flex-col gap-10">
         <header class="mx-auto flex w-full max-w-[var(--ma-prose-max)] flex-col gap-4">
@@ -73,7 +73,7 @@ const schemas = [
             {title}
           </h1>
           <p class="m-0 text-lg leading-relaxed text-ma-muted">{description}</p>
-          <p class="m-0 text-sm text-ma-soft">
+          <p class="m-0 text-sm text-ma-meta">
             <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
             {
               updatedDate && (

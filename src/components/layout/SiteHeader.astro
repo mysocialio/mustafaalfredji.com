@@ -1,31 +1,466 @@
 ---
-/** Site-wide top chrome: monogram home link plus primary nav. */
 import Container from '@/components/ui/Container.astro';
-import { SITE } from '@/lib/site';
 
 const { pathname } = Astro.url;
-const onBlog = pathname.startsWith('/blog');
+
+const links = [
+  {
+    label: 'Rebuild Yourself',
+    href: '/rebuild',
+    active: pathname.startsWith('/rebuild'),
+  },
+  {
+    label: 'Social Media Growth',
+    href: '/social-growth',
+    active: pathname.startsWith('/social-growth'),
+  },
+  {
+    label: 'AI',
+    href: '/ai',
+    active: pathname === '/ai' || pathname.startsWith('/ai/'),
+  },
+];
 ---
 
-<header class="border-b border-ma-line">
-  <Container class="flex h-[var(--ma-nav-height)] items-center justify-between">
-    <a
-      href="/"
-      class="font-serif text-xl text-ma-text no-underline transition-colors hover:text-ma-highlight"
-    >
-      {SITE.name}
-    </a>
-    <nav class="flex items-center gap-6 text-sm font-medium">
-      <a
-        href="/blog/"
-        class:list={[
-          'no-underline transition-colors hover:text-ma-text',
-          onBlog ? 'text-ma-text' : 'text-ma-muted',
-        ]}
-        aria-current={onBlog ? 'page' : undefined}
-      >
-        Blog
+<header class="site-header" data-site-header>
+  <Container wide>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a class="site-nav__brand" href="/" aria-label="Mustafa Alfredji home">
+        <img
+          class="site-nav__brand-mark"
+          src="/logos/brand-mark.png"
+          alt=""
+          width="28"
+          height="16"
+          loading="eager"
+        />
+        <span>Mustafa Alfredji</span>
       </a>
+
+      <button
+        class="site-nav__toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="site-nav-menu"
+        data-nav-toggle
+      >
+        <span>Menu</span>
+        <i aria-hidden="true"><span></span><span></span></i>
+      </button>
+
+      <div id="site-nav-menu" class="site-nav__menu" data-nav-menu>
+        <div class="site-nav__links">
+          {links.map(link => (
+            <a href={link.href} aria-current={link.active ? 'page' : undefined}>
+              {link.label}
+            </a>
+          ))}
+
+          <details class="site-nav__companies">
+            <summary>Companies</summary>
+            <div>
+              <a href="https://mysocial.io" target="_blank" rel="noopener noreferrer">
+                <span class="site-nav__companies-label">
+                  <img
+                    src="/logos/mysocial-icon.png"
+                    alt=""
+                    width="18"
+                    height="18"
+                    loading="lazy"
+                  />
+                  MySocial
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://elitestandard.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="site-nav__companies-label">
+                  <img
+                    src="/logos/elite-standard.png"
+                    alt=""
+                    width="18"
+                    height="18"
+                    loading="lazy"
+                  />
+                  Elite Standard
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </details>
+
+          <a href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>About</a>
+        </div>
+
+        <a class="site-nav__cta site-nav__cta--menu" href="/apply">Work With Me</a>
+      </div>
+
+      <a class="site-nav__cta site-nav__cta--top" href="/apply">Work With Me</a>
     </nav>
   </Container>
 </header>
+
+<script>
+  const headers = document.querySelectorAll<HTMLElement>('[data-site-header]');
+
+  headers.forEach(header => {
+    const toggle = header.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    const menu = header.querySelector<HTMLElement>('[data-nav-menu]');
+
+    if (!toggle || !menu) return;
+
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.addEventListener('click', event => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('pointerdown', event => {
+      if (!header.contains(event.target as Node)) setOpen(false);
+    });
+
+    const updateScrollState = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: var(--ma-z-nav);
+    top: 0;
+    min-height: var(--ma-nav-height);
+    border-bottom: 1px solid transparent;
+    background: color-mix(in srgb, var(--ma-bg) 76%, transparent);
+    backdrop-filter: blur(16px) saturate(1.05);
+    -webkit-backdrop-filter: blur(16px) saturate(1.05);
+    transition:
+      border-color var(--ma-duration-standard) var(--ma-ease-standard),
+      background var(--ma-duration-standard) var(--ma-ease-standard),
+      box-shadow var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    border-color: var(--ma-border-subtle);
+    background: color-mix(in srgb, var(--ma-bg) 96%, transparent);
+    box-shadow: var(--ma-shadow-sm);
+  }
+
+  .site-nav {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(11rem, 1fr) auto minmax(11rem, 1fr);
+    min-height: var(--ma-nav-height);
+    align-items: center;
+    gap: var(--ma-space-6);
+  }
+
+  .site-nav__brand {
+    display: inline-flex;
+    width: max-content;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ma-text);
+    font-size: 0.72rem;
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wordmark);
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .site-nav__brand-mark {
+    height: 0.95rem;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .site-nav__menu {
+    grid-column: 2;
+  }
+
+  .site-nav__links {
+    display: flex;
+    align-items: center;
+    gap: clamp(var(--ma-space-5), 2.5vw, var(--ma-space-8));
+  }
+
+  .site-nav__links > a,
+  .site-nav__companies summary {
+    color: var(--ma-text-muted);
+    cursor: pointer;
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    list-style: none;
+    text-decoration: none;
+    transition: color var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .site-nav__companies summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-nav__links > a:hover,
+  .site-nav__links > a[aria-current='page'],
+  .site-nav__companies summary:hover,
+  .site-nav__companies[open] summary {
+    color: var(--ma-text);
+  }
+
+  .site-nav__companies {
+    position: relative;
+  }
+
+  .site-nav__companies summary::after {
+    display: inline-block;
+    margin-inline-start: 0.35rem;
+    color: var(--ma-text-meta);
+    content: '⌄';
+    transform: translateY(-0.08rem);
+  }
+
+  .site-nav__companies[open] summary::after {
+    transform: rotate(180deg) translateY(-0.08rem);
+  }
+
+  .site-nav__companies > div {
+    position: absolute;
+    top: calc(100% + var(--ma-space-4));
+    left: 50%;
+    display: grid;
+    width: 13rem;
+    overflow: hidden;
+    padding: var(--ma-space-2);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-md);
+    transform: translateX(-50%);
+  }
+
+  .site-nav__companies > div a {
+    display: flex;
+    min-height: var(--ma-target-min);
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ma-space-3);
+    padding-inline: var(--ma-space-3);
+    border-radius: var(--ma-radius-sm);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    text-decoration: none;
+  }
+
+  .site-nav__companies > div a:hover {
+    background: var(--ma-surface-subtle);
+  }
+
+  .site-nav__companies > div span {
+    color: var(--ma-info);
+  }
+
+  .site-nav__companies-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ma-space-2);
+    color: var(--ma-text);
+  }
+
+  .site-nav__companies-label img {
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: var(--ma-radius-xs, 3px);
+    object-fit: contain;
+  }
+
+  .site-nav__cta {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    min-height: var(--ma-target-min);
+    align-items: center;
+    justify-content: center;
+    padding-inline: 1.15rem;
+    border: 1px solid var(--ma-action-primary);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-action-primary);
+    color: var(--ma-text-on-accent);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: none;
+    transition:
+      background var(--ma-duration-fast) var(--ma-ease-standard),
+      box-shadow var(--ma-duration-fast) var(--ma-ease-standard),
+      transform var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .site-nav__cta:hover {
+    background: var(--ma-action-primary-hover);
+    box-shadow: var(--ma-shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  .site-nav__cta--menu {
+    display: none;
+  }
+
+  .site-nav__toggle {
+    display: none;
+  }
+
+  @media (max-width: 980px) {
+    .site-nav {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--ma-space-3);
+    }
+
+    .site-nav__brand {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .site-nav__toggle {
+      grid-column: 2;
+      display: inline-flex;
+      min-width: var(--ma-target-min);
+      min-height: var(--ma-target-min);
+      align-items: center;
+      justify-content: center;
+      gap: var(--ma-space-2);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ma-text);
+      cursor: pointer;
+      font-size: var(--ma-text-sm);
+      font-weight: var(--ma-weight-semibold);
+    }
+
+    .site-nav__toggle i {
+      display: grid;
+      gap: 5px;
+      width: 1.2rem;
+    }
+
+    .site-nav__toggle i span {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transition: transform var(--ma-duration-fast) var(--ma-ease-standard);
+    }
+
+    .site-header.is-open .site-nav__toggle i span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .site-header.is-open .site-nav__toggle i span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    .site-nav__menu {
+      grid-column: 1 / -1;
+      position: absolute;
+      top: 100%;
+      right: calc(var(--ma-page-gutter) * -1);
+      left: calc(var(--ma-page-gutter) * -1);
+      display: none;
+      padding: var(--ma-space-3) var(--ma-page-gutter) var(--ma-space-5);
+      border-bottom: 1px solid var(--ma-border);
+      background: var(--ma-bg);
+      box-shadow: var(--ma-shadow-md);
+    }
+
+    .site-header.is-open .site-nav__menu {
+      display: block;
+    }
+
+    .site-nav__links {
+      display: grid;
+      gap: 0;
+    }
+
+    .site-nav__links > a,
+    .site-nav__companies summary {
+      display: flex;
+      min-height: var(--ma-target-min);
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ma-border-subtle);
+      font-size: var(--ma-text-sm);
+    }
+
+    .site-nav__companies > div {
+      position: static;
+      width: 100%;
+      padding: var(--ma-space-2) 0 var(--ma-space-3) var(--ma-space-4);
+      border: 0;
+      border-bottom: 1px solid var(--ma-border-subtle);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .site-nav__companies > div a {
+      padding-inline: 0;
+    }
+
+    .site-nav__cta--top {
+      display: none;
+    }
+
+    .site-nav__cta--menu {
+      display: inline-flex;
+      width: 100%;
+      margin-block-start: var(--ma-space-4);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .site-nav__brand {
+      max-width: 9rem;
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+    }
+
+    .site-nav__toggle > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .site-nav__cta {
+      padding-inline: 0.68rem;
+    }
+  }
+</style>

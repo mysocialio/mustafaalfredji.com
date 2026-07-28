@@ -1,0 +1,58 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /social-growth/creators — speaks only to creators and personal brands.
+ * First offer: MySocial. Launch stub; grows into a full page separately.
+ */
+
+const NEXT = [
+  {
+    title: 'MySocial',
+    description:
+      'The intelligence layer: your content, audience and performance as living context for everything you make.',
+    cta: 'Explore MySocial',
+    href: 'https://mysocial.io',
+    external: true,
+  },
+  {
+    title: 'The Social Growth Blueprint',
+    description: 'A creator growth strategy built on your actual data — not generic advice.',
+    cta: 'Apply for a Blueprint',
+    href: '/social-growth/blueprint',
+  },
+  {
+    title: 'MySocial VIP',
+    description: 'Turn audience demand into an owned product, offer and funnel.',
+    cta: 'Explore MySocial VIP',
+    href: '/social-growth/vip',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Social Growth for Creators — Mustafa Alfredji"
+  description="Use your content history, audience reactions and performance data to create strategically, grow with certainty and build products your audience already wants."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      breadcrumb={{ label: 'Social growth', href: '/social-growth' }}
+      eyebrow="For creators and personal brands"
+      heading="Build an Audience Business That Compounds."
+      lede="Use your content history, audience reactions and performance data to create more strategically, grow with more certainty and build products your audience already wants."
+      cta={{ label: 'Start With MySocial', href: 'https://mysocial.io', external: true }}
+      microcopy="Free to start"
+    />
+
+    <LandingSection kicker="Where to go next" heading="Built for creators.">
+      <LinkRows items={NEXT} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>

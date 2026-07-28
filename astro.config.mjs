@@ -24,6 +24,11 @@ const blogLastmod = loadBlogLastmodMap();
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://mustafaalfredji.com',
   output: 'static',
+  // Old service URLs, superseded by the offer architecture (2026-07).
+  redirects: {
+    '/personal-brand-strategy': '/social-growth',
+    '/ai-transformation': '/ai',
+  },
   integrations: [
     react(),
     mdx(),

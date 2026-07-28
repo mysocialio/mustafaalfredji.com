@@ -34,13 +34,13 @@ const FALLBACK_URL = 'https://mustafaalfredji.com';
 export const SITE: SiteConfig = {
   name: 'Mustafa Alfredji',
   url: (import.meta.env.PUBLIC_SITE_URL ?? FALLBACK_URL).replace(/\/+$/, ''),
-  defaultTitle: 'Mustafa Alfredji — Building products with clarity',
+  defaultTitle: 'Mustafa Alfredji — Choose the Transformation That Matters Now',
   description:
-    'Personal site of Mustafa Alfredji — founder and engineer building calm, considered software.',
+    'Choose a path to rebuild yourself, build authority around your expertise, or rebuild your business around AI.',
   locale: 'en',
   ogLocale: 'en_US',
   ogImage: null,
   twitterHandle: null,
-  jobTitle: 'Founder & Engineer',
+  jobTitle: 'Founder & Operator',
   sameAs: [],
 };

@@ -21,7 +21,7 @@ const items = [
 ];
 ---
 
-<nav aria-label="Blog topics" class="flex flex-wrap gap-2">
+<nav aria-label="Blog hubs" class="flex flex-wrap gap-2">
   {
     items.map(item => (
       <a
@@ -30,7 +30,7 @@ const items = [
         class:list={[
           'ma-badge no-underline transition-colors',
           item.active
-            ? 'border-ma-line-strong bg-ma-accent text-ma-on-accent'
+            ? 'border-ma-line-strong bg-ma-primary text-ma-on-accent'
             : 'hover:border-ma-line-strong hover:text-ma-text',
         ]}
       >

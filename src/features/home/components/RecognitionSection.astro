@@ -1,0 +1,119 @@
+---
+import Container from '@/components/ui/Container.astro';
+import { RECOGNITION } from '@/features/home/lib/content';
+
+/**
+ * Identity recognition, directly after the scale strip. The visitor sees
+ * the kind of person this site is for — themselves — before the page names
+ * the problem. Elevating, never diagnosing: no cards, no graphics, just a
+ * quiet ruled list and a line that hands their identity back to them.
+ */
+---
+
+<section class="recognition" aria-labelledby="recognition-heading">
+  <Container wide>
+    <div class="recognition__inner">
+      <header>
+        <p class="ma-kicker">{RECOGNITION.kicker}</p>
+        <h2 id="recognition-heading">{RECOGNITION.headline}</h2>
+      </header>
+
+      <div class="recognition__body">
+        <p class="recognition__lead">{RECOGNITION.lead}</p>
+        <p class="recognition__intro">{RECOGNITION.intro}</p>
+
+        <ul class="recognition__consequences" role="list">
+          {RECOGNITION.items.map(item => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <div class="recognition__closing">
+          {RECOGNITION.closing.map(line => (
+            <p>{line}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .recognition {
+    padding-block: clamp(var(--ma-space-20), 9vw, var(--ma-space-32));
+    background: var(--ma-bg);
+  }
+
+  .recognition__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(var(--ma-space-10), 6vw, var(--ma-space-20));
+    align-items: start;
+  }
+
+  .recognition__inner h2 {
+    max-width: 18ch;
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .recognition__lead {
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-2xl);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.2;
+  }
+
+  .recognition__intro {
+    max-width: 34rem;
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .recognition__consequences {
+    margin: var(--ma-space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recognition__consequences li {
+    padding-block: var(--ma-space-4);
+    border-top: 1px solid var(--ma-border);
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-xl);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.3;
+  }
+
+  .recognition__consequences li:last-child {
+    border-bottom: 1px solid var(--ma-border);
+  }
+
+  .recognition__closing {
+    margin: var(--ma-space-8) 0 0;
+  }
+
+  .recognition__closing p {
+    max-width: 34rem;
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-2xl);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.25;
+  }
+
+  .recognition__closing p + p {
+    margin-block-start: var(--ma-space-2);
+  }
+
+  @media (max-width: 840px) {
+    .recognition__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

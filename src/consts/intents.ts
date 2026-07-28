@@ -1,12 +1,12 @@
 /**
- * Post intents — what a post is *for*.
+ * Post intents — the movement an insight should create in the reader.
  *
- * Intent does not create routes. It exists to keep recommendations coherent:
- * the related-posts scorer only pairs posts whose intents make sense together
- * (an announcement should not surface under a deep tutorial, for example).
+ * Intent does not create routes and is separate from editorial format. It
+ * keeps recommendations coherent by moving readers sideways or forward
+ * through Mustafa's diagnose → reframe → build → prove → decide journey.
  */
 
-export const BLOG_INTENTS = ['essay', 'tutorial', 'note', 'announcement'] as const;
+export const BLOG_INTENTS = ['diagnose', 'reframe', 'build', 'prove', 'decide'] as const;
 
 export type BlogIntent = (typeof BLOG_INTENTS)[number];
 
@@ -15,8 +15,9 @@ export type BlogIntent = (typeof BLOG_INTENTS)[number];
  * Rows are the current post, values are acceptable related posts.
  */
 export const INTENT_COMPATIBILITY: Record<BlogIntent, readonly BlogIntent[]> = {
-  essay: ['essay', 'tutorial', 'note'],
-  tutorial: ['tutorial', 'essay', 'note'],
-  note: ['note', 'essay', 'tutorial'],
-  announcement: ['announcement', 'essay'],
+  diagnose: ['diagnose', 'reframe', 'build'],
+  reframe: ['diagnose', 'reframe', 'build', 'prove'],
+  build: ['build', 'prove', 'decide'],
+  prove: ['build', 'prove', 'decide'],
+  decide: ['prove', 'decide'],
 };

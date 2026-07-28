@@ -1,0 +1,193 @@
+/**
+ * Canela + Söhne — self-hosted web fonts.
+ *
+ * The `.woff2` files in `public/fonts/` are generated from `assets/fonts/` by
+ * `scripts/build-webfonts.py`. Both source and output are gitignored, because
+ * this repository is public and both families are commercially licensed.
+ *
+ * ⚠ These are currently TRIAL cuts. They carry a stripped character set
+ * (Canela 74 codepoints, Söhne 68 — no apostrophe, em dash, colon or
+ * parentheses) and their licences do not permit public deployment. Fine for
+ * local development; swap in the retail files and re-run the build script
+ * before shipping. See TYPOGRAPHY.md.
+ *
+ * The fallbacks at the bottom are load-bearing, not decorative: CSS font
+ * matching is per-character, so any glyph the trial cut lacks falls through to
+ * Georgia or Helvetica Neue instead of rendering as a missing-glyph box.
+ */
+
+/* --------------------------------------------------------------------------
+ * Canela — display optical size, 48px and up
+ * ----------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+ * Canela Deck — mid-size optical size, roughly 24–48px
+ * ----------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Canela Deck';
+  src: url('/fonts/CanelaDeck-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Canela Deck';
+  src: url('/fonts/CanelaDeck-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+ * Canela Text — editorial reading optical size, below 24px
+ * ----------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Canela Text';
+  src: url('/fonts/CanelaText-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Canela Text';
+  src: url('/fonts/CanelaText-RegularItalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+ * Söhne — Buch 400, Kräftig 500, Halbfett 600, Dreiviertelfett 700
+ * ----------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Soehne';
+  src: url('/fonts/Soehne-Buch.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne';
+  src: url('/fonts/Soehne-BuchKursiv.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne';
+  src: url('/fonts/Soehne-Kraeftig.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne';
+  src: url('/fonts/Soehne-Halbfett.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne';
+  src: url('/fonts/Soehne-Dreiviertelfett.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soehne Mono';
+  src: url('/fonts/SoehneMono-Buch.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+ * Metric-matched fallbacks.
+ *
+ * Each Canela optical size gets its own fallback because their x-heights
+ * differ enough to matter: Display 0.477em, Deck 0.493em, Text 0.506em against
+ * Georgia's 0.481em. `size-adjust` scales the fallback so its x-height matches
+ * the cut it stands in for; the ascent and descent overrides replace the
+ * fallback's vertical metrics with the real face's, so line boxes do not reflow
+ * on swap — or when an individual missing glyph falls through mid-sentence.
+ *
+ * All values are measured from the binaries in `assets/fonts/`, not estimated.
+ * Söhne's x-height is 0.523em against Helvetica Neue's 0.517em and Arial's
+ * 0.5186em, so a single 101% adjustment serves both platforms to within half a
+ * percent. Its ascent and descent are unusually generous for a grotesk
+ * (1.037 / 0.289), which is why the overrides matter more here than for Canela.
+ * ----------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Canela Fallback';
+  src:
+    local('Georgia'),
+    local('Times New Roman');
+  size-adjust: 99%;
+  ascent-override: 77.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Canela Deck Fallback';
+  src:
+    local('Georgia'),
+    local('Times New Roman');
+  size-adjust: 102.4%;
+  ascent-override: 77.9%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Canela Text Fallback';
+  src:
+    local('Georgia'),
+    local('Times New Roman');
+  size-adjust: 105.1%;
+  ascent-override: 77.9%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Soehne Fallback';
+  src:
+    local('Helvetica Neue'),
+    local('Arial');
+  size-adjust: 101%;
+  ascent-override: 103.7%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}

@@ -7,7 +7,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title={NOT_FOUND.title} description={NOT_FOUND.lede} noindex bodyClass="flex flex-col">
-  <main class="flex-1">
+  <main id="main-content" class="flex-1">
     <Section innerClass="flex flex-col items-start gap-5">
       <p class="ma-kicker">{NOT_FOUND.code}</p>
       <h1

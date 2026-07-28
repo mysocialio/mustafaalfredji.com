@@ -18,8 +18,10 @@ const { post, priority = false } = Astro.props;
 const { title, description, heroImage, heroAlt, hubs } = post.data;
 ---
 
-<article class="ma-card group relative flex flex-col gap-4 overflow-hidden p-0">
-  <div class="aspect-[1200/630] overflow-hidden border-b border-ma-line bg-ma-sand">
+<article
+  class="ma-card ma-card--editorial ma-card--interactive group relative flex flex-col gap-4 overflow-hidden p-0"
+>
+  <div class="aspect-[1200/630] overflow-hidden border-b border-ma-line bg-ma-bg-soft">
     <Image
       src={heroImage}
       alt={heroAlt}
@@ -31,11 +33,11 @@ const { title, description, heroImage, heroAlt, hubs } = post.data;
   </div>
 
   <div class="flex flex-1 flex-col gap-3 px-6 pb-6">
-    <p class="text-xs font-semibold uppercase tracking-wider text-ma-soft">
+    <p class="text-xs font-semibold uppercase tracking-wider text-ma-meta">
       {hubs.map(hub => HUB_META[hub].label).join(' · ')}
     </p>
 
-    <h3 class="font-serif text-2xl leading-tight text-ma-text">
+    <h3 class="font-deck text-2xl leading-tight text-ma-text">
       <a href={blogPath.post(post.id)} class="no-underline after:absolute after:inset-0">
         {title}
       </a>
@@ -43,7 +45,7 @@ const { title, description, heroImage, heroAlt, hubs } = post.data;
 
     <p class="text-sm leading-relaxed text-ma-muted">{description}</p>
 
-    <p class="mt-auto pt-2 text-xs text-ma-soft">
+    <p class="mt-auto pt-2 text-xs text-ma-meta">
       <time datetime={postDate(post).toISOString()}>{formatDate(postDate(post))}</time>
       {' · '}
       {formatReadingTime(post.body ?? '')}

@@ -23,7 +23,7 @@ const { posts, page: currentPage, totalPages } = paginatePosts(allPosts, page);
 const origin = Astro.site?.origin;
 const title = currentPage > 1 ? `Blog — Page ${currentPage}` : 'Blog';
 const description =
-  'Writing on building products, AI engineering, and what running a company actually teaches you.';
+  'Insights on building the person, building the brand, and building the systems that create real leverage.';
 
 const schema = breadcrumbSchema([
   { name: 'Home', url: canonicalUrl('/', origin) },
@@ -34,7 +34,7 @@ const schema = breadcrumbSchema([
 <BaseLayout title={title} description={description} schema={schema}>
   <SiteHeader />
 
-  <main class="py-12 md:py-16">
+  <main id="main-content" class="py-12 md:py-16">
     <Container class="flex flex-col gap-10">
       <header class="flex flex-col gap-4">
         <h1

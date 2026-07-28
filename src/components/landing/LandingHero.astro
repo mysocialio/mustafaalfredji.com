@@ -1,0 +1,93 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+
+/**
+ * Shared hero primitive for landing pages. Pages own their story and
+ * composition — this only standardises the opening block: eyebrow, headline,
+ * lede, one primary action. Anything page-specific goes in the default slot,
+ * rendered under the action row.
+ */
+type Props = {
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  cta?: { label: string; href: string; external?: boolean };
+  microcopy?: string;
+  breadcrumb?: { label: string; href: string };
+};
+
+const { eyebrow, heading, lede, cta, microcopy, breadcrumb } = Astro.props;
+---
+
+<section class="landing-hero">
+  <Container wide>
+    {breadcrumb && (
+      <a class="landing-hero__breadcrumb" href={breadcrumb.href}>
+        ← {breadcrumb.label}
+      </a>
+    )}
+    <p class="ma-kicker">{eyebrow}</p>
+    <h1>{heading}</h1>
+    <p class="landing-hero__lede">{lede}</p>
+
+    {cta && (
+      <div class="landing-hero__action">
+        <Button href={cta.href} target={cta.external ? '_blank' : undefined}>
+          {cta.label}
+        </Button>
+        {microcopy && <small>{microcopy}</small>}
+      </div>
+    )}
+
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .landing-hero {
+    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-24));
+  }
+
+  .landing-hero__breadcrumb {
+    display: inline-block;
+    margin-block-end: var(--ma-space-6);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: none;
+  }
+
+  .landing-hero__breadcrumb:hover {
+    color: var(--ma-text);
+  }
+
+  .landing-hero h1 {
+    max-width: 56rem;
+    margin: var(--ma-space-5) 0 0;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+  }
+
+  .landing-hero__lede {
+    max-width: 44rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .landing-hero__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ma-space-4);
+    margin-block-start: var(--ma-space-9);
+  }
+
+  .landing-hero__action small {
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+  }
+</style>

@@ -1,0 +1,151 @@
+---
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PATTERNS } from '@/features/home/lib/content';
+
+/**
+ * Interim pattern router. The full nine-question diagnostic replaces this
+ * page; until it ships, the six patterns are tappable rows, each routing to
+ * its antidote — nobody exits into nothing.
+ */
+---
+
+<BaseLayout
+  title="Find What Fits — Mustafa Alfredji"
+  description="Six common problems, six ways I help — personal branding and organic reach, AI strategy, and standards that stick. Find where to start."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <section class="pattern">
+      <Container wide>
+        <p class="ma-kicker">Start here</p>
+        <h1>What do you want to fix?</h1>
+        <p class="pattern__lede">
+          The full quiz is coming. For now, do it the direct way: find the
+          problem that sounds like you, and start with its fix.
+        </p>
+
+        <div class="pattern__rows">
+          {PATTERNS.items.map(pattern => (
+            <a
+              href={pattern.antidote.href}
+              target={pattern.antidote.external ? '_blank' : undefined}
+              rel={pattern.antidote.external ? 'noopener noreferrer' : undefined}
+            >
+              <span class="pattern__index">{pattern.index}</span>
+              <div class="pattern__content">
+                <h2>{pattern.name}</h2>
+                <p>{pattern.tell}</p>
+              </div>
+              <span class="pattern__cta">
+                {pattern.antidote.label}
+                <i aria-hidden="true">{pattern.antidote.external ? '↗' : '→'}</i>
+              </span>
+            </a>
+          ))}
+        </div>
+      </Container>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .pattern {
+    padding-block: clamp(var(--ma-space-20), 10vw, var(--ma-space-32));
+  }
+
+  .pattern h1 {
+    max-width: 56rem;
+    margin: var(--ma-space-5) 0 0;
+    font-size: var(--ma-type-display-size);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+  }
+
+  .pattern__lede {
+    max-width: 44rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .pattern__rows {
+    margin-block-start: clamp(var(--ma-space-12), 7vw, var(--ma-space-20));
+    border-top: 1px solid var(--ma-border);
+  }
+
+  .pattern__rows > a {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    gap: clamp(var(--ma-space-5), 4vw, var(--ma-space-12));
+    align-items: center;
+    padding: var(--ma-space-7) var(--ma-space-4);
+    border-bottom: 1px solid var(--ma-border);
+    color: var(--ma-text);
+    text-decoration: none;
+    transition:
+      background var(--ma-duration-standard) var(--ma-ease-standard),
+      padding var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .pattern__rows > a:hover,
+  .pattern__rows > a:focus-visible {
+    background: var(--ma-surface-subtle);
+    padding-inline: var(--ma-space-6);
+  }
+
+  .pattern__index {
+    align-self: start;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+  }
+
+  .pattern__content h2 {
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.05;
+  }
+
+  .pattern__content p {
+    max-width: 44rem;
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: 1.6;
+  }
+
+  .pattern__cta {
+    min-width: 11rem;
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-align: right;
+  }
+
+  .pattern__cta i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+
+  @media (max-width: 760px) {
+    .pattern__rows > a {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .pattern__cta {
+      grid-column: 2;
+      min-width: 0;
+      text-align: left;
+    }
+  }
+</style>

@@ -1,22 +1,13 @@
 /**
- * Blog hubs — the topic pillars.
+ * Blog hubs — the three permanent worlds of Mustafa's personal brand.
  *
- * Every post must belong to at least one hub, and each hub gets an archive
- * page at `/blog/hub/{slug}/`. Keep this list short and stable: hubs are
- * navigation and SEO structure, not tags.
- *
- * PLACEHOLDER VALUES — replace with your real pillars. Everything (schema
- * validation, archive routes, hub nav, the blog registry) derives from this
- * file, so renaming a hub here is the only edit needed. Existing posts must
- * then be updated to match or the build fails validation.
+ * Every post has one primary hub (the first value in frontmatter) and may
+ * have one secondary hub when it genuinely connects two worlds. Hubs create
+ * navigation and SEO structure at `/blog/hub/{slug}/`; narrower subjects
+ * belong in topics rather than becoming more hubs.
  */
 
-export const BLOG_HUBS = [
-  'building-products',
-  'ai-engineering',
-  'founder-lessons',
-  'engineering-craft',
-] as const;
+export const BLOG_HUBS = ['build-the-person', 'build-the-brand', 'build-the-system'] as const;
 
 export type BlogHub = (typeof BLOG_HUBS)[number];
 
@@ -26,21 +17,20 @@ type HubMeta = {
 };
 
 export const HUB_META: Record<BlogHub, HubMeta> = {
-  'building-products': {
-    label: 'Building Products',
-    description: 'Shipping software people want — product decisions, launches, and lessons from the build.',
+  'build-the-person': {
+    label: 'Build the Person',
+    description:
+      'Identity, standards, emotional clarity, performance, and the body required to hold the next level.',
   },
-  'ai-engineering': {
-    label: 'AI Engineering',
-    description: 'Working with LLMs, agents, and the systems that make AI useful in real products.',
+  'build-the-brand': {
+    label: 'Build the Brand',
+    description:
+      'Positioning, voice, content, audience intelligence, and the systems that turn expertise into demand.',
   },
-  'founder-lessons': {
-    label: 'Founder Lessons',
-    description: 'What running a company actually teaches you — the parts that do not fit in a pitch deck.',
-  },
-  'engineering-craft': {
-    label: 'Engineering Craft',
-    description: 'Code quality, architecture, and the habits that keep software calm to work on.',
+  'build-the-system': {
+    label: 'Build the System',
+    description:
+      'AI, products, software, workflows, and founder lessons about turning clear thinking into leverage.',
   },
 };
 

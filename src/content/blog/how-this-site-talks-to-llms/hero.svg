@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f3f1ec" />
-  <g fill="#ffffff" stroke="#e3e0da">
+  <rect width="1200" height="630" fill="#E6DED2" />
+  <g fill="#F5F1EA" stroke="#CFC6BA">
     <rect x="140" y="140" width="360" height="350" rx="18" />
   </g>
-  <g fill="#e3e0da">
+  <g fill="#CFC6BA">
     <rect x="180" y="185" width="200" height="14" rx="7" />
     <rect x="180" y="225" width="280" height="10" rx="5" />
     <rect x="180" y="253" width="280" height="10" rx="5" />
@@ -13,23 +13,23 @@
     <rect x="180" y="381" width="280" height="10" rx="5" />
     <rect x="180" y="409" width="180" height="10" rx="5" />
   </g>
-  <rect x="180" y="185" width="80" height="14" rx="7" fill="#b2552f" />
-  <g fill="none" stroke="#b2552f" stroke-width="2">
+  <rect x="180" y="185" width="80" height="14" rx="7" fill="#536A83" />
+  <g fill="none" stroke="#536A83" stroke-width="2">
     <path d="M500 315h140" stroke-dasharray="2 8" stroke-linecap="round" />
   </g>
-  <g fill="none" stroke="#14151a" stroke-width="1.5">
+  <g fill="none" stroke="#17191C" stroke-width="1.5">
     <circle cx="780" cy="315" r="120" opacity="0.85" />
     <circle cx="780" cy="315" r="70" opacity="0.5" />
   </g>
-  <g fill="#b2552f">
+  <g fill="#A78450">
     <circle cx="780" cy="315" r="9" />
     <circle cx="780" cy="195" r="6" />
     <circle cx="900" cy="315" r="6" />
     <circle cx="780" cy="435" r="6" />
     <circle cx="660" cy="315" r="6" />
   </g>
-  <g stroke="#b2552f" stroke-width="1" opacity="0.5">
+  <g stroke="#536A83" stroke-width="1" opacity="0.5">
     <path d="M780 315L780 195M780 315L900 315M780 315L780 435M780 315L660 315" />
   </g>
-  <rect x="0.5" y="0.5" width="1199" height="629" fill="none" stroke="#e3e0da" />
+  <rect x="0.5" y="0.5" width="1199" height="629" fill="none" stroke="#CFC6BA" />
 </svg>

@@ -1,0 +1,189 @@
+---
+import Container from '@/components/ui/Container.astro';
+import { ARSENAL } from '@/features/home/lib/content';
+
+/**
+ * The shelf. Three altitudes presented left to right — system, software, me —
+ * so choosing a price level reads as choosing a style of help. Prices shown
+ * proudly; the diagnostic microcopy catches the undecided.
+ */
+---
+
+<section id="arsenal" class="arsenal" aria-labelledby="arsenal-heading">
+  <Container wide>
+    <header class="arsenal__header">
+      <p class="ma-kicker">{ARSENAL.kicker}</p>
+      <h2 id="arsenal-heading">{ARSENAL.headline}</h2>
+      <p>{ARSENAL.intro}</p>
+    </header>
+
+    <div class="arsenal__shelf">
+      {ARSENAL.columns.map(column => (
+        <div class="arsenal__column">
+          <h3>{column.label}</h3>
+          {column.items.map(item => (
+            <article>
+              <div class="arsenal__item-head">
+                <h4>{item.name}</h4>
+                <span>{item.price}</span>
+              </div>
+              <p>{item.description}</p>
+              <a
+                href={item.cta.href}
+                target={item.cta.external ? '_blank' : undefined}
+                rel={item.cta.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.cta.label}
+                <i aria-hidden="true">{item.cta.external ? '↗' : '→'}</i>
+              </a>
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <p class="arsenal__microcopy">
+      {ARSENAL.microcopy}
+      <a href={ARSENAL.microcopyCta.href}>{ARSENAL.microcopyCta.label} →</a>
+    </p>
+  </Container>
+</section>
+
+<style>
+  .arsenal {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-5));
+    padding-block: clamp(var(--ma-space-20), 9vw, var(--ma-space-32));
+    border-block: 1px solid var(--ma-border);
+    background: var(--ma-surface-subtle);
+  }
+
+  .arsenal__header {
+    max-width: 50rem;
+  }
+
+  .arsenal__header h2 {
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .arsenal__header > p:last-child {
+    max-width: 44rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .arsenal__shelf {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block-start: clamp(var(--ma-space-12), 7vw, var(--ma-space-20));
+    border: 1px solid var(--ma-border);
+    background: var(--ma-surface-raised);
+    border-radius: var(--ma-radius-lg);
+    box-shadow: var(--ma-shadow-sm);
+    overflow: hidden;
+  }
+
+  .arsenal__column {
+    display: flex;
+    flex-direction: column;
+    padding: var(--ma-space-8) var(--ma-space-6);
+  }
+
+  .arsenal__column + .arsenal__column {
+    border-left: 1px solid var(--ma-border);
+  }
+
+  .arsenal__column h3 {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .arsenal__column article {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-block-start: var(--ma-space-6);
+    padding-block-start: var(--ma-space-6);
+    border-block-start: 1px solid var(--ma-border-subtle);
+  }
+
+  .arsenal__item-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-2) var(--ma-space-3);
+    align-items: baseline;
+  }
+
+  .arsenal__item-head h4 {
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.1;
+  }
+
+  .arsenal__item-head span {
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .arsenal__column article p {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.65;
+  }
+
+  .arsenal__column article a {
+    margin-block-start: var(--ma-space-5);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+
+  .arsenal__column article a i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+
+  .arsenal__microcopy {
+    margin: var(--ma-space-8) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+  }
+
+  .arsenal__microcopy a {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-text);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+
+  @media (max-width: 900px) {
+    .arsenal__shelf {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .arsenal__column + .arsenal__column {
+      border-top: 1px solid var(--ma-border);
+      border-left: 0;
+    }
+  }
+</style>

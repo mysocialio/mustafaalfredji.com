@@ -1,0 +1,216 @@
+---
+import Container from '@/components/ui/Container.astro';
+import { DOORS } from '@/features/home/lib/content';
+
+/**
+ * Segmentation, after the story. Each door leads with the visitor's felt
+ * experience, proves recognition, then offers two exits at two altitudes —
+ * something to buy tonight, and the application.
+ */
+---
+
+<section id="doors" class="doors" aria-labelledby="doors-heading">
+  <Container wide>
+    <header class="doors__header">
+      <p class="ma-kicker">Where I help</p>
+      <h2 id="doors-heading">{DOORS.headline}</h2>
+    </header>
+
+    <div class="doors__list">
+      {DOORS.items.map(door => (
+        <article class="door">
+          <span class="door__index">{door.index}</span>
+
+          <div class="door__body">
+            <h3>{door.headline}</h3>
+
+            <div class="door__recognition">
+              <p>This is you if:</p>
+              <ul>
+                {door.recognition.map(line => <li>{line}</li>)}
+              </ul>
+            </div>
+
+            <p class="door__promise">{door.promise}</p>
+          </div>
+
+          <div class="door__exits">
+            {door.exits.map(exit => (
+              <div class="door__exit">
+                <p class="door__exit-label">{exit.label}</p>
+                <p class="door__exit-text">{exit.text}</p>
+                <a
+                  href={exit.cta.href}
+                  target={exit.cta.external ? '_blank' : undefined}
+                  rel={exit.cta.external ? 'noopener noreferrer' : undefined}
+                >
+                  {exit.cta.label}
+                  <i aria-hidden="true">{exit.cta.external ? '↗' : '→'}</i>
+                </a>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .doors {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-5));
+    padding-block: clamp(var(--ma-space-24), 10vw, var(--ma-space-32));
+    background: var(--ma-bg);
+  }
+
+  .doors__header {
+    max-width: 50rem;
+  }
+
+  .doors__header h2 {
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .doors__list {
+    margin-block-start: clamp(var(--ma-space-12), 7vw, var(--ma-space-20));
+    border-top: 1px solid var(--ma-border);
+  }
+
+  .door {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    gap: clamp(var(--ma-space-5), 4vw, var(--ma-space-12));
+    padding: clamp(var(--ma-space-10), 5vw, var(--ma-space-14)) var(--ma-space-4);
+    border-bottom: 1px solid var(--ma-border);
+  }
+
+  .door__index {
+    align-self: start;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+  }
+
+  .door__body h3 {
+    max-width: 26ch;
+    margin: 0;
+    font-family: var(--ma-font-display);
+    font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: 0.98;
+  }
+
+  .door__recognition {
+    margin-block-start: var(--ma-space-6);
+  }
+
+  .door__recognition > p {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .door__recognition ul {
+    margin: var(--ma-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .door__recognition li {
+    position: relative;
+    max-width: 40rem;
+    padding-inline-start: var(--ma-space-6);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-body);
+  }
+
+  .door__recognition li + li {
+    margin-block-start: var(--ma-space-3);
+  }
+
+  .door__recognition li::before {
+    position: absolute;
+    left: 0;
+    color: var(--ma-detail-strong);
+    content: '—';
+  }
+
+  .door__promise {
+    max-width: 40rem;
+    margin: var(--ma-space-6) 0 0;
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-body);
+  }
+
+  .door__exits {
+    display: grid;
+    align-content: start;
+    align-self: start;
+    gap: var(--ma-space-6);
+  }
+
+  .door__exit {
+    padding: var(--ma-space-5);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+  }
+
+  .door__exit-label {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .door__exit-text {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.6;
+  }
+
+  .door__exit a {
+    display: inline-flex;
+    margin-block-start: var(--ma-space-4);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+
+  .door__exit a i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+
+  @media (max-width: 960px) {
+    .door {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+    }
+
+    .door__exits {
+      grid-column: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .door__exits {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

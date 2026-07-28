@@ -1,0 +1,558 @@
+---
+import Container from '@/components/ui/Container.astro';
+import { JAR } from '@/features/home/lib/content';
+
+/**
+ * The DIY objection, staged as a scene instead of a paragraph: the visitor's
+ * own words as a giant pull-quote on a dark band, answered beside a chart
+ * where "on your own" keeps restarting while "with a system" compounds.
+ */
+---
+
+<section class="jar" aria-labelledby="jar-heading">
+  <Container wide>
+    <div class="jar__inner">
+      <div class="jar__copy">
+        <blockquote class="jar__blockquote">
+          <span class="jar__mark" aria-hidden="true">“</span>
+          <p class="jar__question">{JAR.quote}</p>
+        </blockquote>
+
+        <h2 id="jar-heading">{JAR.headline}</h2>
+        {JAR.body.map(line => <p class="jar__body">{line}</p>)}
+        <p class="jar__close">{JAR.close}</p>
+      </div>
+
+      <figure
+        class="jar__chart"
+        data-jar-chart
+        aria-label="Progress over three months: on your own, repeated restarts stay flat; with a system, results compound."
+      >
+        <figcaption>{JAR.chart.label}</figcaption>
+
+        <svg viewBox="0 0 320 200" focusable="false" aria-hidden="true">
+          <defs>
+            <linearGradient id="jar-system-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop
+                offset="0%"
+                style="stop-color: var(--jar-signal); stop-opacity: 0.16"
+              />
+              <stop
+                offset="100%"
+                style="stop-color: var(--jar-signal); stop-opacity: 0"
+              />
+            </linearGradient>
+          </defs>
+
+          <line class="chart__floor" x1="10" y1="180" x2="310" y2="180" />
+          <g class="chart__ticks">
+            <line x1="10" y1="180" x2="10" y2="187" />
+            <line x1="160" y1="180" x2="160" y2="187" />
+            <line x1="310" y1="180" x2="310" y2="187" />
+          </g>
+          <path
+            class="chart__fill"
+            d="M10 178 C120 174 210 140 306 34 L306 178 Z"
+          />
+          <path
+            class="chart__alone"
+            pathLength="1"
+            d="M10 178 L80 148 L84 176 L150 144 L154 176 L226 140 L230 176 L306 150"
+          />
+          <g class="chart__resets">
+            <circle cx="80" cy="148" r="2" />
+            <circle cx="150" cy="144" r="2" />
+            <circle cx="226" cy="140" r="2" />
+          </g>
+          <circle class="chart__alone-end" cx="306" cy="150" r="2.5" />
+          <path
+            class="chart__system"
+            pathLength="1"
+            d="M10 178 C120 174 210 140 306 34"
+          />
+          <g class="chart__gap">
+            <line x1="306" y1="146" x2="306" y2="48" />
+            <text x="298" y="100" text-anchor="end">THE GAP</text>
+          </g>
+          <circle class="chart__rider" r="2.75" />
+          <g class="chart__end">
+            <circle class="chart__ping" cx="306" cy="34" r="8" />
+            <circle class="chart__halo" cx="306" cy="34" r="8" />
+            <circle class="chart__dot" cx="306" cy="34" r="3.25" />
+          </g>
+        </svg>
+
+        <div class="chart__axis" aria-hidden="true">
+          {JAR.chart.axis.map(year => <span>{year}</span>)}
+        </div>
+
+        <div class="chart__meta" aria-hidden="true">
+          <span class="chart__meta-alone"><i></i>{JAR.chart.alone}</span>
+          <span class="chart__meta-good"><i></i>{JAR.chart.withSystem}</span>
+        </div>
+      </figure>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .jar {
+    padding-block: clamp(var(--ma-space-20), 9vw, var(--ma-space-32));
+    background:
+      radial-gradient(
+        circle at 88% 8%,
+        color-mix(in srgb, var(--ma-detail) 13%, transparent),
+        transparent 42%
+      ),
+      var(--ma-surface-inverse);
+    color: var(--ma-text-on-inverse);
+  }
+
+  .jar__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+    gap: clamp(var(--ma-space-12), 8vw, var(--ma-space-24));
+    align-items: center;
+  }
+
+  /* ---- The quote --------------------------------------------------------- */
+
+  .jar__blockquote {
+    position: relative;
+    margin: 0;
+    padding-block-start: clamp(var(--ma-space-10), 6vw, var(--ma-space-14));
+  }
+
+  .jar__mark {
+    position: absolute;
+    top: 0;
+    left: -0.04em;
+    color: var(--ma-detail);
+    font-family: var(--ma-font-editorial);
+    font-size: clamp(7rem, 11vw, 10rem);
+    line-height: 1;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .jar__question {
+    position: relative;
+    max-width: 20ch;
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: clamp(2.3rem, 4.6vw, 3.75rem);
+    font-style: italic;
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.12;
+  }
+
+  /* ---- The answer -------------------------------------------------------- */
+
+  .jar__copy h2 {
+    margin: clamp(var(--ma-space-8), 5vw, var(--ma-space-12)) 0 0;
+    padding-block-start: var(--ma-space-6);
+    border-block-start: 1px solid var(--ma-border-inverse);
+    font-size: var(--ma-type-h2-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .jar__body {
+    max-width: 38rem;
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-muted-on-inverse);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .jar__close {
+    margin: var(--ma-space-6) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  /* ---- The chart ---------------------------------------------------------
+   * No card chrome — the chart sits directly on the band; the floor hairline
+   * does the framing. Slate marks the system working; brass marks only the
+   * payoff and the gap it opens. After the one-shot draw, a quiet loop: a
+   * rider climbs the system curve and the endpoint pings as it lands.
+   * -------------------------------------------------------------------- */
+
+  .jar__chart {
+    --jar-signal: color-mix(in srgb, var(--ma-info) 52%, var(--ma-bone));
+
+    margin: 0;
+  }
+
+  .jar__chart figcaption {
+    color: var(--ma-text-muted-on-inverse);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .jar__chart svg {
+    display: block;
+    width: 100%;
+    margin-block-start: var(--ma-space-5);
+    aspect-ratio: 320 / 200;
+  }
+
+  .chart__floor {
+    stroke: var(--ma-border-inverse);
+    stroke-dasharray: 3 4;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart__fill {
+    fill: url('#jar-system-fill');
+    stroke: none;
+  }
+
+  /* The two drawn lines must NOT use vector-effect: non-scaling-stroke —
+   * it makes the browser measure stroke-dasharray in screen pixels, which
+   * breaks the pathLength="1" draw-on normalization once the chart renders
+   * wider than its viewBox (the line visibly stops short). Their widths are
+   * in user units and scale with the chart instead. */
+  .chart__alone {
+    fill: none;
+    stroke: color-mix(in srgb, var(--ma-text-on-inverse) 38%, transparent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1;
+  }
+
+  .chart__alone-end {
+    fill: color-mix(in srgb, var(--ma-text-on-inverse) 55%, transparent);
+  }
+
+  /* The restarts: hollow marks where every attempt stalled and reset. */
+  .chart__resets circle {
+    fill: var(--ma-surface-inverse);
+    stroke: color-mix(in srgb, var(--ma-text-on-inverse) 38%, transparent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart__system {
+    fill: none;
+    stroke: var(--jar-signal);
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+
+  .chart__ticks line {
+    stroke: var(--ma-border-inverse);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* The argument, measured: a brass plumb line between the two endings. */
+  .chart__gap line {
+    stroke: var(--ma-detail);
+    stroke-dasharray: 2 4;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.5;
+  }
+
+  .chart__gap text {
+    fill: var(--ma-detail);
+    font-family: var(--ma-font-mono);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  .chart__rider {
+    fill: var(--jar-signal);
+    offset-path: path('M10 178 C120 174 210 140 306 34');
+    offset-rotate: 0deg;
+    opacity: 0;
+  }
+
+  .chart__ping {
+    fill: none;
+    stroke: var(--ma-detail);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+
+  .chart__halo {
+    fill: none;
+    stroke: var(--ma-detail);
+    stroke-width: 1;
+    opacity: 0.35;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart__dot {
+    fill: var(--ma-detail);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Axis labels sit tight under their ticks — Year 1 left, Year 2 center,
+   * Year 3 right — dimmer than the legend so the two rows read differently. */
+  .chart__axis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block-start: var(--ma-space-2);
+    color: color-mix(in srgb, var(--ma-text-muted-on-inverse) 72%, transparent);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .chart__axis span:nth-child(2) {
+    text-align: center;
+  }
+
+  .chart__axis span:last-child {
+    text-align: right;
+  }
+
+  /* The legend: each label carries a miniature of its own line, so the
+   * mapping is explicit — grey restarts vs the slate curve that ends brass. */
+  .chart__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-2) var(--ma-space-3);
+    justify-content: space-between;
+    margin-block-start: var(--ma-space-6);
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .chart__meta span {
+    display: inline-flex;
+    gap: var(--ma-space-2);
+    align-items: center;
+  }
+
+  .chart__meta i {
+    position: relative;
+    width: var(--ma-space-5);
+    height: 2px;
+    border-radius: 1px;
+  }
+
+  .chart__meta-alone i {
+    background: color-mix(in srgb, var(--ma-text-on-inverse) 38%, transparent);
+  }
+
+  .chart__meta-good {
+    color: var(--ma-detail);
+  }
+
+  .chart__meta-good i {
+    background: var(--jar-signal);
+  }
+
+  /* The brass payoff at the end of the miniature system line. */
+  .chart__meta-good i::after {
+    position: absolute;
+    top: 50%;
+    right: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ma-detail);
+    content: '';
+    transform: translateY(-50%);
+  }
+
+  /* ---- Motion -----------------------------------------------------------
+   * The chart plays once when it enters the viewport, then settles into a
+   * quiet loop. The script only arms the one-shot (`data-animate`) when
+   * motion is allowed, so no-JS and reduced-motion visitors always see the
+   * finished chart; the loop is additionally gated behind the media query.
+   * -------------------------------------------------------------------- */
+
+  [data-animate] .chart__alone,
+  [data-animate] .chart__system {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  [data-animate] .chart__fill,
+  [data-animate] .chart__resets,
+  [data-animate] .chart__alone-end,
+  [data-animate] .chart__gap,
+  [data-animate] .chart__end,
+  [data-animate] .chart__meta {
+    opacity: 0;
+  }
+
+  [data-animate].is-inview .chart__alone {
+    animation: draw-progress 1.3s var(--ma-ease-standard) forwards;
+  }
+
+  [data-animate].is-inview .chart__resets {
+    animation: fade-progress 0.7s var(--ma-ease-standard) 1.1s forwards;
+  }
+
+  [data-animate].is-inview .chart__alone-end {
+    animation: fade-progress 0.5s var(--ma-ease-standard) 1.3s forwards;
+  }
+
+  [data-animate].is-inview .chart__system {
+    animation: draw-progress 1.4s var(--ma-ease-standard) 0.45s forwards;
+  }
+
+  [data-animate].is-inview .chart__fill {
+    animation: fade-progress 0.9s var(--ma-ease-standard) 1.3s forwards;
+  }
+
+  [data-animate].is-inview .chart__end {
+    animation: pop-progress 0.5s var(--ma-ease-settle) 1.75s forwards;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  [data-animate].is-inview .chart__gap {
+    animation: fade-progress 0.8s var(--ma-ease-standard) 2s forwards;
+  }
+
+  [data-animate].is-inview .chart__meta {
+    animation: fade-progress 0.7s var(--ma-ease-standard) 1.5s forwards;
+  }
+
+  /* The ambient loop, phase-locked to one 6s clock: the rider climbs the
+   * system curve, and the brass end pings and pulses the moment it lands. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-animate].is-inview .chart__ping {
+      animation: loop-ping 6s linear 2.4s infinite;
+    }
+
+    [data-animate].is-inview .chart__dot {
+      animation: loop-pulse 6s var(--ma-ease-standard) 2.4s infinite;
+    }
+
+    @supports (offset-path: path('M0 0 H 1')) {
+      [data-animate].is-inview .chart__rider {
+        animation: loop-rider 6s linear 2.4s infinite;
+      }
+    }
+  }
+
+  @keyframes draw-progress {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fade-progress {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pop-progress {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes loop-rider {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+
+    6% {
+      opacity: 0.9;
+    }
+
+    62% {
+      opacity: 0.9;
+    }
+
+    72%,
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes loop-ping {
+    0%,
+    71% {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+
+    74% {
+      opacity: 0.5;
+    }
+
+    94%,
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes loop-pulse {
+    0%,
+    72%,
+    86%,
+    100% {
+      transform: scale(1);
+    }
+
+    78% {
+      transform: scale(1.35);
+    }
+  }
+
+  /* ---- Responsive -------------------------------------------------------- */
+
+  @media (max-width: 900px) {
+    .jar__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const charts = document.querySelectorAll<HTMLElement>('[data-jar-chart]');
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if (!reducedMotion && charts.length > 0) {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-inview');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.45 }
+    );
+
+    charts.forEach(chart => {
+      chart.dataset.animate = '';
+      observer.observe(chart);
+    });
+  }
+</script>

@@ -1,0 +1,56 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /social-growth/agencies — speaks only to agencies and content teams.
+ * First offer: MySocial for Agencies. Launch stub.
+ */
+
+const NEXT = [
+  {
+    title: 'MySocial for Agencies',
+    description: 'Agency workspaces, multi-client intelligence and client brand memory.',
+    cta: 'Explore MySocial',
+    href: 'https://mysocial.io',
+    external: true,
+  },
+  {
+    title: 'The Social Growth Blueprint',
+    description: 'A deeper strategy layer for your most important clients.',
+    cta: 'Apply for a Blueprint',
+    href: '/social-growth/blueprint',
+  },
+  {
+    title: 'Custom agency infrastructure',
+    description: 'Strategy systems, reporting, training and custom workflows for your team.',
+    cta: 'Discuss a Custom System',
+    href: '/apply?intent=social-system',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Social Growth for Agencies — Mustafa Alfredji"
+  description="Centralise each client's content, audience and brand context so your team can research faster, preserve knowledge and deliver stronger recommendations."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      breadcrumb={{ label: 'Social growth', href: '/social-growth' }}
+      eyebrow="For agencies"
+      heading="Build Better Client Strategies Without Starting From Zero."
+      lede="Centralise each client's content, audience and brand context so your team can research faster, preserve knowledge and deliver stronger recommendations."
+      cta={{ label: 'Explore MySocial for Agencies', href: 'https://mysocial.io', external: true }}
+    />
+
+    <LandingSection kicker="Where to go next" heading="Built for agencies.">
+      <LinkRows items={NEXT} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>

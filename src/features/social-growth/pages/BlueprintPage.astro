@@ -1,0 +1,47 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import NumberedGrid from '@/components/landing/NumberedGrid.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /social-growth/blueprint — qualifies applications for the Social Growth
+ * Blueprint. One action: apply. Launch stub.
+ */
+
+const DELIVERABLES = [
+  { text: 'Positioning' },
+  { text: 'Audience intelligence' },
+  { text: 'Content gaps' },
+  { text: 'Channel strategy' },
+  { text: 'Market opportunities' },
+  { text: 'Creator and influencer opportunities' },
+  { text: 'Product ideas' },
+  { text: 'Monetisation roadmap' },
+  { text: '90-day execution plan' },
+] as const;
+---
+
+<BaseLayout
+  title="The Social Growth Blueprint — Mustafa Alfredji"
+  description="A detailed growth strategy based on your content, audience, market, competitors and commercial goals — not generic recommendations."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      breadcrumb={{ label: 'Social growth', href: '/social-growth' }}
+      eyebrow="The Social Growth Blueprint"
+      heading="Get a Growth Strategy Built Around Your Actual Data."
+      lede="A detailed strategy based on your content, audience, market, competitors and commercial goals — not generic recommendations."
+      cta={{ label: 'Apply for a Growth Blueprint', href: '/apply?intent=growth-blueprint' }}
+      microcopy="Qualified applications only · Limited capacity"
+    />
+
+    <LandingSection kicker="What you can get" heading="Deliverables, depending on your goals.">
+      <NumberedGrid items={DELIVERABLES} columns={3} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>

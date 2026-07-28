@@ -1,0 +1,255 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /social-growth — umbrella page for the MySocial ecosystem.
+ *
+ * Its one job is segmentation: route creators, founders, brands and agencies
+ * to their own subpage before selling anything. The audience selector is the
+ * primary conversion surface.
+ */
+
+const SIGNALS = [
+  'Posts',
+  'Comments',
+  'Platforms',
+  'Reports',
+  'Competitors',
+  'Customer conversations',
+  'Saved ideas',
+  'Internal knowledge',
+] as const;
+
+const AUDIENCES = [
+  {
+    label: 'Creators and personal brands',
+    heading: 'Build an audience business that compounds.',
+    text: 'Turn attention into products, partnerships and opportunities you own.',
+    cta: 'Solutions for Creators',
+    href: '/social-growth/creators',
+  },
+  {
+    label: 'Founders and executives',
+    heading: 'Turn your expertise into authority and demand.',
+    text: 'A founder-led content system that creates qualified commercial attention.',
+    cta: 'Solutions for Founders',
+    href: '/social-growth/founders',
+  },
+  {
+    label: 'Brands',
+    heading: 'Make social media a source of market intelligence.',
+    text: 'Customers, content, creators and opportunities — before the next campaign.',
+    cta: 'Solutions for Brands',
+    href: '/social-growth/brands',
+  },
+  {
+    label: 'Agencies',
+    heading: 'Give every client a deeper strategy layer.',
+    text: 'Stronger strategies without rebuilding the research from zero.',
+    cta: 'Solutions for Agencies',
+    href: '/social-growth/agencies',
+  },
+] as const;
+
+const SYSTEMS = [
+  {
+    title: 'MySocial',
+    description:
+      'Give your AI its social memory. Connect your channels and turn content history, performance and audience reactions into usable context.',
+    cta: 'Explore MySocial',
+    href: 'https://mysocial.io',
+    external: true,
+  },
+  {
+    title: 'The Social Growth Blueprint',
+    description:
+      'A growth strategy built around your actual data — audience, content, market and monetisation.',
+    cta: 'Explore the Blueprint',
+    href: '/social-growth/blueprint',
+  },
+  {
+    title: 'MySocial VIP',
+    description:
+      'You built the audience. We help you build what it wants to buy — product, offer and funnel.',
+    cta: 'Explore MySocial VIP',
+    href: '/social-growth/vip',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Turn Social Into Growth — Mustafa Alfredji"
+  description="Use your content, audience behaviour and market intelligence to make better decisions, grow with more certainty and create more commercial value."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      eyebrow="Social intelligence, growth and monetisation"
+      heading="Turn Social Media Into a Growth System."
+      lede="Use your content, audience behaviour and market intelligence to make better decisions, grow with more certainty and create more commercial value."
+      cta={{ label: 'Find the Right Solution', href: '#audiences' }}
+      microcopy="For creators, founders, brands and agencies"
+    />
+
+    <LandingSection heading="Social media produces more data than direction.">
+      <div class="sg__prose">
+        <p>
+          You are publishing content, tracking performance and watching the
+          market. But the most valuable signals stay scattered across:
+        </p>
+      </div>
+      <div class="sg__signals" aria-hidden="true">
+        {SIGNALS.map(signal => <span>{signal}</span>)}
+      </div>
+      <p class="sg__verdict">The result is more activity without enough clarity.</p>
+    </LandingSection>
+
+    <LandingSection id="audiences" kicker="Who are you?" heading="Choose your path.">
+      <div class="sg__audiences">
+        {AUDIENCES.map(audience => (
+          <a href={audience.href}>
+            <p class="sg__audience-label">{audience.label}</p>
+            <h3>{audience.heading}</h3>
+            <p class="sg__audience-text">{audience.text}</p>
+            <span>{audience.cta} <i aria-hidden="true">→</i></span>
+          </a>
+        ))}
+      </div>
+    </LandingSection>
+
+    <LandingSection kicker="Go deeper" heading="The core systems underneath.">
+      <LinkRows items={SYSTEMS} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .sg__prose {
+    max-width: 44rem;
+    margin-block-start: var(--ma-space-6);
+  }
+
+  .sg__prose p {
+    margin: 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  /* The scattered signals, drawn as scattered chips. */
+  .sg__signals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-2);
+    max-width: 40rem;
+    margin-block-start: var(--ma-space-6);
+  }
+
+  .sg__signals span {
+    padding: 4px 12px;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-pill);
+    background: var(--ma-surface-subtle);
+    color: var(--ma-text-muted);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .sg__signals span:nth-child(odd) {
+    transform: rotate(-0.6deg);
+  }
+
+  .sg__signals span:nth-child(3n) {
+    transform: rotate(0.8deg);
+  }
+
+  .sg__verdict {
+    max-width: 44rem;
+    margin: var(--ma-space-6) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  /* Audience selector: four doors in a 2×2 grid. */
+  .sg__audiences {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-4);
+    margin-block-start: var(--ma-space-10);
+  }
+
+  .sg__audiences > a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--ma-space-6);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-text);
+    text-decoration: none;
+    transition:
+      border-color var(--ma-duration-standard) var(--ma-ease-standard),
+      box-shadow var(--ma-duration-standard) var(--ma-ease-standard),
+      transform var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .sg__audiences > a:hover,
+  .sg__audiences > a:focus-visible {
+    border-color: var(--ma-border-strong);
+    box-shadow: var(--ma-shadow-md);
+    transform: translateY(calc(var(--ma-motion-distance-sm) * -1));
+  }
+
+  .sg__audience-label {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .sg__audiences h3 {
+    margin: var(--ma-space-4) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.2;
+  }
+
+  .sg__audience-text {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.6;
+  }
+
+  .sg__audiences span {
+    margin-block-start: var(--ma-space-5);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .sg__audiences i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+
+  @media (max-width: 760px) {
+    .sg__audiences {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

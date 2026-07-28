@@ -1,0 +1,45 @@
+---
+import Container from '@/components/ui/Container.astro';
+
+/**
+ * Shared section frame for landing pages: hairline top border, optional
+ * kicker, heading, and whatever the page composes into the slot.
+ */
+type Props = {
+  heading: string;
+  kicker?: string;
+  id?: string;
+};
+
+const { heading, kicker, id } = Astro.props;
+---
+
+<section class="landing-section" id={id}>
+  <Container wide>
+    <header class="landing-section__header">
+      {kicker && <p class="ma-kicker">{kicker}</p>}
+      <h2>{heading}</h2>
+    </header>
+
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .landing-section {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-5));
+    padding-block: clamp(var(--ma-space-12), 6vw, var(--ma-space-20));
+    border-top: 1px solid var(--ma-border);
+  }
+
+  .landing-section__header {
+    max-width: 48rem;
+  }
+
+  .landing-section__header h2 {
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h2-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+</style>

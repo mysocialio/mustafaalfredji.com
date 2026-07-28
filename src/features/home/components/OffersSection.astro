@@ -1,0 +1,360 @@
+---
+import Container from '@/components/ui/Container.astro';
+import AiLeverageLoop from '@/features/home/components/offers/AiLeverageLoop';
+import SocialRevenueLoop from '@/features/home/components/offers/SocialRevenueLoop';
+import { OFFERS } from '@/features/home/lib/content';
+
+/**
+ * The segmentation section. Three transformations, presented as full rows the
+ * visitor chooses between — the homepage's job is routing, not explaining
+ * every product. Each row carries a small "after" diagram: momentum bars
+ * climbing back, every social channel streaming into money, the bottleneck
+ * meter that finally clears. The CSS graphics default to their finished
+ * state and replay on hover; the channel ring runs as a continuous loop.
+ * The custom-enquiry strip catches everything else.
+ */
+---
+
+<section id="offers" class="offers" aria-labelledby="offers-heading">
+  <Container wide>
+    <header class="offers__header">
+      <p class="ma-kicker">{OFFERS.kicker}</p>
+      <h2 id="offers-heading">{OFFERS.headline}</h2>
+      <p>{OFFERS.lede}</p>
+    </header>
+
+    <div class="offers__rows">
+      {OFFERS.items.map(item => (
+        <a href={item.href}>
+          <span class="offer__index">{item.index}</span>
+          <div class="offer__content">
+            <p class="offer__eyebrow">{item.eyebrow}</p>
+            <h3>{item.title}</h3>
+            <span class="offer__divider" aria-hidden="true"></span>
+            <p class="offer__problem">{item.problem}</p>
+            <p class="offer__solution">{item.solution}</p>
+            <small>{item.meta}</small>
+            <span class="offer__cta">
+              {item.cta} <i aria-hidden="true">→</i>
+            </span>
+          </div>
+
+          <div class="offer__gfx" aria-hidden="true">
+            {item.graphic === 'momentum' && (
+              <div class="gfx gfx--momentum">
+                <div class="rise">
+                  {[16, 24, 21, 32, 29, 42, 50, 47, 62, 74, 88].map((h, i) => (
+                    <i style={`--h: ${h}%; --i: ${i}`}></i>
+                  ))}
+                </div>
+                <div class="gfx__meta">
+                  <span>Day 1</span>
+                  <span class="gfx__meta-good">Momentum back</span>
+                </div>
+              </div>
+            )}
+
+            {item.graphic === 'channels' && (
+              <div class="gfx gfx--channels">
+                <SocialRevenueLoop client:visible />
+                <div class="gfx__meta">
+                  <span>Every channel</span>
+                  <span class="gfx__meta-good">Money</span>
+                </div>
+              </div>
+            )}
+
+            {item.graphic === 'leverage' && (
+              <div class="gfx gfx--leverage">
+                <AiLeverageLoop client:visible />
+                <div class="gfx__meta">
+                  <span>One task in</span>
+                  <span class="gfx__meta-good">Three systems out</span>
+                </div>
+              </div>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="offers__custom">
+      <p>{OFFERS.custom.text}</p>
+      <a href={OFFERS.custom.href}>
+        {OFFERS.custom.cta} <i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .offers {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-5));
+    padding-block: clamp(var(--ma-space-24), 10vw, var(--ma-space-32));
+    background: var(--ma-bg);
+  }
+
+  .offers__header {
+    max-width: 50rem;
+  }
+
+  .offers__header h2 {
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .offers__header > p:last-child {
+    max-width: 42rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .offers__rows {
+    margin-block-start: clamp(var(--ma-space-12), 7vw, var(--ma-space-20));
+    border-top: 1px solid var(--ma-border);
+  }
+
+  .offers__rows > a {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) clamp(15rem, 26vw, 19rem);
+    gap: clamp(var(--ma-space-5), 4vw, var(--ma-space-12));
+    align-items: center;
+    padding: clamp(var(--ma-space-8), 4vw, var(--ma-space-12)) var(--ma-space-4);
+    border-bottom: 1px solid var(--ma-border);
+    color: var(--ma-text);
+    text-decoration: none;
+    transition:
+      background var(--ma-duration-standard) var(--ma-ease-standard),
+      padding var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .offers__rows > a:hover,
+  .offers__rows > a:focus-visible {
+    background: var(--ma-surface-subtle);
+    padding-inline: var(--ma-space-6);
+  }
+
+  .offer__index {
+    align-self: start;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+  }
+
+  .offer__eyebrow {
+    margin: 0 0 var(--ma-space-2);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .offer__content h3 {
+    margin: 0;
+    font-family: var(--ma-font-display);
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: 0.98;
+  }
+
+  .offer__divider {
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin: var(--ma-space-5) 0 0;
+    background: var(--ma-border-strong);
+  }
+
+  .offer__problem {
+    max-width: 44rem;
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text);
+    font-size: var(--ma-text-md);
+    font-weight: var(--ma-weight-semibold);
+    line-height: 1.6;
+  }
+
+  .offer__solution {
+    max-width: 44rem;
+    margin: var(--ma-space-3) 0 0;
+    font-size: var(--ma-text-md);
+    line-height: 1.6;
+  }
+
+  .offer__content small {
+    display: block;
+    margin-block-start: var(--ma-space-5);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .offer__cta {
+    display: inline-block;
+    margin-block-start: var(--ma-space-6);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .offer__cta i,
+  .offers__custom a i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+
+  /* ---- The "after" diagrams ---------------------------------------------
+   * No card chrome — each diagram sits directly on the row, part of the
+   * offer rather than an illustration beside it. Hairlines do the framing;
+   * blue marks the system working; brass marks the payoff.
+   * -------------------------------------------------------------------- */
+
+  .gfx__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: var(--ma-space-3);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .gfx__meta-good {
+    color: var(--ma-detail-strong);
+  }
+
+  /* Momentum: energy coming back, day after day — bars climb, and the
+   * strongest one carries the spark. */
+
+  .rise {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    height: 4.5rem;
+    border-block-end: 1px solid var(--ma-border);
+  }
+
+  .rise i {
+    flex: 1;
+    height: var(--h);
+    border-radius: 2px 2px 0 0;
+    background: color-mix(in srgb, var(--ma-info) 46%, var(--ma-surface-raised));
+    transform-origin: bottom;
+  }
+
+  .rise i:last-child {
+    position: relative;
+    background: var(--ma-material-brass);
+  }
+
+  /* The spark. */
+  .rise i:last-child::after {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ma-detail-strong);
+    content: '';
+    transform: translateX(-50%);
+  }
+
+  /* ---- Motion -----------------------------------------------------------
+   * Defaults are the finished graphics. Hovering a row replays its
+   * resolution: the streak refills, the line redraws, the marker clears.
+   * -------------------------------------------------------------------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .offers__rows > a:hover .rise i {
+      animation: rise-up 0.55s var(--ma-ease-standard) backwards;
+      animation-delay: calc(var(--i) * 55ms);
+    }
+
+    .offers__rows > a:hover .rise i:last-child::after {
+      animation: spark-land 0.3s var(--ma-ease-standard) 0.75s backwards;
+    }
+  }
+
+  @keyframes rise-up {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes spark-land {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* ---- The custom-enquiry strip ----------------------------------------- */
+
+  .offers__custom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-3) var(--ma-space-8);
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--ma-space-6) var(--ma-space-4);
+  }
+
+  .offers__custom p {
+    max-width: 44rem;
+    margin: 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.6;
+  }
+
+  .offers__custom a {
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 980px) {
+    .offers__rows > a {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+
+    .offer__gfx {
+      grid-column: 2;
+      max-width: 24rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .offers__rows > a {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ma-space-4);
+      align-items: start;
+    }
+
+    .offer__index {
+      margin-block-end: var(--ma-space-2);
+    }
+
+    .offer__gfx {
+      grid-column: 1;
+    }
+
+    .offers__custom {
+      padding-inline: 0;
+    }
+  }
+</style>

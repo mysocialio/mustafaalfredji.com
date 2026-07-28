@@ -1,0 +1,1331 @@
+---
+import { RiOpenaiFill } from 'react-icons/ri';
+import { SiClaude, SiCursor, SiGooglegemini } from 'react-icons/si';
+
+import Container from '@/components/ui/Container.astro';
+import { MIRROR } from '@/features/home/lib/content';
+
+/**
+ * The recognition engine, drawn instead of written. One lede line, then the
+ * pattern as a diagram: a four-station loop with a return arc, and three
+ * vignette cards whose graphics act out the loop — a streak that resets, a
+ * value-to-paid path that never completes, tools that never move the
+ * bottleneck. Each card keeps exactly one sentence; the graphics carry the
+ * rest.
+ *
+ * Every graphic is complete at every moment — a visitor arriving at any
+ * second of the loop sees the whole pattern; motion only re-enacts it on
+ * top. The icons render server-side only (no client directive): zero JS.
+ */
+const loopStations = MIRROR.loop.stations;
+
+const TOOLS = [
+  { name: 'Claude', Icon: SiClaude },
+  { name: 'ChatGPT', Icon: RiOpenaiFill },
+  { name: 'Gemini', Icon: SiGooglegemini },
+  { name: 'Cursor', Icon: SiCursor },
+];
+---
+
+<section id="mirror" class="mirror" aria-labelledby="mirror-heading">
+  <Container wide>
+    <header class="mirror__header">
+      <p class="ma-kicker">{MIRROR.kicker}</p>
+      <h2 id="mirror-heading">{MIRROR.headline}</h2>
+      <p>{MIRROR.lede}</p>
+    </header>
+
+    <figure
+      class="mirror__loop"
+      aria-label={`${MIRROR.loop.label}: ${loopStations.join(', ')} — ${MIRROR.loop.returnLabel}`}
+    >
+      <ol>
+        {loopStations.map((station, index) => (
+          <li>
+            <span>0{index + 1}</span>
+            <strong>{station}</strong>
+          </li>
+        ))}
+      </ol>
+      <div class="loop__return" aria-hidden="true">
+        <i class="loop__arrowhead"></i>
+        <i class="loop__pulse"></i>
+        <span>{MIRROR.loop.returnLabel}</span>
+      </div>
+    </figure>
+
+    <div class="mirror__vignettes">
+      {MIRROR.vignettes.map(vignette => (
+        <article>
+          <p class="vignette__label">{vignette.label}</p>
+
+          {vignette.graphic === 'streak' && (
+            <div class="gfx gfx--streak" aria-hidden="true">
+              <div class="streak">
+                {Array.from({ length: 14 }).map((_, i) => (
+                  <i class:list={[i < 8 && 'is-kept', i === 8 && 'is-miss']}></i>
+                ))}
+              </div>
+              <div class="gfx__meta">
+                <span>Day 1</span>
+                <span class="gfx__meta-alert">Day 9 · restart</span>
+              </div>
+            </div>
+          )}
+
+          {vignette.graphic === 'path' && (
+            <div class="gfx gfx--path" aria-hidden="true">
+              <div class="path">
+                <i class="path__rail path__rail--built"></i>
+                <i class="path__rail path__rail--missing"></i>
+                <i class="path__node path__node--value"></i>
+                <i class="path__node path__node--seen"></i>
+                <i class="path__node path__node--paid"></i>
+                <i class="path__pulse path__pulse--short"></i>
+                <i class="path__pulse path__pulse--far"></i>
+              </div>
+              <div class="gfx__meta">
+                <span>Value</span>
+                <span>Seen</span>
+                <span class="gfx__meta-alert">Paid</span>
+              </div>
+            </div>
+          )}
+
+          {vignette.graphic === 'tools' && (
+            <div class="gfx gfx--tools" aria-hidden="true">
+              <div class="tools__chips">
+                {TOOLS.map(tool => (
+                  <span class="tools__chip" title={tool.name}>
+                    <tool.Icon size={15} />
+                  </span>
+                ))}
+              </div>
+              <div class="tools__meter"><i></i></div>
+              <div class="gfx__meta">
+                <span>Bottleneck</span>
+                <span class="gfx__meta-alert">Same as last year</span>
+              </div>
+            </div>
+          )}
+
+          <p class="vignette__text">{vignette.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <p class="mirror__closing">{MIRROR.closing}</p>
+  </Container>
+</section>
+
+<style>
+  .mirror {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-5));
+    padding-block: clamp(var(--ma-space-20), 9vw, var(--ma-space-32));
+    background: var(--ma-bg);
+  }
+
+  .mirror__header {
+    max-width: 48rem;
+  }
+
+  .mirror__header h2 {
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .mirror__header > p:last-child {
+    max-width: 40rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  /* ---- The loop ---------------------------------------------------------
+   * Four stations on hairlines, then a return arc drawn with borders. The
+   * arc is the argument: effort doesn't exit the loop, it re-enters it.
+   * -------------------------------------------------------------------- */
+
+  .mirror__loop {
+    margin: clamp(var(--ma-space-12), 7vw, var(--ma-space-20)) 0 0;
+  }
+
+  .mirror__loop ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--ma-grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mirror__loop li {
+    position: relative;
+    padding-block-start: var(--ma-space-4);
+    border-block-start: 1px solid var(--ma-border);
+  }
+
+  .mirror__loop li:not(:last-child)::after {
+    position: absolute;
+    top: var(--ma-space-4);
+    right: calc(var(--ma-grid-gap) * -0.5 - 0.35em);
+    color: var(--ma-detail-strong);
+    content: '→';
+    font-size: var(--ma-text-sm);
+  }
+
+  .mirror__loop li span {
+    display: block;
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .mirror__loop li strong {
+    display: block;
+    margin-block-start: var(--ma-space-3);
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.15;
+  }
+
+  /* Each station owns an act color: brass for the fresh-start high (the
+   * only "reward" this section ever shows — a false one), slate for honest
+   * work, fading graphite for the drift, oxblood for the crash. The act
+   * bar sits on the station's top hairline and fills for exactly the
+   * length of its act — time made visible. Motion-only: hidden at rest. */
+  .mirror__loop li:nth-child(1) {
+    --act: var(--ma-detail);
+  }
+
+  .mirror__loop li:nth-child(2) {
+    --act: var(--ma-info);
+  }
+
+  .mirror__loop li:nth-child(3) {
+    --act: var(--ma-graphite-70);
+  }
+
+  .mirror__loop li:nth-child(4) {
+    --act: var(--ma-emotion);
+  }
+
+  .mirror__loop li span::before {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--act);
+    content: '';
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .loop__return {
+    position: relative;
+    height: clamp(3rem, 5vw, 4.5rem);
+    margin-block-start: var(--ma-space-8);
+    border: 1px solid var(--ma-border);
+    border-top: 0;
+    border-radius: 0 0 var(--ma-radius-lg) var(--ma-radius-lg);
+  }
+
+  /* Arrowhead where the arc feeds back into station 01. */
+  .loop__arrowhead {
+    position: absolute;
+    top: calc(var(--ma-space-2) * -1);
+    left: -4px;
+    border-right: 4px solid transparent;
+    border-bottom: 8px solid var(--ma-detail-strong);
+    border-left: 4px solid transparent;
+    transform: rotate(180deg);
+    transform-origin: center;
+  }
+
+  /* The traveling pulse: rides the arc back from station 04 to station 01,
+   * right before the arrowhead flashes and the loop closes on itself. */
+  .loop__pulse {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ma-emotion);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .loop__return span {
+    position: absolute;
+    bottom: -0.7em;
+    left: 50%;
+    padding-inline: var(--ma-space-4);
+    background: var(--ma-bg);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  /* ---- Vignette cards --------------------------------------------------- */
+
+  .mirror__vignettes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ma-space-4);
+    margin-block-start: clamp(var(--ma-space-12), 6vw, var(--ma-space-16));
+  }
+
+  .mirror__vignettes article {
+    display: flex;
+    flex-direction: column;
+    padding: var(--ma-space-6);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+  }
+
+  .vignette__label {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .vignette__text {
+    margin: var(--ma-space-5) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.35;
+  }
+
+  .gfx {
+    margin-block-start: var(--ma-space-6);
+  }
+
+  .gfx__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: var(--ma-space-3);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .gfx__meta-alert {
+    color: var(--ma-emotion);
+  }
+
+  /* Streak: eight kept days, the miss, the empty tail. */
+
+  .streak {
+    --kept-border: color-mix(in srgb, var(--ma-info) 45%, var(--ma-border));
+    --kept-fill: color-mix(in srgb, var(--ma-info) 42%, var(--ma-surface-raised));
+
+    display: grid;
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .streak i {
+    aspect-ratio: 1;
+    border: 1px solid var(--ma-border);
+    border-radius: 2px;
+    background: var(--ma-surface-subtle);
+  }
+
+  .streak i.is-kept {
+    border-color: var(--kept-border);
+    background: var(--kept-fill);
+  }
+
+  .streak i.is-miss {
+    position: relative;
+    border-color: color-mix(in srgb, var(--ma-emotion) 45%, var(--ma-border));
+  }
+
+  .streak i.is-miss::after {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ma-emotion);
+    content: '×';
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    line-height: 1;
+  }
+
+  /* The path from value to money. Three stations on one rail: "Value" is
+   * real (filled slate), "Paid" never fills (hollow, oxblood). The rail is
+   * built as far as "Seen" and dashed after it — the stretch no strategy
+   * ever built. Complete at rest; the pulses only re-enact the failures. */
+
+  .gfx--path .path {
+    position: relative;
+    height: 44px;
+  }
+
+  .path__rail {
+    position: absolute;
+    top: 50%;
+    height: 1px;
+  }
+
+  .path__rail--built {
+    left: 5px;
+    right: 50%;
+    background: var(--ma-border);
+  }
+
+  .path__rail--missing {
+    left: 50%;
+    right: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ma-border) 0 5px,
+      transparent 5px 11px
+    );
+  }
+
+  .path__node {
+    position: absolute;
+    top: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .path__node--value {
+    left: 5px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid color-mix(in srgb, var(--ma-info) 60%, var(--ma-border));
+    background: color-mix(in srgb, var(--ma-info) 45%, var(--ma-surface-raised));
+  }
+
+  .path__node--seen {
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--ma-border);
+    background: var(--ma-surface-raised);
+  }
+
+  .path__node--paid {
+    left: calc(100% - 5px);
+    width: 9px;
+    height: 9px;
+    border: 1px solid color-mix(in srgb, var(--ma-emotion) 50%, var(--ma-border));
+    background: transparent;
+  }
+
+  /* Motion-only riders: two attempts that leave "Value" and die on the
+   * rail. Invisible at rest and for reduced motion. */
+  .path__pulse {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ma-info);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Tools: chips accumulate, the bottleneck marker never moves. */
+
+  .tools__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-2);
+  }
+
+  /* The stack: real tools, all owned, all installed — drawn as the same
+   * icon chips the solution sections use, but in workaday grey. Nothing
+   * here is broken; it's just not the bottleneck. */
+  .tools__chip {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--ma-border);
+    border-radius: 50%;
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-graphite-70);
+  }
+
+  .tools__meter {
+    position: relative;
+    height: 2px;
+    margin-block-start: var(--ma-space-6);
+    border-radius: 1px;
+    background: var(--ma-border);
+  }
+
+  /* Effort keeps moving through the track; the blocker doesn't — that
+   * contrast is the whole argument, so the track carries visible flow
+   * rather than asking a still image to read as "stuck". */
+  .tools__meter::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ma-info) 55%, transparent) 0 6px,
+      transparent 6px 14px
+    );
+    content: '';
+  }
+
+  /* The surge: a burst of activity that each new tool sends down the
+   * track — sized to end exactly at the blocker, where it dies. */
+  .tools__meter::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 34%;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--ma-info) 85%, transparent)
+    );
+    content: '';
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  .tools__meter i {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 34%;
+    width: var(--ma-space-3);
+    height: var(--ma-space-3);
+    border-radius: 50%;
+    background: var(--ma-emotion);
+    box-shadow: 0 0 0 3px var(--ma-surface-raised);
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes meter-flow {
+    to {
+      background-position: 14px 0;
+    }
+  }
+
+  /* ---- The verdict ------------------------------------------------------- */
+
+  .mirror__closing {
+    max-width: 34rem;
+    margin: clamp(var(--ma-space-12), 6vw, var(--ma-space-16)) auto 0;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-type-h2-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-lede);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* ---- Motion -----------------------------------------------------------
+   * RULE ONE: never reveal over time. Every graphic is complete at every
+   * second — a visitor can land mid-cycle and read the whole pattern.
+   * Motion only re-enacts what is already visible: a wave re-walks the
+   * streak, a pen re-traces the drawn line, surges re-hit the blocker.
+   *
+   * ONE MASTER CLOCK — 12s. The loop diagram walks its four stations on
+   * it, and the vignettes' accents land on the same beats:
+   *
+   *   Act 1  New plan          0% –  20%   brass bar; wave starts, first
+   *                                        path attempt dies unseen (~16%)
+   *   Act 2  Big effort       20% –  45%   slate bar; wave mid-run
+   *   Act 3  Life gets busy   45% –  70%   fading bar; day-9 × flares
+   *                                        (~47%); second path attempt gets
+   *                                        seen (~63%), dies before Paid
+   *   Act 4  Start over       70% –  85%   oxblood bar; the Paid node
+   *                                        answers, still empty (~74%)
+   *   Coda   back to Monday   85% – 100%   the return dot rides the arc
+   *
+   * Sub-clocks are exact divisors of 12s so nothing ever drifts: surges
+   * and blocker pops on 3s, the meter's ambient flow on 1.2s. Defaults
+   * (no JS, reduced motion) are the same complete graphics, still.
+   * -------------------------------------------------------------------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The loop — the thesis. Each station's act bar fills for exactly the
+     * length of its act (time made visible, in the act's color); the
+     * arrow flashes at each handoff in the color of where you're headed;
+     * during the coda a dot drops out of "Start over", rides the whole
+     * arc home, and the arrowhead flashes as it re-enters act 1. */
+    .mirror__loop li:nth-child(1) span::before {
+      animation: act-plan 12s linear infinite;
+    }
+
+    .mirror__loop li:nth-child(2) span::before {
+      animation: act-effort 12s linear infinite;
+    }
+
+    .mirror__loop li:nth-child(3) span::before {
+      animation: act-busy 12s linear infinite;
+    }
+
+    .mirror__loop li:nth-child(4) span::before {
+      animation: act-restart 12s linear infinite;
+    }
+
+    .mirror__loop li:nth-child(3) strong {
+      animation: name-drift 12s var(--ma-ease-standard) infinite;
+    }
+
+    .mirror__loop li:nth-child(4) strong {
+      animation: name-crash 12s var(--ma-ease-standard) infinite;
+    }
+
+    .mirror__loop li:nth-child(1)::after {
+      animation: hand-to-effort 12s var(--ma-ease-standard) infinite;
+    }
+
+    .mirror__loop li:nth-child(2)::after {
+      animation: hand-to-busy 12s var(--ma-ease-standard) infinite;
+    }
+
+    .mirror__loop li:nth-child(3)::after {
+      animation: hand-to-restart 12s var(--ma-ease-standard) infinite;
+    }
+
+    .loop__pulse {
+      animation: ride-home 12s linear infinite;
+    }
+
+    .loop__arrowhead {
+      animation: arc-arrive 12s var(--ma-ease-standard) infinite;
+    }
+
+    .loop__return span {
+      animation: arc-label 12s var(--ma-ease-standard) infinite;
+    }
+
+    /* Habits: the full pattern — eight kept days, the ×, the empty tail —
+     * is always on screen. A brightness wave re-walks the kept days and
+     * breaks against day 9, which flares as the wave dies. */
+    .streak i.is-kept {
+      animation: day-glow 12s var(--ma-ease-standard) infinite;
+    }
+
+    .streak i:nth-child(1) {
+      animation-delay: 0.5s;
+    }
+
+    .streak i:nth-child(2) {
+      animation-delay: 1.15s;
+    }
+
+    .streak i:nth-child(3) {
+      animation-delay: 1.8s;
+    }
+
+    .streak i:nth-child(4) {
+      animation-delay: 2.45s;
+    }
+
+    .streak i:nth-child(5) {
+      animation-delay: 3.1s;
+    }
+
+    .streak i:nth-child(6) {
+      animation-delay: 3.75s;
+    }
+
+    .streak i:nth-child(7) {
+      animation-delay: 4.4s;
+    }
+
+    .streak i:nth-child(8) {
+      animation-delay: 5.05s;
+    }
+
+    .streak i.is-miss {
+      animation: miss-flare-border 12s var(--ma-ease-standard) infinite;
+    }
+
+    .streak i.is-miss::after {
+      animation: miss-flare 12s var(--ma-ease-standard) infinite;
+    }
+
+    /* Personal brand: the diagram is always complete. Attempt one leaves
+     * "Value" and dies before "Seen" — great work nobody finds. Attempt
+     * two gets seen (the node and label blink slate) and dies on the
+     * dashed stretch before "Paid", which answers with a pop and stays
+     * hollow. Both pulses turn oxblood in the moment they die. */
+    .path__pulse--short {
+      animation: path-try-short 12s var(--ma-ease-standard) infinite;
+    }
+
+    .path__pulse--far {
+      animation: path-try-far 12s var(--ma-ease-standard) infinite;
+    }
+
+    .path__node--seen {
+      animation: seen-blink 12s var(--ma-ease-standard) infinite;
+    }
+
+    .path__node--paid {
+      animation: paid-still-empty 12s var(--ma-ease-standard) infinite;
+    }
+
+    .gfx--path .gfx__meta span:nth-child(2) {
+      animation: seen-label-tick 12s var(--ma-ease-standard) infinite;
+    }
+
+    .gfx--path .gfx__meta-alert {
+      animation: paid-label-pulse 12s var(--ma-ease-standard) infinite;
+    }
+
+    /* Business: all four tools are always in the rack. Every 3 seconds
+     * one gets tried — it lifts, sends a surge down the track, and the
+     * surge dies at the blocker, which answers with a pop and never
+     * moves. The 3s sub-cycle divides the 12s master clock exactly, so
+     * chip k (delayed k×3s) always fronts its own surge. */
+    .tools__chip {
+      animation: chip-try 12s var(--ma-ease-standard) infinite;
+    }
+
+    .tools__chip:nth-child(2) {
+      animation-delay: 3s;
+    }
+
+    .tools__chip:nth-child(3) {
+      animation-delay: 6s;
+    }
+
+    .tools__chip:nth-child(4) {
+      animation-delay: 9s;
+    }
+
+    .tools__meter::before {
+      animation: meter-flow 1.2s linear infinite;
+    }
+
+    .tools__meter::after {
+      animation: tool-surge 3s var(--ma-ease-standard) infinite;
+    }
+
+    .tools__meter i {
+      animation: blocker-pop 3s var(--ma-ease-standard) infinite;
+    }
+  }
+
+  /* The act bars. Linear timing — they are literally clocks. Each fills
+   * over exactly its act window, then gets out of the way. */
+
+  @keyframes act-plan {
+    0% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+
+    20% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    26% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+
+    27%,
+    100% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes act-effort {
+    0%,
+    19.5% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    20% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+
+    45% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    51% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+
+    52%,
+    100% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+
+  /* "Life gets busy" fades WHILE it fills — the week slipping away. */
+  @keyframes act-busy {
+    0%,
+    44.5% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    45% {
+      opacity: 0.9;
+      transform: scaleX(0);
+    }
+
+    70% {
+      opacity: 0.3;
+      transform: scaleX(1);
+    }
+
+    74% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+
+    75%,
+    100% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes act-restart {
+    0%,
+    69.5% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    70% {
+      opacity: 1;
+      transform: scaleX(0);
+    }
+
+    85% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    90% {
+      opacity: 0;
+      transform: scaleX(1);
+    }
+
+    91%,
+    100% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+
+  /* Station names: "Life gets busy" literally loses attention; "Start
+   * over" takes the crash color for exactly its act. */
+
+  @keyframes name-drift {
+    0%,
+    44%,
+    74%,
+    100% {
+      color: var(--ma-text);
+    }
+
+    50%,
+    68% {
+      color: var(--ma-text-meta);
+    }
+  }
+
+  @keyframes name-crash {
+    0%,
+    69%,
+    90%,
+    100% {
+      color: var(--ma-text);
+    }
+
+    72%,
+    85% {
+      color: var(--ma-emotion-strong);
+    }
+  }
+
+  /* Handoffs: each arrow nudges forward at its exact act boundary, in the
+   * color of the act it hands into — momentum carrying you to the next
+   * stage of the same cycle. */
+
+  @keyframes hand-to-effort {
+    0%,
+    18%,
+    24%,
+    100% {
+      color: var(--ma-detail-strong);
+      transform: translateX(0);
+    }
+
+    20.5% {
+      color: var(--ma-info);
+      transform: translateX(3px);
+    }
+  }
+
+  @keyframes hand-to-busy {
+    0%,
+    43%,
+    49%,
+    100% {
+      color: var(--ma-detail-strong);
+      transform: translateX(0);
+    }
+
+    45.5% {
+      color: var(--ma-graphite-70);
+      transform: translateX(3px);
+    }
+  }
+
+  @keyframes hand-to-restart {
+    0%,
+    68%,
+    74%,
+    100% {
+      color: var(--ma-detail-strong);
+      transform: translateX(0);
+    }
+
+    70.5% {
+      color: var(--ma-emotion);
+      transform: translateX(3px);
+    }
+  }
+
+  /* The coda: the dot drops out of "Start over", rides down the right
+   * side, along the bottom, up the left — the full return arc — and the
+   * arrowhead flashes as it re-enters act 1. Zero-gap seam: the flash
+   * lands at 99% and station 01's brass bar starts at 0%. */
+
+  @keyframes ride-home {
+    0%,
+    85% {
+      top: 0;
+      left: 100%;
+      opacity: 0;
+    }
+
+    86% {
+      opacity: 0.9;
+    }
+
+    87.5% {
+      top: 100%;
+      left: 100%;
+    }
+
+    96% {
+      top: 100%;
+      left: 0%;
+    }
+
+    98.5% {
+      top: -8px;
+      left: 0%;
+      opacity: 0.9;
+    }
+
+    99.5%,
+    100% {
+      top: -8px;
+      left: 0%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes arc-arrive {
+    0%,
+    97.5%,
+    100% {
+      border-bottom-color: var(--ma-detail-strong);
+      transform: rotate(180deg) scale(1);
+    }
+
+    99% {
+      border-bottom-color: var(--ma-emotion);
+      transform: rotate(180deg) scale(1.45);
+    }
+  }
+
+  @keyframes arc-label {
+    0%,
+    85%,
+    99%,
+    100% {
+      color: var(--ma-text-meta);
+    }
+
+    88%,
+    96% {
+      color: var(--ma-emotion);
+    }
+  }
+
+  /* The streak wave. The calendar is always complete; a brightness pulse
+   * re-walks days 1–8 (delays stagger it — safe now, because nothing has
+   * to happen in unison) and breaks against day 9. */
+
+  @keyframes day-glow {
+    0%,
+    8%,
+    100% {
+      border-color: var(--kept-border);
+      background: var(--kept-fill);
+    }
+
+    2.5% {
+      border-color: color-mix(in srgb, var(--ma-info) 85%, var(--ma-border));
+      background: color-mix(in srgb, var(--ma-info) 68%, var(--ma-surface-raised));
+    }
+  }
+
+  /* Day 9 flares as the wave reaches it (~46%), then settles — never
+   * hidden, just louder for a beat. */
+
+  @keyframes miss-flare-border {
+    0%,
+    45%,
+    54%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-emotion) 45%, var(--ma-border));
+    }
+
+    47.5% {
+      border-color: var(--ma-emotion);
+    }
+  }
+
+  @keyframes miss-flare {
+    0%,
+    45%,
+    54%,
+    100% {
+      color: var(--ma-emotion);
+      transform: scale(1);
+    }
+
+    47.5% {
+      color: var(--ma-emotion-strong);
+      transform: scale(1.35);
+    }
+  }
+
+  /* The path. Attempt one runs during act 1 and dies at 44% of the rail —
+   * short of "Seen". Attempt two runs during act 3, crosses "Seen" at
+   * ~63% of the clock, and dies on the dashed stretch at ~70% — right as
+   * the loop's "Start over" act begins. Each pulse fades where it dies;
+   * the rail underneath stays, so the diagram never loses its shape. */
+
+  @keyframes path-try-short {
+    0%,
+    2% {
+      left: 2%;
+      background: var(--ma-info);
+      opacity: 0;
+    }
+
+    4% {
+      opacity: 0.85;
+    }
+
+    13% {
+      background: var(--ma-info);
+    }
+
+    16% {
+      left: 42%;
+      background: var(--ma-emotion);
+      opacity: 0.85;
+    }
+
+    18%,
+    100% {
+      left: 44%;
+      background: var(--ma-emotion);
+      opacity: 0;
+    }
+  }
+
+  @keyframes path-try-far {
+    0%,
+    50% {
+      left: 2%;
+      background: var(--ma-info);
+      opacity: 0;
+    }
+
+    53% {
+      opacity: 0.85;
+    }
+
+    66% {
+      background: var(--ma-info);
+    }
+
+    70% {
+      left: 78%;
+      background: var(--ma-emotion);
+      opacity: 0.85;
+    }
+
+    72.5%,
+    100% {
+      left: 81%;
+      background: var(--ma-emotion);
+      opacity: 0;
+    }
+  }
+
+  /* "Seen" blinks slate as the far attempt passes through it — the one
+   * good moment this graphic has — and "Paid" answers the death of that
+   * attempt with a pop that changes nothing: still hollow after. */
+
+  @keyframes seen-blink {
+    0%,
+    59%,
+    68%,
+    100% {
+      border-color: var(--ma-border);
+      background: var(--ma-surface-raised);
+    }
+
+    63% {
+      border-color: color-mix(in srgb, var(--ma-info) 60%, var(--ma-border));
+      background: color-mix(in srgb, var(--ma-info) 35%, var(--ma-surface-raised));
+    }
+  }
+
+  @keyframes paid-still-empty {
+    0%,
+    70%,
+    80%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-emotion) 50%, var(--ma-border));
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    74% {
+      border-color: var(--ma-emotion);
+      transform: translate(-50%, -50%) scale(1.3);
+    }
+  }
+
+  @keyframes seen-label-tick {
+    0%,
+    59%,
+    68%,
+    100% {
+      color: var(--ma-text-meta);
+    }
+
+    63% {
+      color: var(--ma-graphite);
+    }
+  }
+
+  @keyframes paid-label-pulse {
+    0%,
+    70%,
+    82%,
+    100% {
+      color: var(--ma-emotion);
+    }
+
+    74% {
+      color: var(--ma-emotion-strong);
+    }
+  }
+
+  /* The tools. A chip lifts as its tool gets tried (12s cycle, one chip
+   * every 3s); the surge and the blocker's answering pop run on a 3s
+   * sub-cycle — an exact divisor of 12s, so chip k always fronts its own
+   * surge and nothing ever drifts. */
+
+  @keyframes chip-try {
+    0%,
+    8%,
+    100% {
+      border-color: var(--ma-border);
+      color: var(--ma-graphite-70);
+      transform: translateY(0);
+    }
+
+    2.5% {
+      border-color: color-mix(in srgb, var(--ma-info) 45%, var(--ma-border));
+      color: var(--ma-info-strong);
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes tool-surge {
+    0% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    40% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    55% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+
+    56%,
+    100% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes blocker-pop {
+    0%,
+    40% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    48% {
+      transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    58%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  /* ---- Responsive -------------------------------------------------------
+   * Below 760px the four-column loop becomes a vertical timeline: a left
+   * rail with brass dots, stations stacked in reading order, and the return
+   * arc collapsing into a plain "↺ back to Monday" row. The desktop arc
+   * geometry never has to survive a narrow screen.
+   * -------------------------------------------------------------------- */
+
+  @media (max-width: 900px) {
+    .mirror__vignettes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .mirror__loop ol {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--ma-space-7);
+      padding-inline-start: var(--ma-space-8);
+    }
+
+    /* The rail. */
+    .mirror__loop ol::before {
+      position: absolute;
+      top: var(--ma-space-2);
+      bottom: calc(var(--ma-space-2) * -1);
+      left: 3px;
+      border-inline-start: 1px solid var(--ma-border);
+      content: '';
+    }
+
+    .mirror__loop li {
+      padding-block-start: 0;
+      border-block-start: 0;
+    }
+
+    /* No top hairline on mobile, so no act bar to ride it. */
+    .mirror__loop li span::before {
+      content: none;
+    }
+
+    .mirror__loop li::before {
+      position: absolute;
+      top: var(--ma-space-1);
+      left: calc(var(--ma-space-8) * -1);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ma-detail-strong);
+      content: '';
+    }
+
+    .mirror__loop li:not(:last-child)::after {
+      content: none;
+    }
+
+    .mirror__loop li strong {
+      margin-block-start: var(--ma-space-1);
+      font-size: var(--ma-text-md);
+    }
+
+    .loop__return {
+      height: auto;
+      margin-block-start: var(--ma-space-7);
+      padding-inline-start: var(--ma-space-8);
+      border: 0;
+      border-radius: 0;
+    }
+
+    .loop__return i {
+      display: none;
+    }
+
+    .loop__return span {
+      position: static;
+      display: inline-flex;
+      gap: var(--ma-space-2);
+      align-items: center;
+      padding-inline: 0;
+      background: none;
+      transform: none;
+      white-space: normal;
+    }
+
+    .loop__return span::before {
+      color: var(--ma-detail-strong);
+      content: '↺';
+      font-size: var(--ma-text-md);
+      line-height: 1;
+    }
+  }
+</style>

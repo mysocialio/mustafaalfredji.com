@@ -1,0 +1,161 @@
+---
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * The custom application page. Interim implementation: every option is a
+ * pre-addressed email until the structured form ships. Deep links from the
+ * offer pages carry `?intent=` so the matching option is highlighted —
+ * `data-intents` holds the space-separated intent slugs each option answers.
+ */
+const OPTIONS = [
+  { label: 'Rebuilding yourself', intents: 'rebuild' },
+  { label: 'Social growth', intents: 'social-growth growth-blueprint social-system' },
+  { label: 'MySocial VIP', intents: 'vip' },
+  { label: 'AI transformation', intents: 'ai ai-blueprint ai-sprint' },
+  { label: 'Custom AI system', intents: 'custom-ai' },
+  { label: 'Brand collaboration', intents: 'collab' },
+  { label: 'Event or speaking opportunity', intents: 'speaking' },
+  { label: 'Podcast or media', intents: 'media' },
+  { label: 'Strategic partnership', intents: 'partnership' },
+  { label: 'Investment opportunity', intents: 'investment' },
+  { label: 'Other', intents: 'custom other' },
+];
+
+const mailto = (label: string) =>
+  `mailto:mustafa@mysocial.io?subject=${encodeURIComponent(`Enquiry — ${label}`)}`;
+---
+
+<BaseLayout
+  title="Apply — Mustafa Alfredji"
+  description="Tell me what you are trying to build — rebuilding yourself, social growth, AI transformation, or something more unusual — and I'll tell you the right next step."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <section class="apply">
+      <Container wide>
+        <p class="ma-kicker">The application</p>
+        <h1>Tell me what you’re trying to build.</h1>
+        <p class="apply__lede">
+          Whether it fits one of the main offers or it’s something more
+          unusual, give me enough context to work out the right next step. I
+          read every enquiry myself, and I answer honestly.
+        </p>
+
+        <div class="apply__options">
+          <p class="apply__question">What would you like to discuss?</p>
+          <div class="apply__grid" data-apply-options>
+            {OPTIONS.map(option => (
+              <a href={mailto(option.label)} data-intents={option.intents}>
+                {option.label} <i aria-hidden="true">→</i>
+              </a>
+            ))}
+          </div>
+          <small>
+            Each option opens a pre-addressed email — tell me where you are and
+            what you’re aiming for. No sales call unless there’s a real fit.
+          </small>
+        </div>
+      </Container>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .apply {
+    min-height: calc(100svh - var(--ma-nav-height));
+    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-24));
+  }
+
+  .apply h1 {
+    max-width: 56rem;
+    margin: var(--ma-space-5) 0 0;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+  }
+
+  .apply__lede {
+    max-width: 44rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .apply__options {
+    margin-block-start: clamp(var(--ma-space-10), 6vw, var(--ma-space-16));
+  }
+
+  .apply__question {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .apply__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-3);
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .apply__grid a {
+    padding: var(--ma-space-3) var(--ma-space-5);
+    border: 1px solid var(--ma-control-border);
+    border-radius: var(--ma-radius-pill);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: none;
+    transition:
+      border-color var(--ma-duration-fast) var(--ma-ease-standard),
+      background var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .apply__grid a:hover,
+  .apply__grid a:focus-visible {
+    border-color: var(--ma-border-strong);
+    background: var(--ma-surface-subtle);
+  }
+
+  .apply__grid a i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+
+  .apply__grid a.is-selected {
+    border-color: var(--ma-detail-strong);
+    box-shadow: 0 0 0 1px var(--ma-detail-strong);
+  }
+
+  .apply__options small {
+    display: block;
+    max-width: 40rem;
+    margin-block-start: var(--ma-space-6);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.6;
+  }
+</style>
+
+<script>
+  // Highlight the option matching the ?intent= the visitor arrived with.
+  const intent = new URLSearchParams(window.location.search).get('intent');
+
+  if (intent) {
+    const option = document.querySelector<HTMLAnchorElement>(
+      `[data-apply-options] a[data-intents~="${CSS.escape(intent)}"]`
+    );
+    option?.classList.add('is-selected');
+  }
+</script>

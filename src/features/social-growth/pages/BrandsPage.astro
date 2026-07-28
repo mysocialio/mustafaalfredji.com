@@ -1,0 +1,58 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /social-growth/brands — speaks only to B2B and B2C brand teams.
+ * First offer: the Brand Growth Blueprint. Launch stub.
+ */
+
+const NEXT = [
+  {
+    title: 'The Social Growth Blueprint',
+    description:
+      'Audience intelligence, content gaps, creator discovery and campaign strategy — before the next spend.',
+    cta: 'Apply for a Blueprint',
+    href: '/social-growth/blueprint',
+  },
+  {
+    title: 'MySocial for Brands',
+    description: 'A living intelligence layer instead of another disconnected analytics dashboard.',
+    cta: 'Explore MySocial',
+    href: 'https://mysocial.io',
+    external: true,
+  },
+  {
+    title: 'Custom social-growth systems',
+    description:
+      'Intelligence architecture, brand memory and social operating systems for complex teams.',
+    cta: 'Discuss a Custom System',
+    href: '/apply?intent=social-system',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Social Growth for Brands — Mustafa Alfredji"
+  description="Understand your audience, content performance, competitors and creator opportunities before investing in the next campaign."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      breadcrumb={{ label: 'Social growth', href: '/social-growth' }}
+      eyebrow="For brands"
+      heading="Turn Social Intelligence Into Better Growth Decisions."
+      lede="Understand your audience, content performance, competitors and creator opportunities before investing in the next campaign."
+      cta={{ label: 'Request a Brand Growth Blueprint', href: '/social-growth/blueprint' }}
+    />
+
+    <LandingSection kicker="Where to go next" heading="Built for brands.">
+      <LinkRows items={NEXT} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>

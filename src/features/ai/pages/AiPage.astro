@@ -1,0 +1,112 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import NumberedGrid from '@/components/landing/NumberedGrid.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /ai — the premium B2B transformation page.
+ *
+ * Sells one first step: the AI Opportunity Blueprint. Implementation offers
+ * appear only after the diagnosis process is understood. Launch stub.
+ */
+
+const METHOD = [
+  {
+    title: 'Understand the business',
+    text: 'Map the workflows, knowledge, systems and commercial priorities.',
+  },
+  {
+    title: 'Find the leverage',
+    text: 'Identify the opportunities with the greatest practical value.',
+  },
+  {
+    title: 'Design the system',
+    text: 'Choose the correct combination of AI, automation, software and human judgment.',
+  },
+  {
+    title: 'Build and implement',
+    text: 'Deploy the solution inside the real business environment.',
+  },
+] as const;
+
+const ENGAGEMENTS = [
+  {
+    title: 'AI Opportunity Blueprint',
+    description:
+      'A strategic diagnosis of your workflows, knowledge, systems and AI opportunities. The first step.',
+    cta: 'Request a Blueprint',
+    href: '/ai/blueprint',
+  },
+  {
+    title: 'AI Transformation Sprint',
+    description: 'Transform one high-value workflow from end to end — diagnosis through implementation.',
+    cta: 'Discuss a Sprint',
+    href: '/apply?intent=ai-sprint',
+  },
+  {
+    title: 'Custom AI systems',
+    description:
+      'Internal tools, knowledge layers, agents, workflows and customer-facing AI products.',
+    cta: 'Discuss a Custom System',
+    href: '/apply?intent=custom-ai',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Rebuild Your Business With AI — Mustafa Alfredji"
+  description="Identify the workflows, knowledge and systems limiting the company — then design and build the AI-native operating layer that creates real leverage."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      eyebrow="For owner-led companies ready to use AI properly"
+      heading="Rebuild Your Business for the Age of AI."
+      lede="Identify the workflows, knowledge and systems limiting the company — then design and build the AI-native operating layer that creates real leverage."
+      cta={{ label: 'Request an AI Opportunity Blueprint', href: '/ai/blueprint' }}
+      microcopy="Strategic diagnosis first. No random automation. No generic chatbot package."
+    />
+
+    <LandingSection heading="Buying AI tools is not the same as transforming the business.">
+      <div class="ai__prose">
+        <p>
+          You may already have AI subscriptions, automation experiments,
+          disconnected internal tools, valuable knowledge trapped inside
+          people and repetitive manual workflows.
+        </p>
+        <p>But the company still operates in essentially the same way.</p>
+      </div>
+    </LandingSection>
+
+    <LandingSection kicker="The method" heading="Diagnose before you automate.">
+      <NumberedGrid items={METHOD} columns={2} />
+    </LandingSection>
+
+    <LandingSection kicker="Ways to work together" heading="Three engagements.">
+      <LinkRows items={ENGAGEMENTS} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .ai__prose {
+    max-width: 44rem;
+    margin-block-start: var(--ma-space-6);
+  }
+
+  .ai__prose p {
+    margin: 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .ai__prose p + p {
+    margin-block-start: var(--ma-space-4);
+  }
+</style>

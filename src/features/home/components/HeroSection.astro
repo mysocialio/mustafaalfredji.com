@@ -1,30 +1,194 @@
 ---
-import PulseMark from '@/features/home/components/hero/PulseMark';
-import { HERO } from '@/features/home/lib/content';
+import { Image } from 'astro:assets';
+
 import Button from '@/components/ui/Button.astro';
-import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import portrait from '@/features/home/components/hero/portrait-cutout.png';
+import { HERO } from '@/features/home/lib/content';
 ---
 
-<Section id="hero" innerClass="flex flex-col items-start gap-6 pt-6">
-  <!-- Decorative, so it waits for idle rather than competing with first paint. -->
-  <PulseMark client:idle />
-
-  <p class="ma-kicker ma-motion-settle">{HERO.kicker}</p>
-
-  <h1
-    class="ma-motion-settle m-0 font-serif text-[length:var(--ma-text-display)] font-normal leading-[var(--ma-line-tight)] tracking-[var(--ma-tracking-tight)]"
-  >
-    {HERO.headline}
-  </h1>
-
-  <p class="ma-prose ma-motion-settle-delayed m-0 text-lg text-ma-muted md:text-xl">
-    {HERO.lede}
-  </p>
-
-  <div class="ma-motion-settle-delayed mt-2 flex flex-wrap items-center gap-3">
-    <Button href={HERO.primaryCta.href}>{HERO.primaryCta.label}</Button>
-    <Button href={HERO.secondaryCta.href} variant="ghost" target="_blank">
-      {HERO.secondaryCta.label}
-    </Button>
+<section class="hero">
+  <div class="hero__portrait" aria-hidden="true">
+    <Image
+      src={portrait}
+      alt=""
+      width={980}
+      height={1310}
+      densities={[1, 1.5, 2]}
+      format="webp"
+      quality={92}
+      priority
+    />
+    <span class="hero__portrait-fade"></span>
   </div>
-</Section>
+
+  <Container wide>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <h1 class="ma-motion-settle">{HERO.headline}</h1>
+        <p class="hero__lede ma-motion-settle-delayed">{HERO.lede}</p>
+
+        <div class="hero__actions ma-motion-settle-delayed">
+          <Button href={HERO.primaryCta.href}>{HERO.primaryCta.label}</Button>
+          <a href={HERO.secondaryCta.href}>{HERO.secondaryCta.label} →</a>
+        </div>
+        <p class="hero__microcopy ma-motion-settle-delayed">{HERO.microcopy}</p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    min-height: calc(94svh - var(--ma-nav-height));
+    align-items: center;
+    overflow: hidden;
+    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-24));
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__copy h1 {
+    max-width: 44rem;
+    margin: 0;
+    font-size: var(--ma-type-display-size);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+  }
+
+  .hero__lede {
+    max-width: 34rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+    line-height: 1.68;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ma-space-5);
+    margin-block-start: var(--ma-space-8);
+  }
+
+  .hero__actions > a {
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+
+  .hero__microcopy {
+    max-width: 34rem;
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.6;
+  }
+
+  /* Bleeds directly onto the hero background — no card, no border. Bottom-
+   * flush with the section; left and bottom edges dissolve into the page via
+   * the fade overlay so the source photo's rectangular crop never shows.
+   * Horizontally centered on the midpoint of the container's right half, so
+   * it reads as sitting in a "right column" rather than pinned to the edge. */
+  .hero {
+    --hero-container-w: min(100vw - (var(--ma-page-gutter) * 2), var(--ma-wide-max));
+  }
+
+  .hero__portrait {
+    position: absolute;
+    left: calc(50vw + (var(--hero-container-w) * 0.25));
+    bottom: 0;
+    z-index: 0;
+    width: clamp(20rem, 34vw, 36rem);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .hero__portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__portrait-fade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 72%,
+        var(--ma-bg) 96%
+      ),
+      linear-gradient(
+        to left,
+        transparent 55%,
+        var(--ma-bg) 92%
+      );
+  }
+
+  @media (max-width: 980px) {
+    .hero__portrait {
+      width: clamp(17rem, 38vw, 24rem);
+      opacity: 0.9;
+    }
+  }
+
+  /* Below this width the portrait drops from "right column" to bottom-left,
+   * stacked beneath the copy and flush with the section's corner. Its width
+   * and the section's reserved bottom padding share one variable so the
+   * image can never climb tall enough to overlap the text above it — the
+   * padding always exceeds the image's rendered height (via its fixed
+   * aspect ratio) by a fixed breathing gap. */
+  @media (max-width: 880px) {
+    .hero {
+      --hero-portrait-w: clamp(21rem, 78vw, 31rem);
+      min-height: auto;
+      padding-block-end: calc(var(--hero-portrait-w) * 1.34 + var(--ma-space-10));
+    }
+
+    .hero__portrait {
+      left: 0;
+      width: var(--hero-portrait-w);
+      transform: none;
+    }
+
+    .hero__portrait-fade {
+      background:
+        linear-gradient(
+          to bottom,
+          transparent 72%,
+          var(--ma-bg) 96%
+        );
+    }
+  }
+
+  @media (max-width: 400px) {
+    .hero {
+      --hero-portrait-w: clamp(19rem, 92vw, 25rem);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero__copy h1 {
+      font-size: clamp(3rem, 14vw, 4rem);
+    }
+
+    .hero__actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

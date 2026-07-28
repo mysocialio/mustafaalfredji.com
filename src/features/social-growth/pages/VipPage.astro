@@ -1,0 +1,46 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import NumberedGrid from '@/components/landing/NumberedGrid.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /social-growth/vip — qualifies established audience-led businesses for
+ * MySocial VIP. One action: apply. Launch stub.
+ */
+
+const INCLUDES = [
+  { text: 'Audience-demand research' },
+  { text: 'Product concept and positioning' },
+  { text: 'Offer design' },
+  { text: 'Digital product creation' },
+  { text: 'Technology product development' },
+  { text: 'Landing page and funnel' },
+  { text: 'Launch strategy' },
+  { text: 'Measurement and optimisation' },
+] as const;
+---
+
+<BaseLayout
+  title="MySocial VIP — Mustafa Alfredji"
+  description="MySocial VIP turns audience demand into an owned product, offer and funnel — for established creators, experts and audience-led businesses."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      breadcrumb={{ label: 'Social growth', href: '/social-growth' }}
+      eyebrow="MySocial VIP"
+      heading="You Built the Audience. We Help You Build What It Wants to Buy."
+      lede="MySocial VIP turns audience demand into an owned product, offer and funnel."
+      cta={{ label: 'Apply to MySocial VIP', href: '/apply?intent=vip' }}
+      microcopy="For established creators, experts and audience-led businesses with meaningful distribution"
+    />
+
+    <LandingSection kicker="What it can include" heading="From audience demand to owned revenue.">
+      <NumberedGrid items={INCLUDES} columns={2} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>

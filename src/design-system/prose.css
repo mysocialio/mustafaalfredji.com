@@ -13,7 +13,8 @@
 
 @layer components {
   .ma-rich {
-    max-width: var(--ma-prose-max);
+    width: min(100%, var(--ma-prose-max));
+    max-width: var(--ma-reading-measure);
     color: var(--ma-text);
     font-size: 1.0625rem;
     line-height: var(--ma-line-relaxed);
@@ -32,39 +33,40 @@
 
   .ma-rich h2 {
     margin-block-start: var(--ma-space-12);
-    font-family: var(--ma-font-display);
-    font-size: 1.875rem;
-    font-weight: 400;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-type-h2-size);
+    font-weight: var(--ma-weight-regular);
     letter-spacing: var(--ma-tracking-tight);
   }
 
   .ma-rich h3 {
     margin-block-start: var(--ma-space-8);
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-type-h3-size);
+    font-weight: var(--ma-weight-regular);
   }
 
   .ma-rich h4 {
     margin-block-start: var(--ma-space-6);
     font-size: var(--ma-text-md);
-    font-weight: 600;
+    font-weight: var(--ma-weight-semibold);
   }
 
   .ma-rich a {
-    color: inherit;
+    color: var(--ma-link);
     text-decoration: underline;
-    text-decoration-color: var(--ma-highlight-soft);
+    text-decoration-color: var(--ma-link-decoration);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
     transition: color var(--ma-duration-fast) var(--ma-ease-standard);
   }
 
   .ma-rich a:hover {
-    color: var(--ma-highlight);
+    color: var(--ma-link-hover);
   }
 
   .ma-rich strong {
-    font-weight: 600;
+    font-weight: var(--ma-weight-semibold);
   }
 
   .ma-rich ul,
@@ -77,14 +79,14 @@
   }
 
   .ma-rich li::marker {
-    color: var(--ma-text-soft);
+    color: var(--ma-text-meta);
   }
 
   .ma-rich blockquote {
     margin-inline: 0;
     padding-inline-start: var(--ma-space-5);
-    border-inline-start: 3px solid var(--ma-highlight-soft);
-    color: var(--ma-text-muted);
+    border-inline-start: 3px solid var(--ma-emotion);
+    color: var(--ma-text);
     font-style: italic;
   }
 
@@ -97,7 +99,7 @@
     padding: 0.15em 0.4em;
     border: 1px solid var(--ma-border);
     border-radius: var(--ma-radius-xs);
-    background: var(--ma-bg-soft);
+    background: var(--ma-surface-subtle);
   }
 
   .ma-rich pre {
@@ -119,7 +121,7 @@
 
   .ma-rich figcaption {
     margin-block-start: var(--ma-space-3);
-    color: var(--ma-text-soft);
+    color: var(--ma-text-meta);
     font-size: var(--ma-text-sm);
     text-align: center;
   }
@@ -140,7 +142,7 @@
   .ma-rich th {
     color: var(--ma-text-muted);
     font-size: var(--ma-text-xs);
-    font-weight: 600;
+    font-weight: var(--ma-weight-semibold);
     letter-spacing: var(--ma-tracking-wide);
     text-transform: uppercase;
   }

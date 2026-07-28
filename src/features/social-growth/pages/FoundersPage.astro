@@ -1,0 +1,57 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /social-growth/founders — speaks only to founders and executives.
+ * First offer: the Founder Growth Blueprint. Launch stub.
+ */
+
+const NEXT = [
+  {
+    title: 'The Social Growth Blueprint',
+    description:
+      'Positioning, content strategy and a conversion path — designed around your market and expertise.',
+    cta: 'Apply for a Blueprint',
+    href: '/social-growth/blueprint',
+  },
+  {
+    title: 'MySocial',
+    description: 'Capture your knowledge and voice so your content system compounds.',
+    cta: 'Explore MySocial',
+    href: 'https://mysocial.io',
+    external: true,
+  },
+  {
+    title: 'Private implementation',
+    description: 'Positioning, content system and conversion path, built together.',
+    cta: 'Apply for Private Work',
+    href: '/apply?intent=social-growth',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Social Growth for Founders — Mustafa Alfredji"
+  description="Build a positioning, content and conversion system that turns what you know into authority, qualified attention and commercial demand."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      breadcrumb={{ label: 'Social growth', href: '/social-growth' }}
+      eyebrow="For founders and executives"
+      heading="Turn Founder Expertise Into Business Growth."
+      lede="Build a positioning, content and conversion system that turns what you know into authority, qualified attention and commercial demand."
+      cta={{ label: 'Request a Founder Growth Blueprint', href: '/social-growth/blueprint' }}
+    />
+
+    <LandingSection kicker="Where to go next" heading="Built for founders.">
+      <LinkRows items={NEXT} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>

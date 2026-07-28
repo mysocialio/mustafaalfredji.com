@@ -1,0 +1,86 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { CLOSE } from '@/features/home/lib/content';
+
+/**
+ * The final ask. Two framings of the same action, side by side, both
+ * routing to the application — with a quiet three-line reassurance
+ * underneath tying back to the three ways to work together.
+ */
+---
+
+<section class="close" aria-labelledby="close-heading">
+  <Container>
+    <div class="close__inner">
+      <h2 id="close-heading">{CLOSE.headline}</h2>
+      <p class="close__body">{CLOSE.body}</p>
+
+      <div class="close__actions">
+        <Button href={CLOSE.primaryCta.href}>{CLOSE.primaryCta.label}</Button>
+        <Button href={CLOSE.secondaryCta.href} variant="secondary">
+          {CLOSE.secondaryCta.label}
+        </Button>
+      </div>
+
+      <ul class="close__reassurance" role="list">
+        {CLOSE.reassurance.map(line => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .close {
+    padding-block: clamp(var(--ma-space-24), 10vw, var(--ma-space-32));
+    background: var(--ma-bg);
+    text-align: center;
+  }
+
+  .close__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .close h2 {
+    max-width: 46rem;
+    margin: 0;
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+    text-wrap: balance;
+  }
+
+  .close__body {
+    max-width: 42rem;
+    margin: var(--ma-space-5) 0 var(--ma-space-8);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ma-space-4);
+  }
+
+  .close__reassurance {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ma-space-2);
+    max-width: 34rem;
+    margin: var(--ma-space-10) 0 0;
+    padding: var(--ma-space-6) 0 0;
+    border-block-start: 1px solid var(--ma-border);
+    list-style: none;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-sm);
+    line-height: var(--ma-line-relaxed);
+  }
+</style>

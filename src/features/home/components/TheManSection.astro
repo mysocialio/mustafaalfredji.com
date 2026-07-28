@@ -1,0 +1,473 @@
+---
+import Container from '@/components/ui/Container.astro';
+import { MAN } from '@/features/home/lib/content';
+
+/**
+ * Embodied proof. Not biography — the personal dimension the evidence
+ * archive can't carry: rock bottom, neurodivergence, physical standards.
+ *
+ * The argument is drawn once as the rebuild arc: a trajectory that climbs,
+ * crashes to a floor, crawls, then returns past a dashed "old peak" line to
+ * a brass endpoint — rebuilt higher than before. The line is complete at
+ * every moment; a tracer dot only re-walks the story on a slow loop, turning
+ * oxblood on the floor, slate on the climb, brass on arrival.
+ */
+---
+
+<section id="about" class="man" aria-labelledby="man-heading">
+  <Container wide>
+    <div class="man__inner">
+      <div class="man__copy">
+        <p class="ma-kicker">{MAN.kicker}</p>
+        <h2 id="man-heading">{MAN.headline}</h2>
+        {MAN.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="man__arc" aria-hidden="true">
+        <svg viewBox="0 0 480 190" focusable="false">
+          <!-- The floor of the chart: where the story is measured from. -->
+          <line class="arc__baseline" x1="2" y1="168" x2="478" y2="168" />
+
+          <!-- The old peak: where things stood before the fall. The rebuild
+               crosses it on the way up — that crossing is the argument. -->
+          <line class="arc__ref" x1="118" y1="42" x2="466" y2="42" />
+          <text class="arc__ref arc__ref-label" x="132" y="34">
+            {MAN.arc.reference.toUpperCase()}
+          </text>
+
+          <!-- The trajectory, always fully drawn: climb, fall, floor, return. -->
+          <path
+            class="arc__line"
+            d="M2 92 C 32 86 54 70 76 58 C 94 48 108 38 118 42 C 136 49 146 90 158 118 C 168 142 178 156 196 156 L 240 156 C 282 156 310 124 344 94 C 378 64 424 38 466 20"
+          />
+          <!-- The stretch spent on the floor, inked in the crash color. -->
+          <path class="arc__floor" d="M196 156 H240" />
+
+          <circle class="arc__rb" cx="218" cy="156" r="3.5" />
+          <circle class="arc__ping" cx="466" cy="20" r="5" />
+          <circle class="arc__end" cx="466" cy="20" r="4" />
+          <circle class="arc__tracer" r="3" />
+        </svg>
+        <div class="arc__meta">
+          <span>{MAN.arc.start}</span>
+          <span class="arc__meta-low">{MAN.arc.low}</span>
+          <span class="arc__meta-high">{MAN.arc.high}</span>
+        </div>
+      </div>
+    </div>
+
+    <dl class="man__stats">
+      {MAN.stats.map(stat => (
+        <div>
+          <dt>{stat.value}</dt>
+          <dd>{stat.label}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="man__closing">
+      {MAN.closing.map(line => <p>{line}</p>)}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .man {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-5));
+    padding-block: clamp(var(--ma-space-20), 9vw, var(--ma-space-32));
+    background: var(--ma-surface-inverse);
+    color: var(--ma-text-on-inverse);
+  }
+
+  .man__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 30rem);
+    gap: clamp(var(--ma-space-12), 7vw, var(--ma-space-24));
+    align-items: center;
+  }
+
+  .man__copy :global(.ma-kicker) {
+    color: var(--ma-text-muted-on-inverse);
+  }
+
+  .man__copy h2 {
+    margin: var(--ma-space-4) 0 var(--ma-space-6);
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .man__copy > p:not(.ma-kicker) {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--ma-text-muted-on-inverse);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .man__copy > p + p {
+    margin-block-start: var(--ma-space-3);
+  }
+
+  /* ---- The rebuild arc ---------------------------------------------------
+   * No card chrome: the diagram sits directly on the dark ground, framed by
+   * the baseline hairline. Accents are the section's usual meanings, mixed
+   * toward bone so they read on graphite: oxblood for the floor, slate for
+   * the working climb, brass for where it lands.
+   * -------------------------------------------------------------------- */
+
+  .man__arc {
+    --arc-low: color-mix(in srgb, var(--ma-soft-oxblood) 55%, var(--ma-bone));
+    --arc-climb: color-mix(in srgb, var(--ma-slate-blue) 60%, var(--ma-bone));
+    --arc-brass: var(--ma-aged-brass);
+    --arc-brass-bright: color-mix(in srgb, var(--ma-aged-brass) 65%, var(--ma-bone));
+
+    max-width: 30rem;
+  }
+
+  .man__arc svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 190;
+  }
+
+  .arc__baseline {
+    stroke: var(--ma-border-inverse);
+    stroke-width: 1;
+  }
+
+  .arc__ref {
+    stroke: var(--ma-border-inverse);
+    stroke-dasharray: 1 5;
+    stroke-linecap: round;
+    stroke-width: 1;
+  }
+
+  .arc__ref-label {
+    fill: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-mono);
+    font-size: 10px;
+    letter-spacing: var(--ma-tracking-wide);
+    opacity: 0.75;
+    stroke: none;
+  }
+
+  .arc__line {
+    fill: none;
+    stroke: var(--ma-text-muted-on-inverse);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .arc__floor {
+    fill: none;
+    stroke: var(--arc-low);
+    stroke-linecap: round;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .arc__rb {
+    fill: var(--arc-low);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .arc__end {
+    fill: var(--arc-brass);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Motion-only overlays: invisible at rest and for reduced motion. */
+  .arc__ping {
+    fill: none;
+    opacity: 0;
+    stroke: var(--arc-brass);
+    stroke-width: 1.25;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .arc__tracer {
+    fill: var(--ma-bone);
+    offset-rotate: 0deg;
+    opacity: 0;
+  }
+
+  .arc__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: var(--ma-space-3);
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .arc__meta-low {
+    color: var(--arc-low);
+  }
+
+  .arc__meta-high {
+    color: var(--arc-brass);
+  }
+
+  /* ---- The stats ---------------------------------------------------------
+   * Four claims on hairlines — the same framing the light sections use,
+   * translated to the dark ground. No box; the lines do the work.
+   * -------------------------------------------------------------------- */
+
+  .man__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--ma-grid-gap);
+    margin: clamp(var(--ma-space-12), 7vw, var(--ma-space-20)) 0 0;
+  }
+
+  .man__stats > div {
+    padding-block-start: var(--ma-space-4);
+    border-block-start: 1px solid var(--ma-border-inverse);
+  }
+
+  .man__stats dt {
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.1;
+  }
+
+  .man__stats dd {
+    margin: var(--ma-space-2) 0 0;
+    color: var(--ma-text-muted-on-inverse);
+    font-size: var(--ma-text-sm);
+    line-height: 1.5;
+  }
+
+  /* ---- The closing -------------------------------------------------------
+   * Three lines, centered like a verdict. The first two set up in muted
+   * bone; the last lands at full strength.
+   * -------------------------------------------------------------------- */
+
+  .man__closing {
+    max-width: 36rem;
+    margin: clamp(var(--ma-space-12), 6vw, var(--ma-space-20)) auto 0;
+    text-align: center;
+  }
+
+  .man__closing p {
+    margin: 0;
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-type-h2-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .man__closing p + p {
+    margin-block-start: var(--ma-space-2);
+  }
+
+  .man__closing p:last-child {
+    color: var(--ma-text-on-inverse);
+  }
+
+  /* ---- Motion ------------------------------------------------------------
+   * RULE ONE: the line never draws itself in — the whole story is visible
+   * at every second. One 12s clock. The tracer boards at 3%, rides the full
+   * path linearly until 96%, and its ink narrates: bone over the climb,
+   * oxblood from the fall's landing (~47%) across the floor, slate from
+   * ~54% up the rebuild, brass as it crosses the old peak (~88%) and lands.
+   * The floor dot flares as the tracer passes; the endpoint answers with a
+   * ping; the meta labels brighten on their beats.
+   * -------------------------------------------------------------------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (offset-path: path('M0 0 H 1')) {
+      .arc__tracer {
+        animation: arc-tracer 12s linear infinite;
+        offset-path: path(
+          'M2 92 C 32 86 54 70 76 58 C 94 48 108 38 118 42 C 136 49 146 90 158 118 C 168 142 178 156 196 156 L 240 156 C 282 156 310 124 344 94 C 378 64 424 38 466 20'
+        );
+      }
+    }
+
+    .arc__rb {
+      animation: arc-rb 12s var(--ma-ease-standard) infinite;
+    }
+
+    .arc__ping {
+      animation: arc-ping 12s var(--ma-ease-standard) infinite;
+    }
+
+    .arc__end {
+      animation: arc-end 12s var(--ma-ease-standard) infinite;
+    }
+
+    .arc__ref-label {
+      animation: arc-ref-tick 12s var(--ma-ease-standard) infinite;
+    }
+
+    .arc__meta-low {
+      animation: arc-low-tick 12s var(--ma-ease-standard) infinite;
+    }
+
+    .arc__meta-high {
+      animation: arc-high-tick 12s var(--ma-ease-standard) infinite;
+    }
+  }
+
+  @keyframes arc-tracer {
+    0%,
+    3% {
+      fill: var(--ma-bone);
+      offset-distance: 0%;
+      opacity: 0;
+    }
+
+    6% {
+      opacity: 1;
+    }
+
+    44% {
+      fill: var(--ma-bone);
+    }
+
+    48%,
+    54% {
+      fill: var(--arc-low);
+    }
+
+    60%,
+    86% {
+      fill: var(--arc-climb);
+    }
+
+    93% {
+      fill: var(--arc-brass-bright);
+      opacity: 1;
+    }
+
+    96% {
+      offset-distance: 100%;
+      opacity: 1;
+    }
+
+    98%,
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  /* The floor dot flares as the tracer bottoms out (~47%), then settles —
+   * never hidden, just louder for a beat. */
+
+  @keyframes arc-rb {
+    0%,
+    42%,
+    58%,
+    100% {
+      fill: var(--arc-low);
+      transform: scale(1);
+    }
+
+    48% {
+      fill: color-mix(in srgb, var(--arc-low) 65%, var(--ma-bone));
+      transform: scale(1.45);
+    }
+  }
+
+  @keyframes arc-ping {
+    0%,
+    94% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    95.5% {
+      opacity: 0.55;
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(2.1);
+    }
+  }
+
+  @keyframes arc-end {
+    0%,
+    94%,
+    100% {
+      transform: scale(1);
+    }
+
+    96.5% {
+      transform: scale(1.3);
+    }
+  }
+
+  /* The old-peak line's label ticks brighter as the rebuild crosses it. */
+
+  @keyframes arc-ref-tick {
+    0%,
+    84%,
+    94%,
+    100% {
+      opacity: 0.75;
+    }
+
+    88.5% {
+      fill: var(--ma-bone);
+      opacity: 1;
+    }
+  }
+
+  @keyframes arc-low-tick {
+    0%,
+    42%,
+    58%,
+    100% {
+      color: var(--arc-low);
+    }
+
+    48% {
+      color: color-mix(in srgb, var(--arc-low) 65%, var(--ma-bone));
+    }
+  }
+
+  @keyframes arc-high-tick {
+    0%,
+    93%,
+    100% {
+      color: var(--arc-brass);
+    }
+
+    96.5% {
+      color: var(--arc-brass-bright);
+    }
+  }
+
+  /* ---- Responsive -------------------------------------------------------- */
+
+  @media (max-width: 840px) {
+    .man__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .man__arc {
+      margin-block-start: var(--ma-space-4);
+    }
+
+    .man__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--ma-space-8);
+    }
+  }
+</style>

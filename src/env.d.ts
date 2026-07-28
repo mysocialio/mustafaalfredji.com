@@ -14,6 +14,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_POSTHOG_KEY: string | undefined;
   /** PostHog ingestion host. Defaults to the EU cloud. */
   readonly PUBLIC_POSTHOG_HOST: string | undefined;
+  /** Meta (Facebook) Pixel ID. Consent-gated; no-op when unset. */
+  readonly PUBLIC_META_PIXEL_ID: string | undefined;
 }
 
 interface ImportMeta {

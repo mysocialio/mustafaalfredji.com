@@ -3,6 +3,8 @@
  * The document shell. Owns `<html>`, the `<head>`, fonts, analytics, and the
  * only CSS import in the project. Every page renders through it.
  */
+import AdvertisingConsentBanner from '@/components/analytics/AdvertisingConsentBanner';
+import MetaMeasurement from '@/components/analytics/MetaMeasurement';
 import PostHog from '@/components/analytics/PostHog.astro';
 import Seo from '@/components/seo/Seo.astro';
 import { SITE } from '@/lib/site';
@@ -27,6 +29,16 @@ const {
   schema,
   bodyClass = '',
 } = Astro.props;
+
+/**
+ * Preload only the faces that block first paint — the hero display cut and the
+ * body workhorse. Everything else in `fonts.css` loads on demand via
+ * `font-display: swap`. Regenerate the files with `npm run fonts`.
+ */
+const CRITICAL_FONTS = [
+  '/fonts/Canela-Regular.woff2',
+  '/fonts/Soehne-Buch.woff2',
+];
 ---
 
 <!doctype html>
@@ -49,14 +61,17 @@ const {
 
     <PostHog />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    {
+      CRITICAL_FONTS.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
   </head>
   <body class:list={['min-h-dvh bg-grad-page text-ma-text antialiased', bodyClass]}>
+    <a class="ma-skip-link" href="#main-content">Skip to content</a>
     <slot />
+    <!-- Consent-gated Meta Pixel: load after idle so it never competes with LCP. -->
+    <MetaMeasurement client:idle />
+    <AdvertisingConsentBanner client:idle />
   </body>
 </html>

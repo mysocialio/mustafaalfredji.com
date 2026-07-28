@@ -1,0 +1,19 @@
+---
+import ProofSection from '@/features/home/components/ProofSection.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/** Simple stand-alone /results page — the homepage receipts, on their own URL. */
+---
+
+<BaseLayout
+  title="Results — Mustafa Alfredji"
+  description="Selected work and results: 24M quarterly views, MySocial, Elite Standard, and systems built for real companies."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <ProofSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import Container from '@/components/ui/Container.astro';
+import { PROOF_STRIP } from '@/features/home/lib/content';
+---
+
+<section class="proof-strip" aria-label="Immediate proof">
+  <Container wide>
+    <dl>
+      {PROOF_STRIP.map(item => (
+        <div>
+          <dd>{item.value}</dd>
+          <dt>{item.label}</dt>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</section>
+
+<style>
+  .proof-strip {
+    border-block: 1px solid var(--ma-border);
+    background: var(--ma-surface-subtle);
+  }
+
+  .proof-strip dl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .proof-strip dl > div {
+    padding: clamp(var(--ma-space-6), 4vw, var(--ma-space-10));
+  }
+
+  .proof-strip dl > div + div {
+    border-left: 1px solid var(--ma-border);
+  }
+
+  .proof-strip dd,
+  .proof-strip dt {
+    margin: 0;
+  }
+
+  .proof-strip dd {
+    font-family: var(--ma-font-display);
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1;
+  }
+
+  .proof-strip dt {
+    margin-block-start: var(--ma-space-3);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    .proof-strip dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .proof-strip dl > div:nth-child(3) {
+      border-left: 0;
+    }
+
+    .proof-strip dl > div:nth-child(n + 3) {
+      border-top: 1px solid var(--ma-border);
+    }
+  }
+</style>

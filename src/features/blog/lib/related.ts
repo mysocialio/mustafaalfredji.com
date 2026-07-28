@@ -1,7 +1,7 @@
 /**
- * Related-post selection, ported from mysocial's matrix scorer and reduced
- * to the single-axis taxonomy: hub overlap scores, intent gates, freshness
- * decays, and a diversity cap keeps the list from collapsing into one hub.
+ * Related-post selection uses shared personal-brand hubs for relevance and
+ * reader-intent compatibility for progression. Freshness decay and a
+ * diversity cap keep the list useful without collapsing into one hub.
  */
 import { INTENT_COMPATIBILITY } from '@/consts/intents';
 

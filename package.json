@@ -18,7 +18,8 @@
     "validate:strict": "tsx scripts/validate-site.ts --strict",
     "blog:registry": "tsx scripts/generate-blog-registry.ts",
     "deploy": "npm run build && wrangler deploy",
-    "cf:preview": "npm run build && wrangler dev"
+    "cf:preview": "npm run build && wrangler dev",
+    "fonts": "python3 scripts/build-webfonts.py"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.3",
@@ -27,10 +28,11 @@
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.3",
-    "motion": "^12.42.2",
+    "framer-motion": "^12.42.2",
     "posthog-js": "^1.407.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-icons": "^5.7.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
@@ -40,6 +42,7 @@
     "@nuasite/llm-enhancements": "^0.47.4",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "shadcn": "^4.15.0",
     "tsx": "^4.23.1",
     "typescript": "^6.0.3",
     "wrangler": "^4.114.0"

@@ -1,0 +1,19 @@
+---
+import TheManSection from '@/features/home/components/TheManSection.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/** Simple stand-alone /about page — worldview over biography. */
+---
+
+<BaseLayout
+  title="About — Mustafa Alfredji"
+  description="Twelve years training the same body, two software companies built from nothing, and an audience in the millions — I practice everything I sell."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <TheManSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>

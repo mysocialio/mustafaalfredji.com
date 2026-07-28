@@ -1,0 +1,45 @@
+---
+import LandingHero from '@/components/landing/LandingHero.astro';
+import LandingSection from '@/components/landing/LandingSection.astro';
+import NumberedGrid from '@/components/landing/NumberedGrid.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+/**
+ * /ai/blueprint — qualifies B2B applications for the AI Opportunity
+ * Blueprint. One action: request. Launch stub.
+ */
+
+const DELIVERABLES = [
+  { text: 'Business and workflow map' },
+  { text: 'Knowledge-system assessment' },
+  { text: 'Opportunity prioritisation' },
+  { text: 'Risk and feasibility review' },
+  { text: 'Build-versus-buy decisions' },
+  { text: 'Recommended architecture' },
+  { text: 'Implementation roadmap' },
+] as const;
+---
+
+<BaseLayout
+  title="The AI Opportunity Blueprint — Mustafa Alfredji"
+  description="A strategic diagnosis of your workflows, knowledge, systems and AI opportunities — with a prioritised implementation roadmap."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <LandingHero
+      breadcrumb={{ label: 'AI transformation', href: '/ai' }}
+      eyebrow="The AI Opportunity Blueprint"
+      heading="Find Where AI Can Create the Most Value."
+      lede="A strategic diagnosis of your workflows, knowledge, systems and AI opportunities."
+      cta={{ label: 'Request My AI Blueprint', href: '/apply?intent=ai-blueprint' }}
+      microcopy="Strategic diagnosis first · No random automation"
+    />
+
+    <LandingSection kicker="What you can get" heading="Deliverables, depending on the business.">
+      <NumberedGrid items={DELIVERABLES} columns={2} />
+    </LandingSection>
+  </main>
+  <SiteFooter />
+</BaseLayout>

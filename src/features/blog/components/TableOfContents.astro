@@ -23,7 +23,7 @@ const items = headings.filter(heading => heading.depth === 2 || heading.depth ==
             <a
               href={`#${item.slug}`}
               data-toc-link={item.slug}
-              class="text-ma-muted no-underline transition-colors hover:text-ma-text aria-[current=true]:text-ma-highlight"
+              class="text-ma-muted no-underline transition-colors hover:text-ma-text aria-[current=true]:text-ma-link"
             >
               {item.text}
             </a>

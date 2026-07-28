@@ -19,6 +19,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
   }
 
   body {
@@ -27,7 +28,8 @@
     background: var(--ma-bg);
     color: var(--ma-text);
     font-family: var(--ma-font-body);
-    font-size: 16px;
+    font-size: var(--ma-type-body-size);
+    letter-spacing: var(--ma-tracking-body);
     line-height: var(--ma-line-body);
   }
 
@@ -41,8 +43,36 @@
     margin-top: 0;
   }
 
+  /* Canela's optical sizes split here: h1 is poster-scale, h2 and h3 are not. */
+  h1 {
+    font-family: var(--ma-font-display);
+  }
+
+  h2,
+  h3 {
+    font-family: var(--ma-font-deck);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--ma-weight-regular);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  strong,
+  b {
+    font-weight: var(--ma-weight-semibold);
+  }
+
   a {
     color: inherit;
+    text-underline-offset: 0.18em;
   }
 
   button,
@@ -56,6 +86,14 @@
     touch-action: manipulation;
   }
 
+  button:disabled,
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+  }
+
   img,
   svg,
   video,
@@ -66,13 +104,18 @@
 }
 
 ::selection {
-  background: var(--ma-highlight-tint);
-  color: var(--ma-ink);
+  background: var(--ma-emotion-tint);
+  color: var(--ma-text);
 }
 
 :focus-visible {
-  outline: 3px solid var(--ma-focus);
-  outline-offset: 3px;
+  outline: 2px solid var(--ma-focus);
+  outline-offset: var(--ma-focus-offset);
+  box-shadow: var(--ma-focus-ring);
+}
+
+:target {
+  scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-6));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -83,5 +126,20 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid CanvasText;
+    box-shadow: none;
+  }
+
+  button,
+  [role='button'],
+  input,
+  textarea,
+  select {
+    border: 1px solid CanvasText;
   }
 }
