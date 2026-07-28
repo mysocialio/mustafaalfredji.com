@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Abstract vertical video frame with a hook bar and play button, between a script card, a batching calendar and repurposed mini-clips">
+  <!-- Quiet Sovereign palette: bone canvas, clay mist cards, graphite lines,
+       one oxblood hook bar and brass accents carrying the emphasis. -->
+  <rect width="1600" height="900" fill="#F5F1EA"/>
+
+  <!-- Back card left: the script, hook line written first -->
+  <g transform="translate(220 190) rotate(-1.6 260 165)">
+    <rect width="520" height="330" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="48" y="56" width="240" height="20" rx="10" fill="#B9AE9F"/>
+    <rect x="48" y="112" width="330" height="14" rx="7" fill="#6B3E38"/>
+    <rect x="48" y="152" width="400" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="48" y="184" width="360" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="48" y="216" width="410" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="48" y="248" width="300" height="12" rx="6" fill="#CFC6BA"/>
+  </g>
+
+  <!-- Back card right: the batching calendar, filming blocks filled in -->
+  <g transform="translate(1050 160) rotate(1.4 215 150)">
+    <rect width="430" height="300" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="44" y="48" width="200" height="18" rx="9" fill="#B9AE9F"/>
+    <g>
+      <rect x="44"  y="100" width="56" height="40" rx="8" fill="#3A3E44"/>
+      <rect x="112" y="100" width="56" height="40" rx="8" fill="#3A3E44"/>
+      <rect x="180" y="100" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="248" y="100" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="316" y="100" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="44"  y="152" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="112" y="152" width="56" height="40" rx="8" fill="#A78450"/>
+      <rect x="180" y="152" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="248" y="152" width="56" height="40" rx="8" fill="#3A3E44"/>
+      <rect x="316" y="152" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="44"  y="204" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="112" y="204" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="180" y="204" width="56" height="40" rx="8" fill="#3A3E44"/>
+      <rect x="248" y="204" width="56" height="40" rx="8" fill="#CFC6BA"/>
+      <rect x="316" y="204" width="56" height="40" rx="8" fill="#CFC6BA"/>
+    </g>
+  </g>
+
+  <!-- Front card: the vertical video, hook on top, structure below -->
+  <g transform="translate(640 170)">
+    <rect width="320" height="560" rx="26" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+    <text x="44" y="76" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="5">00:03</text>
+    <rect x="44" y="100" width="196" height="20" rx="10" fill="#6B3E38"/>
+    <rect x="44" y="144" width="232" height="12" rx="6" fill="#3A3E44"/>
+    <rect x="44" y="174" width="180" height="12" rx="6" fill="#3A3E44"/>
+
+    <!-- Play mark, centered -->
+    <circle cx="160" cy="330" r="58" fill="none" stroke="#A78450" stroke-width="3"/>
+    <path d="M144 302 L196 330 L144 358 Z" fill="#A78450"/>
+
+    <!-- Caption lines and progress bar -->
+    <rect x="70" y="452" width="180" height="12" rx="6" fill="#B9AE9F"/>
+    <rect x="94" y="478" width="132" height="12" rx="6" fill="#B9AE9F"/>
+    <rect x="44" y="516" width="232" height="8" rx="4" fill="#CFC6BA"/>
+    <rect x="44" y="516" width="150" height="8" rx="4" fill="#A78450"/>
+    <circle cx="194" cy="520" r="9" fill="#A78450"/>
+  </g>
+
+  <!-- Repurposing: the one video fanning into three mini formats -->
+  <path d="M980 450 C 1060 480, 1100 540, 1130 600" fill="none" stroke="#A78450" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <g transform="translate(1130 590) rotate(6)">
+    <rect width="96" height="150" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <path d="M40 62 L62 75 L40 88 Z" fill="#B9AE9F"/>
+  </g>
+  <g transform="translate(1250 570) rotate(10)">
+    <rect width="96" height="150" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="20" y="44" width="56" height="10" rx="5" fill="#B9AE9F"/>
+    <rect x="20" y="68" width="46" height="10" rx="5" fill="#B9AE9F"/>
+    <rect x="20" y="92" width="52" height="10" rx="5" fill="#B9AE9F"/>
+  </g>
+  <g transform="translate(1370 540) rotate(14)">
+    <rect width="96" height="150" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="22" y="46" width="52" height="52" rx="8" fill="#B9AE9F"/>
+    <rect x="22" y="110" width="40" height="8" rx="4" fill="#CFC6BA"/>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Abstract weekly training schedule with a rising progression line, in front of exercise library and nutrition cards">
+  <!-- Quiet Sovereign palette: bone canvas, clay mist cards, graphite bars,
+       one oxblood training day and a brass progression line as the accents. -->
+  <rect width="1600" height="900" fill="#F5F1EA"/>
+
+  <!-- Back card: the exercise library, with level pips per row -->
+  <g transform="translate(280 130) rotate(-1.4 310 175)">
+    <rect width="620" height="350" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="56" y="60" width="300" height="20" rx="10" fill="#B9AE9F"/>
+    <rect x="56" y="116" width="330" height="12" rx="6" fill="#CFC6BA"/>
+    <circle cx="470" cy="122" r="6" fill="#A78450"/>
+    <circle cx="498" cy="122" r="6" fill="#CFC6BA"/>
+    <circle cx="526" cy="122" r="6" fill="#CFC6BA"/>
+    <rect x="56" y="156" width="370" height="12" rx="6" fill="#CFC6BA"/>
+    <circle cx="470" cy="162" r="6" fill="#A78450"/>
+    <circle cx="498" cy="162" r="6" fill="#A78450"/>
+    <circle cx="526" cy="162" r="6" fill="#CFC6BA"/>
+    <rect x="56" y="196" width="300" height="12" rx="6" fill="#CFC6BA"/>
+    <circle cx="470" cy="202" r="6" fill="#A78450"/>
+    <circle cx="498" cy="202" r="6" fill="#A78450"/>
+    <circle cx="526" cy="202" r="6" fill="#A78450"/>
+    <rect x="56" y="236" width="350" height="12" rx="6" fill="#CFC6BA"/>
+    <circle cx="470" cy="242" r="6" fill="#A78450"/>
+    <circle cx="498" cy="242" r="6" fill="#CFC6BA"/>
+    <circle cx="526" cy="242" r="6" fill="#CFC6BA"/>
+  </g>
+
+  <!-- Back card: fast nutrition, short and unfussy on purpose -->
+  <g transform="translate(960 150) rotate(1.2 240 150)">
+    <rect width="480" height="300" rx="18" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="48" y="56" width="240" height="20" rx="10" fill="#B9AE9F"/>
+    <rect x="48" y="110" width="360" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="48" y="142" width="300" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="48" y="174" width="330" height="12" rx="6" fill="#CFC6BA"/>
+  </g>
+
+  <!-- Front card: the weekly schedule, the only place with real contrast -->
+  <g transform="translate(420 320)">
+    <rect width="760" height="440" rx="20" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+    <text x="64" y="92" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" letter-spacing="6">THE SCHEDULE</text>
+    <path d="M64 112 H300" stroke="#A78450" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Seven days, bottom-aligned on one baseline; rest days stay clay -->
+    <rect x="72"  y="230" width="48" height="150" rx="8" fill="#3A3E44"/>
+    <rect x="162" y="190" width="48" height="190" rx="8" fill="#3A3E44"/>
+    <rect x="252" y="160" width="48" height="220" rx="8" fill="#6B3E38"/>
+    <rect x="342" y="330" width="48" height="50"  rx="8" fill="#CFC6BA"/>
+    <rect x="432" y="200" width="48" height="180" rx="8" fill="#3A3E44"/>
+    <rect x="522" y="250" width="48" height="130" rx="8" fill="#3A3E44"/>
+    <rect x="612" y="330" width="48" height="50"  rx="8" fill="#CFC6BA"/>
+    <path d="M64 380 H696" stroke="#CFC6BA" stroke-width="2"/>
+
+    <!-- Day ticks under the baseline -->
+    <rect x="82"  y="396" width="28" height="8" rx="4" fill="#B9AE9F"/>
+    <rect x="172" y="396" width="28" height="8" rx="4" fill="#B9AE9F"/>
+    <rect x="262" y="396" width="28" height="8" rx="4" fill="#B9AE9F"/>
+    <rect x="352" y="396" width="28" height="8" rx="4" fill="#B9AE9F"/>
+    <rect x="442" y="396" width="28" height="8" rx="4" fill="#B9AE9F"/>
+    <rect x="532" y="396" width="28" height="8" rx="4" fill="#B9AE9F"/>
+    <rect x="622" y="396" width="28" height="8" rx="4" fill="#B9AE9F"/>
+
+    <!-- The progression line: down through the rest day, still upward overall -->
+    <path d="M96 216 L186 176 L276 146 L366 316 L456 186 L546 236 L636 316"
+          fill="none" stroke="#A78450" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+    <circle cx="96" cy="216" r="7" fill="#A78450"/>
+    <circle cx="276" cy="146" r="7" fill="#A78450"/>
+  </g>
+
+  <!-- A quiet barbell in the corner: the whole subject, reduced to a glyph -->
+  <g transform="translate(1260 660) rotate(-8)">
+    <rect x="0" y="26" width="260" height="10" rx="5" fill="#3A3E44"/>
+    <rect x="30" y="0"  width="22" height="62" rx="8" fill="#17191C"/>
+    <rect x="58" y="10" width="16" height="42" rx="6" fill="#3A3E44"/>
+    <rect x="208" y="0" width="22" height="62" rx="8" fill="#17191C"/>
+    <rect x="186" y="10" width="16" height="42" rx="6" fill="#3A3E44"/>
+  </g>
+</svg>

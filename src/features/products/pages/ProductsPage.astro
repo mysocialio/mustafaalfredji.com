@@ -11,11 +11,13 @@ import {
   HOOK_VAULT,
   INDEX,
   LINKS,
+  SHORT_FORM_SYSTEM,
   SOCIAL_MEDIA_BLUEPRINT,
   VIRAL_THREADS_GPT,
 } from '@/features/products/lib/content';
 import hookVaultThumbnail from '@/features/products/assets/hook-vault.svg';
 import blueprintThumbnail from '@/features/products/assets/social-media-blueprint.svg';
+import shortFormSystemThumbnail from '@/features/products/assets/short-form-system.svg';
 import viralThreadsGptThumbnail from '@/features/products/assets/viral-threads-gpt.svg';
 
 /**
@@ -23,6 +25,11 @@ import viralThreadsGptThumbnail from '@/features/products/assets/viral-threads-g
  * where the ecosystem goes when a product is not enough.
  */
 const PRODUCTS = [
+  {
+    product: SHORT_FORM_SYSTEM,
+    href: LINKS.shortFormSystem,
+    thumbnail: shortFormSystemThumbnail,
+  },
   {
     product: VIRAL_THREADS_GPT,
     href: LINKS.viralThreadsGpt,

@@ -32,6 +32,11 @@ type Props = {
     body: readonly BodySection[];
   };
   thumbnail: ImageMetadata;
+  /**
+   * Breadcrumb above the card. Defaults to the /products storefront;
+   * pass null for standalone-lane products that shouldn't route there.
+   */
+  breadcrumb?: { href: string; label: string } | null;
   /** The "other products" strip at the end of the page. */
   others?: readonly {
     title: string;
@@ -42,7 +47,12 @@ type Props = {
   }[];
 };
 
-const { product, thumbnail, others = [] } = Astro.props;
+const {
+  product,
+  thumbnail,
+  breadcrumb = { href: LINKS.products, label: 'Digital products' },
+  others = [],
+} = Astro.props;
 const { checkout } = product;
 ---
 
@@ -51,7 +61,9 @@ const { checkout } = product;
   <main id="main-content">
     <div class="product">
       <Container wide>
-        <a class="product__breadcrumb" href={LINKS.products}>← Digital products</a>
+        {breadcrumb && (
+          <a class="product__breadcrumb" href={breadcrumb.href}>← {breadcrumb.label}</a>
+        )}
 
         <article class="product__card">
           <div class="product__cover">
