@@ -1,0 +1,949 @@
+---
+/**
+ * /hooks — the canonical home of the Hook Framework.
+ *
+ * Free pillar page: the hook → tension → payoff structure, ten sourced hook
+ * patterns (interactive library island), a copy-ready AI hand-off, FAQ and
+ * receipts. Routes demand deeper into the Hook Vault and Short-Form System.
+ *
+ * The diagram is CSS-only (MirrorSection conventions): the finished graphic
+ * is the default state; the traveling dot and payoff ping are gated behind
+ * prefers-reduced-motion.
+ */
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import HookLibrary from '@/features/hooks/components/HookLibrary';
+import {
+  buildAiPrompt,
+  CTA,
+  FAQ,
+  FRAMEWORK,
+  PAGE,
+  SOURCES,
+  STATS,
+} from '@/features/hooks/lib/content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema, canonicalUrl, faqSchema, howToSchema } from '@/lib/seo';
+
+const aiPrompt = buildAiPrompt();
+
+/* The retention curve: one `d` string shared by the drawn path and the
+ * dot's offset-path, so the rider follows the line exactly. */
+const CURVE = 'M10 20 C 60 22, 100 96, 170 108 C 260 122, 420 124, 520 118 C 590 114, 640 104, 700 88';
+
+const schemas = [
+  faqSchema(FAQ),
+  howToSchema('How to write a hook that holds attention', [
+    'Open with one of the ten patterns, matched to the reaction your post needs: curiosity, tension, recognition or proof. Keep the first line under twelve words.',
+    'Hold the loop open. Deliver the content while the hook’s question stays deliberately unresolved — lists mid-count, stories mid-conflict, claims not yet proven.',
+    'Pay the debt. Close the loop with more value than the hook promised — the payoff is what turns a view into a follow.',
+  ]),
+  breadcrumbSchema([
+    { name: 'Home', url: canonicalUrl('/') },
+    { name: 'The Hook Framework', url: canonicalUrl('/hooks') },
+  ]),
+];
+---
+
+<BaseLayout title={PAGE.title} description={PAGE.description} schema={schemas}>
+  <SiteHeader />
+  <main id="main-content">
+    <!-- Hero: the answer lives in the first 200 words, not below the fold. -->
+    <section class="hooks-hero">
+      <Container wide>
+        <p class="ma-kicker">{FRAMEWORK.kicker}</p>
+        <h1 class="ma-display">{FRAMEWORK.title}</h1>
+        <p class="hooks-lede">{FRAMEWORK.lede}</p>
+
+        <!-- The framework, drawn: catch, hold, pay. -->
+        <div class="curve" aria-hidden="true">
+          <div class="curve__stage">
+            <svg viewBox="0 0 720 170" preserveAspectRatio="none">
+              <line x1="180" y1="8" x2="180" y2="162" class="curve__rule"></line>
+              <line x1="520" y1="8" x2="520" y2="162" class="curve__rule"></line>
+              <path d={CURVE} class="curve__line"></path>
+              <circle cx="700" cy="88" r="3.5" class="curve__end"></circle>
+            </svg>
+            <span class="curve__dot" style={`offset-path: path("${CURVE}")`}></span>
+            <span class="curve__ping"></span>
+          </div>
+          <div class="curve__zones">
+            <span>Hook <i>Catch</i></span>
+            <span>Tension <i>Hold</i></span>
+            <span>Payoff <i>Pay</i></span>
+          </div>
+          <div class="curve__meta">
+            <span>attention borrowed</span>
+            <span class="curve__meta-good">attention repaid</span>
+          </div>
+        </div>
+
+        <div class="moves">
+          {FRAMEWORK.moves.map((move, index) => (
+            <article class="moves__item">
+              <p class="moves__label">
+                <span aria-hidden="true">0{index + 1}</span>
+                {move.name}
+              </p>
+              <p class="moves__text">{move.text}</p>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <!-- The numbers that justify the framework. -->
+    <section class="stats ma-surface--inverse">
+      <Container wide>
+        <h2 class="ma-visually-hidden">Why do the first three seconds matter?</h2>
+        <div class="stats__grid">
+          {STATS.map(stat => (
+            <div class="stats__item">
+              <p class="stats__value">
+                {stat.value}<span class="stats__unit">{stat.unit}</span>
+              </p>
+              <p class="stats__text">{stat.text}</p>
+              <p class="stats__source">{stat.source}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <!-- The library. -->
+    <section class="library">
+      <Container wide>
+        <p class="ma-kicker">The patterns</p>
+        <h2 class="ma-heading">What are the ten proven hook patterns?</h2>
+        <p class="library__lede">
+          Every pattern below is organised by the reaction it earns — the same
+          taxonomy the <a href={CTA.primary.href}>Hook Vault</a> uses. Filter by
+          the reaction your post needs, steal a worked example, or copy that
+          pattern’s own prompt and generate it for any topic.
+        </p>
+        <HookLibrary client:visible />
+      </Container>
+    </section>
+
+    <!-- The hand-off: the framework as a system prompt. -->
+    <section class="handoff ma-surface--paper">
+      <Container>
+        <p class="ma-kicker">The mini app</p>
+        <h2 class="ma-heading">How do you use this with your AI?</h2>
+        <p class="handoff__lede">
+          The whole framework — structure, reactions, all ten patterns and the
+          rules — compiled as one system prompt. Paste it into ChatGPT or
+          Claude, give it a topic, and it returns ten labelled hooks with a
+          tension plan and payoff for the strongest one.
+        </p>
+        <div class="handoff__actions">
+          <button type="button" class="ma-button ma-button--primary" data-copy-prompt>
+            Copy the framework for your AI
+          </button>
+          <span class="handoff__meta" data-copy-meta>One tap. The full system prompt.</span>
+        </div>
+        <details class="handoff__preview">
+          <summary>Read what you’re copying</summary>
+          <pre data-prompt-source>{aiPrompt}</pre>
+        </details>
+      </Container>
+    </section>
+
+    <!-- FAQ: visible text, mirrored as FAQPage schema. -->
+    <section class="faq">
+      <Container>
+        <p class="ma-kicker">Questions</p>
+        <h2 class="ma-heading">The questions everyone asks</h2>
+        <div class="faq__list">
+          {FAQ.map(item => (
+            <article class="faq__item">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="sources">
+          <p class="ma-kicker">Receipts</p>
+          <ul>
+            {SOURCES.map(source => (
+              <li>
+                <a href={source.href} rel="noopener noreferrer" target="_blank">
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </section>
+
+    <!-- Route demand deeper. -->
+    <section class="cta ma-surface--inverse">
+      <Container>
+        <p class="ma-kicker">{CTA.kicker}</p>
+        <h2 class="ma-subheading">{CTA.title}</h2>
+        <p class="cta__text">{CTA.text}</p>
+        <div class="cta__actions">
+          <a class="ma-button ma-button--primary" href={CTA.primary.href}>
+            {CTA.primary.label}
+          </a>
+          <p class="cta__secondary">
+            <a href={CTA.secondary.href}>{CTA.secondary.label}</a>
+            <span> — {CTA.secondary.note}</span>
+          </p>
+        </div>
+      </Container>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-prompt]');
+  const source = document.querySelector<HTMLElement>('[data-prompt-source]');
+  const meta = document.querySelector<HTMLElement>('[data-copy-meta]');
+
+  if (button && source) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent ?? '');
+        button.textContent = 'Copied — paste it into your AI';
+        if (meta) meta.textContent = 'The framework travels with you now.';
+      } catch {
+        if (meta) meta.textContent = 'Copy blocked — open the preview below and copy manually.';
+      }
+    });
+  }
+</script>
+
+<style>
+  /* ---------------------------------------------------------------- hero */
+  .hooks-hero {
+    padding-block: clamp(var(--ma-space-20), 10vw, var(--ma-space-32))
+      clamp(var(--ma-space-16), 7vw, var(--ma-space-24));
+  }
+
+  .hooks-hero h1 {
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .hooks-lede {
+    max-width: 46rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  /* -------------------------------------------------------------- curve */
+  .curve {
+    position: relative;
+    /* The dot rides offset-path in the SVG's own 720px coordinate space,
+     * which does not scale with the responsive SVG. Cap the stage at that
+     * native width so rider and rail stay aligned, and never let the dot
+     * create page scroll. */
+    max-width: 720px;
+    overflow: clip;
+    margin-block-start: clamp(var(--ma-space-12), 6vw, var(--ma-space-20));
+  }
+
+  /* The stage is the dot's and ping's positioning context — their
+   * coordinates reference the SVG alone, not the label rows below it. */
+  .curve__stage {
+    position: relative;
+  }
+
+  .curve svg {
+    display: block;
+    width: 100%;
+    height: clamp(120px, 22vw, 170px);
+  }
+
+  .curve__line {
+    fill: none;
+    stroke: var(--ma-info);
+    stroke-width: 1.5;
+  }
+
+  .curve__rule {
+    stroke: var(--ma-border);
+    stroke-dasharray: 3 5;
+  }
+
+  .curve__end {
+    fill: var(--ma-detail-strong);
+  }
+
+  .curve__dot,
+  .curve__ping {
+    display: none;
+  }
+
+  .curve__zones {
+    display: grid;
+    grid-template-columns: 25% 47.2% 27.8%;
+    margin-block-start: var(--ma-space-3);
+  }
+
+  .curve__zones span {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 11px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .curve__zones i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-text-muted);
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .curve__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: var(--ma-space-4);
+    padding-block-start: var(--ma-space-3);
+    border-top: 1px solid var(--ma-border);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .curve__meta-good {
+    color: var(--ma-detail-strong);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .curve__dot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ma-info);
+      offset-rotate: 0deg;
+      animation: curve-travel 6s var(--ma-ease-standard) infinite;
+    }
+
+    .curve__ping {
+      position: absolute;
+      /* Sits on the curve's endpoint (700,88 of a 720x170 viewBox). */
+      top: calc(88 / 170 * 100%);
+      left: calc(700 / 720 * 100%);
+      display: block;
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--ma-detail-strong);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      animation: curve-ping 6s var(--ma-ease-standard) infinite;
+    }
+
+    @keyframes curve-travel {
+      0% {
+        offset-distance: 0%;
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      82%,
+      100% {
+        offset-distance: 100%;
+        opacity: 0;
+      }
+    }
+
+    @keyframes curve-ping {
+      0%,
+      74% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0;
+      }
+      82% {
+        opacity: 0.9;
+      }
+      96%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+      }
+    }
+  }
+
+  /* -------------------------------------------------------------- moves */
+  .moves {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(var(--ma-space-6), 4vw, var(--ma-space-12));
+    margin-block-start: clamp(var(--ma-space-10), 5vw, var(--ma-space-16));
+  }
+
+  .moves__label {
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-xl);
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  .moves__label span {
+    margin-inline-end: var(--ma-space-2);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+  }
+
+  .moves__text {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: 1.65;
+  }
+
+  /* -------------------------------------------------------------- stats */
+  .stats {
+    padding-block: clamp(var(--ma-space-12), 6vw, var(--ma-space-20));
+  }
+
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(var(--ma-space-8), 5vw, var(--ma-space-16));
+  }
+
+  .stats__value {
+    margin: 0;
+    font-family: var(--ma-font-display);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    line-height: 1;
+  }
+
+  .stats__unit {
+    margin-inline-start: 2px;
+    color: var(--ma-text-muted);
+    font-family: var(--ma-font-sans);
+    font-size: 0.4em;
+    vertical-align: super;
+  }
+
+  .stats__text {
+    max-width: 22rem;
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: 1.6;
+  }
+
+  .stats__source {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  /* ------------------------------------------------------------ library */
+  .library {
+    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-28));
+  }
+
+  .library h2 {
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .library__lede {
+    max-width: 44rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .library__lede a {
+    color: var(--ma-link);
+  }
+
+  /* ------------------------------------------------------------ handoff */
+  .handoff {
+    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-24));
+  }
+
+  .handoff h2 {
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .handoff__lede {
+    max-width: 44rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .handoff__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ma-space-5);
+    margin-block-start: var(--ma-space-8);
+  }
+
+  .handoff__meta {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 11px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .handoff__preview {
+    margin-block-start: var(--ma-space-6);
+  }
+
+  .handoff__preview summary {
+    color: var(--ma-text-muted);
+    cursor: pointer;
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .handoff__preview pre {
+    max-height: 26rem;
+    overflow: auto;
+    margin: var(--ma-space-4) 0 0;
+    padding: var(--ma-space-5);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-sunken);
+    color: var(--ma-text-muted);
+    font-family: var(--ma-font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  /* ---------------------------------------------------------------- faq */
+  .faq {
+    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-24));
+  }
+
+  .faq h2 {
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .faq__list {
+    margin-block-start: clamp(var(--ma-space-8), 4vw, var(--ma-space-12));
+    border-top: 1px solid var(--ma-border);
+  }
+
+  .faq__item {
+    padding-block: var(--ma-space-7);
+    border-bottom: 1px solid var(--ma-border);
+  }
+
+  .faq__item h3 {
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  .faq__item p {
+    max-width: 46rem;
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    line-height: 1.65;
+  }
+
+  .sources {
+    margin-block-start: clamp(var(--ma-space-10), 5vw, var(--ma-space-16));
+  }
+
+  .sources ul {
+    margin: var(--ma-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sources li {
+    padding-block: var(--ma-space-2);
+  }
+
+  .sources a {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 11.5px;
+    text-decoration-color: var(--ma-border-strong);
+  }
+
+  .sources a:hover {
+    color: var(--ma-text);
+  }
+
+  /* ---------------------------------------------------------------- cta */
+  .cta {
+    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-24));
+  }
+
+  .cta h2 {
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .cta__text {
+    max-width: 44rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ma-space-6);
+    margin-block-start: var(--ma-space-8);
+  }
+
+  .cta__secondary {
+    margin: 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+  }
+
+  .cta__secondary a {
+    color: var(--ma-text);
+  }
+
+  /* --------------------------------------------------------- responsive */
+  @media (max-width: 860px) {
+    .moves,
+    .stats__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ma-space-8);
+    }
+
+    .curve__zones span i {
+      display: none;
+    }
+
+    /* Below the stage's native 720px the dot's path no longer matches the
+     * scaled curve — the drawn line and the brass endpoint carry the story. */
+    .curve__dot,
+    .curve__ping {
+      display: none;
+    }
+  }
+</style>
+
+<!-- The library island renders its own DOM, out of reach of scoped styles;
+     these rules are global on purpose, fenced by the .hooklib namespace. -->
+<style is:global>
+  .hooklib {
+    margin-block-start: clamp(var(--ma-space-10), 5vw, var(--ma-space-16));
+  }
+
+  .hooklib__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-3);
+  }
+
+  .hooklib__filter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ma-space-2);
+    min-height: var(--ma-target-min);
+    padding: 6px 16px;
+    border: 1px solid var(--ma-control-border);
+    border-radius: var(--ma-radius-pill);
+    background: transparent;
+    color: var(--ma-text-muted);
+    cursor: pointer;
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    transition:
+      color var(--ma-duration-fast) var(--ma-ease-standard),
+      border-color var(--ma-duration-fast) var(--ma-ease-standard),
+      background var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .hooklib__filter:hover {
+    border-color: var(--ma-control-border-hover);
+    color: var(--ma-text);
+  }
+
+  .hooklib__filter[aria-pressed='true'] {
+    border-color: var(--ma-action-primary);
+    background: var(--ma-action-primary);
+    color: var(--ma-text-on-accent);
+  }
+
+  .hooklib__filter-count {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 10.5px;
+  }
+
+  .hooklib__filter[aria-pressed='true'] .hooklib__filter-count {
+    color: var(--ma-text-on-accent);
+    opacity: 0.75;
+  }
+
+  .hooklib__list {
+    margin: clamp(var(--ma-space-8), 4vw, var(--ma-space-12)) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ma-border);
+  }
+
+  .hooklib__card {
+    padding-block: clamp(var(--ma-space-8), 4vw, var(--ma-space-10));
+    border-bottom: 1px solid var(--ma-border);
+  }
+
+  .hooklib__card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--ma-space-3) var(--ma-space-4);
+  }
+
+  .hooklib__index {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+  }
+
+  .hooklib__name {
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  .hooklib__reaction {
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .hooklib__template {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ma-space-5);
+    margin: var(--ma-space-5) 0 0;
+    padding: var(--ma-space-4) var(--ma-space-5);
+    border-left: 2px solid var(--ma-info);
+    background: var(--ma-surface-subtle);
+  }
+
+  .hooklib__template p {
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .hooklib__copy {
+    flex-shrink: 0;
+    min-height: var(--ma-target-min);
+    padding: 6px 14px;
+    border: 1px solid var(--ma-control-border);
+    border-radius: var(--ma-radius-sm);
+    background: var(--ma-surface-raised);
+    color: var(--ma-text);
+    cursor: pointer;
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    transition:
+      border-color var(--ma-duration-fast) var(--ma-ease-standard),
+      background var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .hooklib__copy:hover {
+    border-color: var(--ma-control-border-hover);
+    background: var(--ma-surface-solid);
+  }
+
+  .hooklib__worked {
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .hooklib__worked-label {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .hooklib__worked ul {
+    margin: var(--ma-space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hooklib__worked li + li {
+    margin-block-start: var(--ma-space-2);
+  }
+
+  .hooklib__worked-line {
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ma-space-5);
+    padding: var(--ma-space-3) var(--ma-space-4);
+    border: 1px solid var(--ma-border-subtle);
+    border-radius: var(--ma-radius-sm);
+    background: transparent;
+    color: var(--ma-text-muted);
+    cursor: pointer;
+    font-size: var(--ma-text-sm);
+    line-height: 1.5;
+    text-align: left;
+    transition:
+      border-color var(--ma-duration-fast) var(--ma-ease-standard),
+      background var(--ma-duration-fast) var(--ma-ease-standard),
+      color var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .hooklib__worked-line:hover {
+    border-color: var(--ma-border-strong);
+    background: var(--ma-surface-subtle);
+    color: var(--ma-text);
+  }
+
+  .hooklib__worked-line i {
+    flex-shrink: 0;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .hooklib__worked-line:hover i {
+    color: var(--ma-detail-strong);
+  }
+
+  .hooklib__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(var(--ma-space-5), 3vw, var(--ma-space-10));
+    margin: var(--ma-space-6) 0 0;
+  }
+
+  .hooklib__facts dt {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .hooklib__facts dd {
+    margin: var(--ma-space-2) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.6;
+  }
+
+  .hooklib__prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ma-space-5);
+    margin: clamp(var(--ma-space-6), 3vw, var(--ma-space-8)) 0 0;
+    padding: var(--ma-space-5);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-subtle);
+  }
+
+  .hooklib__prompt-text {
+    min-width: 0;
+  }
+
+  .hooklib__prompt-label {
+    margin: 0;
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: 10.5px;
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .hooklib__prompt-help {
+    max-width: 30rem;
+    margin: var(--ma-space-2) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.5;
+  }
+
+  .hooklib__prompt-button {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ma-target-min);
+    padding: 10px 20px;
+    border: 1px solid var(--ma-action-primary);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-action-primary);
+    color: var(--ma-text-on-accent);
+    cursor: pointer;
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    transition:
+      background var(--ma-duration-fast) var(--ma-ease-standard),
+      transform var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .hooklib__prompt-button:hover {
+    background: var(--ma-action-primary-hover);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 860px) {
+    .hooklib__facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hooklib__template {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hooklib__prompt {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hooklib__prompt-button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

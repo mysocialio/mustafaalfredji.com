@@ -7,7 +7,7 @@ import portrait from '@/features/home/components/hero/portrait-cutout.png';
 import { HERO } from '@/features/home/lib/content';
 ---
 
-<section class="hero">
+<section class="hero" data-cta-section="hero">
   <div class="hero__portrait" aria-hidden="true">
     <Image
       src={portrait}
@@ -25,12 +25,20 @@ import { HERO } from '@/features/home/lib/content';
   <Container wide>
     <div class="hero__inner">
       <div class="hero__copy">
-        <h1 class="ma-motion-settle">{HERO.headline}</h1>
+        <h1 class="ma-motion-settle">
+          {HERO.headline.map(line => (
+            <span class="hero__headline-line">{line}</span>
+          ))}
+        </h1>
         <p class="hero__lede ma-motion-settle-delayed">{HERO.lede}</p>
 
         <div class="hero__actions ma-motion-settle-delayed">
-          <Button href={HERO.primaryCta.href}>{HERO.primaryCta.label}</Button>
-          <a href={HERO.secondaryCta.href}>{HERO.secondaryCta.label} →</a>
+          <Button href={HERO.primaryCta.href} data-cta="hero-primary">
+            {HERO.primaryCta.label}
+          </Button>
+          <a href={HERO.secondaryCta.href} data-cta="hero-secondary">
+            {HERO.secondaryCta.label} →
+          </a>
         </div>
         <p class="hero__microcopy ma-motion-settle-delayed">{HERO.microcopy}</p>
       </div>
@@ -64,6 +72,12 @@ import { HERO } from '@/features/home/lib/content';
     font-size: var(--ma-type-display-size);
     letter-spacing: var(--ma-tracking-display);
     line-height: var(--ma-line-display);
+  }
+
+  /* One sentence per line, forced rather than left to the browser — natural
+   * wrap wasn't respecting sentence boundaries at in-between widths. */
+  .hero__headline-line {
+    display: block;
   }
 
   .hero__lede {
@@ -183,7 +197,7 @@ import { HERO } from '@/features/home/lib/content';
 
   @media (max-width: 520px) {
     .hero__copy h1 {
-      font-size: clamp(3rem, 14vw, 4rem);
+      font-size: clamp(2.1rem, 8vw, 3rem);
     }
 
     .hero__actions {

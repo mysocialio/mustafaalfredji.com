@@ -1,0 +1,1000 @@
+---
+import {
+  FiBarChart2,
+  FiCalendar,
+  FiCompass,
+  FiDatabase,
+  FiEye,
+  FiPlay,
+  FiTag,
+  FiTrendingUp,
+  FiUsers,
+} from 'react-icons/fi';
+
+import LandingSection from '@/components/landing/LandingSection.astro';
+import FounderPullLoop from '@/features/social-growth/components/paths/FounderPullLoop';
+import { PATHS } from '@/features/social-growth/lib/content';
+import { PLATFORMS } from '@/features/social-growth/lib/graphics';
+
+/**
+ * The audience doors — the page's primary conversion surface. Each door's
+ * diagram argues its promise, drawn complete at rest and running its own
+ * ambient loop: Creators the flywheel, Founders the pull (a framer-motion
+ * island, the only right-to-left flow on the page and the section's
+ * emphasized door), Brands the decision that bends the curve, Agencies the
+ * rollout across the roster.
+ *
+ * Nothing waits for a hover any more. These four cards are the page's main
+ * conversion surface and half its traffic is on a phone, where hover never
+ * fires — a diagram that only moves for a mouse is a diagram most visitors
+ * never see move.
+ */
+
+/**
+ * Agencies: the roster, and what every client already has.
+ *
+ * Rows are clients, columns are the parts of the system — strategy, memory,
+ * calendar, reporting — and every cell is filled at rest, because that is
+ * the promise: nobody starts from zero. The loop is the rollout. The system
+ * improves one part at a time and the whole column lights at once, top to
+ * bottom, so the improvement reaches every client in the same beat rather
+ * than being rebuilt four times.
+ *
+ * Plain CSS grid rather than a stretched SVG stage: this diagram is a table,
+ * so the layout engine that draws tables is the right one.
+ */
+const AGENCY_MODULES = [
+  { name: 'Strategy', Icon: FiCompass },
+  { name: 'Memory', Icon: FiDatabase },
+  { name: 'Calendar', Icon: FiCalendar },
+  { name: 'Reporting', Icon: FiTrendingUp },
+] as const;
+
+/**
+ * The clients on the roster. Marks and names are invented — four plausible
+ * brands an agency might run, told apart by the shape of the mark rather
+ * than by four new hues, the same way the rain invents its handles. Real
+ * logos here would read as a claim about who the clients are.
+ */
+const AGENCY_CLIENTS = [
+  { name: 'Vela', mark: 'sail' },
+  { name: 'Norda', mark: 'north' },
+  { name: 'Ombra', mark: 'eclipse' },
+  { name: 'Kestra', mark: 'wing' },
+] as const;
+
+/**
+ * Creators: the flywheel — a business that turns around your audience.
+ *
+ * The audience sits at the centre and the work orbits it: post, reach,
+ * learn, sell, post again. One token rides the loop for ever. It runs slate
+ * for three quarters of the turn — attention circulating — and hands over
+ * to a brass one at the sell station, so the last quarter of every lap is
+ * money travelling home to the audience, which ripples as it lands.
+ *
+ * The stage is the hub's contract: viewBox x in percent-units, y in pixels
+ * on a 120px stage, preserveAspectRatio="none", and the tokens are SMIL
+ * riders on the exact orbit path so they stay glued to the rail at every
+ * card width. Stations sit on the ellipse's four extremes, which is what
+ * makes the quarter phases exact at any aspect ratio — the arc between two
+ * neighbouring extremes is a quarter of the perimeter whatever the stretch,
+ * so a station lights precisely as the token reaches it.
+ */
+const ORBIT = 'M8 60 A 42 44 0 0 1 92 60 A 42 44 0 0 1 8 60';
+
+/** The last quarter — sell round to post — which draws in brass behind the
+ * money token, so the segment that pays is the one you see light up. */
+const ORBIT_GAIN = 'M50 104 A 42 44 0 0 1 8 60';
+
+const FLYWHEEL = [
+  { name: 'Post', Icon: FiPlay, x: 8, y: 60, tint: 'var(--ma-info-strong)' },
+  { name: 'Reach', Icon: FiEye, x: 50, y: 16, tint: 'var(--ma-info-strong)' },
+  { name: 'Learn', Icon: FiBarChart2, x: 92, y: 60, tint: 'var(--ma-info-strong)' },
+  { name: 'Sell', Icon: FiTag, x: 50, y: 104, tint: 'var(--ma-detail-strong)' },
+] as const;
+
+/** The audience itself: eight of them, ringed around the core. */
+const AUDIENCE_RING = Array.from({ length: 8 }, (_, i) => {
+  const angle = (i / 8) * Math.PI * 2 - Math.PI / 2;
+  return { x: +(Math.cos(angle) * 27).toFixed(2), y: +(Math.sin(angle) * 27).toFixed(2) };
+});
+
+/**
+ * Brands: the decision that bends the curve.
+ *
+ * The left half is the raw material — noisy behaviour scattered around the
+ * trend it is only just hinting at. At the halfway mark sits the pivot: the
+ * platforms themselves, cycling one at a time through the chip, because the
+ * channel is what the decision is about. From there the chart forks: the
+ * dashed run is where the brand was already headed, the brass run is where
+ * the work took it. The gap between the two is the whole argument, so
+ * nothing has to say "growth" out loud.
+ *
+ * Complete at rest. The ambient loop only re-enacts the causality: a slate
+ * rider gathers the signals along the trend, the platform chip fires as it
+ * arrives, and a brass rider carries the result up the new curve to the cap.
+ * Same stretched-stage contract as the flywheel — x in percent-units, y in
+ * pixels on a 120px stage — with the riders SMIL-bound to the exact paths.
+ */
+const CURVE = {
+  /** What the behaviour was already telling you, if you could read it. */
+  before: 'M6 88 C 18 84, 32 78, 50 70',
+  /** Where it was going anyway. */
+  flat: 'M50 70 C 66 68, 78 64, 94 58',
+  /** Where the decision took it. */
+  after: 'M50 70 C 64 68, 76 48, 94 20',
+} as const;
+
+/** The behaviour itself: noisy, scattered either side of the trend. */
+const BRAND_SIGNALS = [
+  [10, 79],
+  [17, 91],
+  [25, 73],
+  [32, 85],
+  [39, 68],
+  [45, 79],
+] as const;
+
+/** A signal lights as the rider reaches its x — 1.6s to cross the trend. */
+const signalDelay = (x: number) => (((x - 6) / 44) * 1.6).toFixed(2);
+
+/**
+ * The channels, cycling through the pivot chip one at a time. Five of them
+ * at 1.2s each is exactly one 6s turn of the chart, so every read of the
+ * curve runs the whole roster once — and each wears its own brand hue, the
+ * same rule the hub and the rain follow.
+ */
+const BRAND_CHANNELS = [
+  PLATFORMS.youtube,
+  PLATFORMS.tiktok,
+  PLATFORMS.instagram,
+  PLATFORMS.linkedin,
+  PLATFORMS.threads,
+] as const;
+---
+
+<LandingSection id="paths" kicker={PATHS.kicker} heading={PATHS.heading}>
+  <div class="paths">
+    {PATHS.items.map(path => (
+      <a href={path.href}>
+        <p class="paths__label">{path.label}</p>
+
+        {path.graphic === 'creators' && (
+          <div class="pgfx" aria-hidden="true">
+            <div class="fly">
+              <svg class="fly__rails" viewBox="0 0 100 120" preserveAspectRatio="none">
+                <path id="fly-orbit" class="fly__orbit" d={ORBIT} />
+                <path class="fly__gain" d={ORBIT_GAIN} pathLength="1" />
+                {/* Attention: three quarters of the lap, post round to sell. */}
+                <path class="fly__token fly__token--attention" d="M0 0 L0.01 0" opacity="0">
+                  <animateMotion
+                    dur="6s"
+                    repeatCount="indefinite"
+                    keyPoints="0;0.75;0.75"
+                    keyTimes="0;0.75;1"
+                    calcMode="linear"
+                  >
+                    <mpath href="#fly-orbit" />
+                  </animateMotion>
+                  <animate
+                    attributeName="opacity"
+                    dur="6s"
+                    repeatCount="indefinite"
+                    values="0;0.9;0.9;0;0"
+                    keyTimes="0;0.02;0.72;0.75;1"
+                  />
+                </path>
+                {/* Money: the last quarter, sell round to the next post. */}
+                <path class="fly__token fly__token--cash" d="M0 0 L0.01 0" opacity="0">
+                  <animateMotion
+                    dur="6s"
+                    repeatCount="indefinite"
+                    keyPoints="0.75;0.75;1"
+                    keyTimes="0;0.75;1"
+                    calcMode="linear"
+                  >
+                    <mpath href="#fly-orbit" />
+                  </animateMotion>
+                  <animate
+                    attributeName="opacity"
+                    dur="6s"
+                    repeatCount="indefinite"
+                    values="0;0;1;1;0"
+                    keyTimes="0;0.75;0.78;0.97;1"
+                  />
+                </path>
+              </svg>
+              {FLYWHEEL.map((station, i) => (
+                <span
+                  class="fly__station"
+                  style={`left: ${station.x}%; top: ${station.y}px; --tint: ${station.tint}; --i: ${i}`}
+                  title={station.name}
+                >
+                  <station.Icon />
+                </span>
+              ))}
+              <span class="fly__ring">
+                {AUDIENCE_RING.map((dot, i) => (
+                  <i style={`--x: ${dot.x}px; --y: ${dot.y}px; --i: ${i}`}></i>
+                ))}
+              </span>
+              <span class="fly__core" title="Your audience">
+                <FiUsers />
+              </span>
+            </div>
+            <div class="gfx__meta">
+              <span>One audience</span>
+              <span class="gfx__meta-good">Products · Deals</span>
+            </div>
+          </div>
+        )}
+
+        {path.graphic === 'founders' && (
+          <div class="pgfx" aria-hidden="true">
+            <FounderPullLoop client:visible />
+            <div class="gfx__meta">
+              <span>You publish</span>
+              <span class="gfx__meta-good">They come to you</span>
+            </div>
+          </div>
+        )}
+
+        {path.graphic === 'brands' && (
+          <div class="pgfx" aria-hidden="true">
+            <div class="curve">
+              <svg class="curve__rails" viewBox="0 0 100 120" preserveAspectRatio="none">
+                <line class="curve__base" x1="0" y1="104" x2="100" y2="104" />
+                <line class="curve__moment" x1="50" y1="104" x2="50" y2="86" />
+                <path class="curve__flat" d={CURVE.flat} />
+                <path id="curve-after" class="curve__after" d={CURVE.after} />
+                <path id="curve-before" class="curve__before" d={CURVE.before} />
+                {/* The read: a rider gathering the behaviour into the decision. */}
+                <path class="curve__rider curve__rider--signal" d="M0 0 L0.01 0" opacity="0">
+                  <animateMotion
+                    dur="6s"
+                    repeatCount="indefinite"
+                    keyPoints="0;1;1"
+                    keyTimes="0;0.2667;1"
+                    calcMode="linear"
+                  >
+                    <mpath href="#curve-before" />
+                  </animateMotion>
+                  <animate
+                    attributeName="opacity"
+                    dur="6s"
+                    repeatCount="indefinite"
+                    values="0;0.9;0.9;0;0"
+                    keyTimes="0;0.02;0.25;0.2667;1"
+                  />
+                </path>
+                {/* The result: the same value, brass now, riding the new curve. */}
+                <path class="curve__rider curve__rider--gain" d="M0 0 L0.01 0" opacity="0">
+                  <animateMotion
+                    dur="6s"
+                    repeatCount="indefinite"
+                    keyPoints="0;0;1;1"
+                    keyTimes="0;0.3;0.5667;1"
+                    calcMode="linear"
+                  >
+                    <mpath href="#curve-after" />
+                  </animateMotion>
+                  <animate
+                    attributeName="opacity"
+                    dur="6s"
+                    repeatCount="indefinite"
+                    values="0;0;1;1;0;0"
+                    keyTimes="0;0.3;0.32;0.55;0.5667;1"
+                  />
+                </path>
+              </svg>
+              {BRAND_SIGNALS.map(([x, y]) => (
+                <i class="curve__signal" style={`left: ${x}%; top: ${y}px; --d: ${signalDelay(x)}s`}></i>
+              ))}
+              <i class="curve__ghost" style="left: 94%; top: 58px"></i>
+              <span class="curve__decision" title="Your platforms">
+                {BRAND_CHANNELS.map((channel, i) => (
+                  <i
+                    class="curve__channel"
+                    style={`--i: ${i}; --tint: ${channel.tint}`}
+                    title={channel.name}
+                  >
+                    <channel.Icon />
+                  </i>
+                ))}
+              </span>
+              <b class="curve__cap" style="left: 94%; top: 20px"></b>
+            </div>
+            <div class="gfx__meta">
+              <span>Signals</span>
+              <span class="gfx__meta-good">Decisions</span>
+            </div>
+          </div>
+        )}
+
+        {path.graphic === 'agencies' && (
+          <div class="pgfx" aria-hidden="true">
+            <div class="roster">
+              <span></span>
+              {AGENCY_MODULES.map((module, c) => (
+                <span class="roster__head" style={`--c: ${c}`} title={module.name}>
+                  <module.Icon />
+                </span>
+              ))}
+              {AGENCY_CLIENTS.map((client, r) => (
+                <Fragment>
+                  <span class="roster__client" title={client.name}>
+                    <i class="roster__mark">
+                      {client.mark === 'sail' && (
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+                          <path d="M11 3 L11 13 L4 13 Z" />
+                          <line x1="11" y1="3" x2="11" y2="13" />
+                        </svg>
+                      )}
+                      {client.mark === 'north' && (
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+                          <path d="M8 2.5 L12.5 13 L8 10.4 L3.5 13 Z" />
+                        </svg>
+                      )}
+                      {client.mark === 'eclipse' && (
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+                          <circle cx="6.4" cy="8" r="4.2" />
+                          <circle cx="9.6" cy="8" r="4.2" />
+                        </svg>
+                      )}
+                      {client.mark === 'wing' && (
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor">
+                          <path d="M3 9.5 L8 4.5 L13 9.5" />
+                          <path d="M3 13 L8 8 L13 13" />
+                        </svg>
+                      )}
+                    </i>
+                    <b>{client.name}</b>
+                  </span>
+                  {AGENCY_MODULES.map((_module, c) => (
+                    <i class="roster__cell" style={`--c: ${c}; --r: ${r}`}></i>
+                  ))}
+                </Fragment>
+              ))}
+            </div>
+            <div class="gfx__meta">
+              <span>One system</span>
+              <span class="gfx__meta-good">Every client</span>
+            </div>
+          </div>
+        )}
+
+        <h3>{path.heading}</h3>
+        <p class="paths__text">{path.text}</p>
+        <span>{path.cta} <i aria-hidden="true">→</i></span>
+      </a>
+    ))}
+  </div>
+</LandingSection>
+
+<style>
+  .gfx__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: var(--ma-space-3);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+  /* ---- Motion ------------------------------------------------------------
+   * Defaults are the finished graphics; every animation only re-enacts.
+   * (Founders is the exception: its ambient loop lives in the
+   * FounderPullLoop island, not here.)
+   * ---------------------------------------------------------------------- */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Creators, the flywheel: one 6s turn. Each station fires as the token
+     * reaches it — a quarter of the lap apart, which is exactly where the
+     * ellipse's extremes sit — and the core answers when the brass token
+     * lands back home, the audience rippling out behind it. */
+    .fly__station {
+      animation: station-fire 6s var(--ma-ease-standard) infinite;
+      animation-delay: calc(var(--i) * 1.5s);
+    }
+
+    .fly__gain {
+      animation: gain-draw 6s linear infinite;
+    }
+
+    .fly__core {
+      animation: core-take 6s var(--ma-ease-standard) 5.85s infinite;
+    }
+
+    .fly__ring i {
+      animation: ring-ripple 6s var(--ma-ease-standard) infinite;
+      animation-delay: calc(5.88s + var(--i) * 0.04s);
+    }
+
+    /* Brands, the curve: one 6s read. Each signal lights as the rider
+     * reaches its x (the delay is computed from the dot's own position),
+     * the decision fires as the rider lands on it, and the cap answers when
+     * the brass rider tops out. */
+    .curve__signal {
+      animation: signal-blip 6s var(--ma-ease-standard) infinite;
+      animation-delay: var(--d);
+    }
+
+    .curve__decision {
+      animation: decision-fire 6s var(--ma-ease-standard) 1.6s infinite;
+    }
+
+    /* Five channels, 1.2s each, one full roster per turn of the chart. */
+    .curve__channel {
+      animation: channel-cycle 6s var(--ma-ease-standard) infinite;
+      animation-delay: calc(var(--i) * 1.2s);
+    }
+
+    .curve__cap {
+      animation: cap-land 6s var(--ma-ease-standard) 3.4s infinite;
+    }
+
+    /* Agencies, the rollout: one 6s pass, a part of the system every 1.5s.
+     * The column head fires and its whole column follows a beat later, top
+     * to bottom — four clients getting the same improvement in one move,
+     * which is the difference between running a system and rebuilding it. */
+    .roster__head {
+      animation: head-push 6s var(--ma-ease-standard) infinite;
+      animation-delay: calc(var(--c) * 1.5s);
+    }
+
+    .roster__cell {
+      animation: cell-push 6s var(--ma-ease-standard) infinite;
+      animation-delay: calc(var(--c) * 1.5s + var(--r) * 0.07s + 0.1s);
+    }
+  }
+  /* A part of the system gets better... */
+  @keyframes head-push {
+    0%,
+    14%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-info) 30%, var(--ma-border));
+      box-shadow: var(--ma-shadow-xs);
+      transform: scale(1);
+    }
+
+    3% {
+      border-color: var(--ma-detail-strong);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--ma-detail) 14%, transparent);
+      transform: scale(1.12);
+    }
+  }
+  /* ...and every client has it, in the same beat. */
+  @keyframes cell-push {
+    0%,
+    13%,
+    100% {
+      background: color-mix(in srgb, var(--ma-info) 26%, var(--ma-surface-sunken));
+    }
+
+    4% {
+      background: var(--ma-detail-strong);
+    }
+  }
+  /* A station takes the token: it flares in its own tint and settles before
+   * the next quarter comes round. Stations are centred on their point, so
+   * every keyframe carries the -50% that does the centring. */
+  @keyframes station-fire {
+    0%,
+    8%,
+    100% {
+      border-color: color-mix(in srgb, var(--tint) 32%, var(--ma-border));
+      box-shadow: var(--ma-shadow-xs);
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    2.5% {
+      border-color: var(--tint);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--tint) 15%, transparent);
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+  }
+  /* A signal is read: it brightens and swells as the rider passes it. */
+  @keyframes signal-blip {
+    0%,
+    9%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-info) 40%, var(--ma-border));
+      background: color-mix(in srgb, var(--ma-info) 30%, var(--ma-surface-raised));
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    3% {
+      border-color: var(--ma-info-strong);
+      background: var(--ma-info-strong);
+      transform: translate(-50%, -50%) scale(1.5);
+    }
+  }
+  /* Each channel rises into the chip, holds its 1.2s, and lifts away as the
+   * next one comes up. 20% of the 6s turn each, so the handover is exact. */
+  @keyframes channel-cycle {
+    0% {
+      opacity: 0;
+      transform: translateY(4px) scale(0.7);
+    }
+
+    2.5%,
+    17% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    20%,
+    100% {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.7);
+    }
+  }
+  /* The decision lands. */
+  @keyframes decision-fire {
+    0%,
+    10%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-info) 32%, var(--ma-border));
+      box-shadow: var(--ma-shadow-xs);
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    3% {
+      border-color: var(--ma-info-strong);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--ma-info) 15%, transparent);
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+  }
+  /* And the result tops out. */
+  @keyframes cap-land {
+    0%,
+    9%,
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    3% {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--ma-detail) 16%, transparent);
+      transform: translate(-50%, -50%) scale(1.35);
+    }
+  }
+  /* The paying quarter, drawn under the money token at exactly its pace —
+   * both are linear over the same arc — then gone by the next lap. */
+  @keyframes gain-draw {
+    0%,
+    75% {
+      opacity: 0.85;
+      stroke-dashoffset: 1;
+    }
+
+    97% {
+      opacity: 0.85;
+      stroke-dashoffset: 0;
+    }
+
+    100% {
+      opacity: 0;
+      stroke-dashoffset: 0;
+    }
+  }
+  /* The money comes home. */
+  @keyframes core-take {
+    0%,
+    9%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-info) 40%, var(--ma-border));
+      box-shadow: var(--ma-shadow-sm);
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    3% {
+      border-color: var(--ma-detail-strong);
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--ma-detail) 14%, transparent);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+  }
+  /* And the audience feels it, one ring out. */
+  @keyframes ring-ripple {
+    0%,
+    7%,
+    100% {
+      background: color-mix(in srgb, var(--ma-info) 40%, var(--ma-border));
+      transform: translate(var(--x), var(--y)) scale(1);
+    }
+
+    3% {
+      background: var(--ma-detail-strong);
+      transform: translate(var(--x), var(--y)) scale(1.6);
+    }
+  }
+  .gfx__meta-good {
+    color: var(--ma-detail-strong);
+  }
+  /* ---- The paths: four doors in a 2×2 grid ------------------------------ */
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-4);
+    margin-block-start: var(--ma-space-10);
+  }
+  .paths > a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--ma-space-6);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-text);
+    text-decoration: none;
+    transition:
+      border-color var(--ma-duration-standard) var(--ma-ease-standard),
+      box-shadow var(--ma-duration-standard) var(--ma-ease-standard),
+      transform var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+  .paths > a:hover,
+  .paths > a:focus-visible {
+    border-color: var(--ma-border-strong);
+    box-shadow: var(--ma-shadow-md);
+    transform: translateY(calc(var(--ma-motion-distance-sm) * -1));
+  }
+  .paths__label {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+  .paths h3 {
+    margin: var(--ma-space-4) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.2;
+  }
+  .paths__text {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.6;
+  }
+  .paths > a > span {
+    margin-block-start: var(--ma-space-5);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+  }
+  .paths > a > span i,
+  .start a i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+  /* ---- The door diagrams -------------------------------------------------
+   * One per audience, on a fluid 56px stage: the fan-out, the gate, the
+   * trend, the one-to-many. Complete at rest; hovering the door replays
+   * its story — rails redraw, payoffs pop.
+   * ---------------------------------------------------------------------- */
+  .pgfx {
+    width: 100%;
+    margin-block-start: var(--ma-space-4);
+  }
+  /* ---- Creators: the flywheel -------------------------------------------
+   * The audience in the middle, the work in orbit around it. The orbit
+   * stretches with the card (x in percent-units, y on a 120px stage,
+   * preserveAspectRatio="none") and the tokens are SMIL riders on that
+   * exact path, so the motion stays glued to the rail at every width.
+   * ---------------------------------------------------------------------- */
+  /* Capped and centred rather than stretched edge to edge: past this width
+   * the orbit flattens into a racetrack, and the card's other diagram —
+   * the Founders island next door — is a centred 240px stage too. */
+  .fly {
+    position: relative;
+    max-width: 420px;
+    height: 120px;
+    margin-inline: auto;
+  }
+  .fly__rails {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+  .fly__orbit {
+    stroke: var(--ma-border-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  /* Zero-length round-capped strokes, so the tokens stay perfect circles
+   * however far the stage stretches. Slate is attention going round; brass
+   * is what it turned into at the sell station. */
+  .fly__token {
+    stroke-linecap: round;
+    stroke-width: 7;
+    vector-effect: non-scaling-stroke;
+  }
+  .fly__token--attention {
+    stroke: var(--ma-info);
+  }
+  .fly__token--cash {
+    stroke: var(--ma-detail-strong);
+  }
+  /* Undrawn at rest — the gain only exists as the lap that just paid. */
+  .fly__gain {
+    stroke: var(--ma-detail-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  /* Stations sit on the orbit's four extremes; the tint is the station's
+   * own, so the sell station is the one brass stop on the loop. */
+  .fly__station {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid color-mix(in srgb, var(--tint) 32%, var(--ma-border));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tint) 6%, var(--ma-surface-raised));
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--tint);
+    transform: translate(-50%, -50%);
+  }
+  .fly__station :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+  .fly__core {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid color-mix(in srgb, var(--ma-info) 40%, var(--ma-border));
+    border-radius: 50%;
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-sm);
+    color: var(--ma-info-strong);
+    transform: translate(-50%, -50%);
+  }
+  .fly__core :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  /* The audience ring is anchored to the core's centre point and offset in
+   * pixels on both axes, so it stays a true circle while the orbit around
+   * it stretches with the card. */
+  .fly__ring {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+  }
+  .fly__ring i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ma-info) 40%, var(--ma-border));
+    transform: translate(var(--x), var(--y));
+  }
+  /* SMIL keeps running regardless of media queries, so reduced motion hides
+   * the riders instead — the wired flywheel is the complete story. */
+  @media (prefers-reduced-motion: reduce) {
+    .fly__token {
+      display: none;
+    }
+  }
+  /* ---- Brands: the decision that bends the curve ------------------------
+   * Same stretched stage as the flywheel, capped and centred for the same
+   * reason. Slate carries the read, brass carries the result, and the run
+   * the brand was already on stays a faint dashed hairline underneath it.
+   * ---------------------------------------------------------------------- */
+  .curve {
+    position: relative;
+    max-width: 420px;
+    height: 120px;
+    margin-inline: auto;
+  }
+  .curve__rails {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+  .curve__rails line,
+  .curve__rails path {
+    vector-effect: non-scaling-stroke;
+  }
+  .curve__base {
+    stroke: var(--ma-border);
+    stroke-width: 1;
+  }
+  .curve__moment {
+    stroke: var(--ma-border-strong);
+    stroke-dasharray: 2 3;
+    stroke-width: 1;
+  }
+  .curve__before {
+    stroke: color-mix(in srgb, var(--ma-info) 55%, var(--ma-border));
+    stroke-width: 1.5;
+  }
+  /* Where it was going anyway. */
+  .curve__flat {
+    stroke: var(--ma-border-strong);
+    stroke-dasharray: 3 4;
+    stroke-width: 1;
+  }
+  .curve__after {
+    stroke: var(--ma-detail-strong);
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+  .curve__rider {
+    stroke-linecap: round;
+    stroke-width: 7;
+  }
+  .curve__rider--signal {
+    stroke: var(--ma-info);
+  }
+  .curve__rider--gain {
+    stroke: var(--ma-detail-strong);
+  }
+  /* The behaviour: scattered either side of the trend it is hinting at. */
+  .curve__signal {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border: 1px solid color-mix(in srgb, var(--ma-info) 40%, var(--ma-border));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ma-info) 30%, var(--ma-surface-raised));
+    transform: translate(-50%, -50%);
+  }
+  .curve__decision {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid color-mix(in srgb, var(--ma-info) 32%, var(--ma-border));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ma-info) 6%, var(--ma-surface-raised));
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-info-strong);
+    transform: translate(-50%, -50%);
+  }
+  /* The channels stack in the one chip and take turns. The chip itself stays
+   * slate — only the logo carries the platform's hue, so the chart keeps its
+   * palette and the brand still reads. */
+  .curve__channel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--tint);
+    opacity: 0;
+  }
+  /* At rest, one channel is on. */
+  .curve__channel:first-child {
+    opacity: 1;
+  }
+  .curve__channel :global(svg) {
+    width: 12px;
+    height: 12px;
+  }
+  .curve__cap {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ma-material-brass);
+    transform: translate(-50%, -50%);
+  }
+  /* The end of the run that would have happened without the decision. */
+  .curve__ghost {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--ma-border-strong);
+    border-radius: 50%;
+    background: var(--ma-surface-raised);
+    transform: translate(-50%, -50%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .curve__rider {
+      display: none;
+    }
+  }
+  /* ---- Agencies: the roster ----------------------------------------------
+   * Clients down the side, the system's parts across the top, every cell
+   * already filled. Capped and centred like the other two so the four doors
+   * hold the same measure.
+   * ---------------------------------------------------------------------- */
+  .roster {
+    display: grid;
+    grid-template-columns: 80px repeat(4, minmax(0, 1fr));
+    gap: 6px 8px;
+    align-items: center;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .roster__head {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    justify-self: center;
+    border: 1px solid color-mix(in srgb, var(--ma-info) 30%, var(--ma-border));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ma-info) 6%, var(--ma-surface-raised));
+    color: var(--ma-info-strong);
+  }
+  .roster__head :global(svg) {
+    width: 11px;
+    height: 11px;
+  }
+  /* A client: its mark, then its name. The mark is what tells them apart —
+   * four shapes rather than four new hues, so the roster stays quiet and the
+   * brass rollout is the only colour that moves. */
+  .roster__client {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    overflow: hidden;
+  }
+  .roster__mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--ma-border-strong);
+    border-radius: var(--ma-radius-xs);
+    background: var(--ma-surface-raised);
+    color: var(--ma-graphite-70);
+  }
+  .roster__mark :global(svg) {
+    width: 13px;
+    height: 13px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .roster__client b {
+    overflow: hidden;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+  }
+  /* Installed, for every client, from the day they start. */
+  .roster__cell {
+    height: 8px;
+    border-radius: var(--ma-radius-pill);
+    background: color-mix(in srgb, var(--ma-info) 26%, var(--ma-surface-sunken));
+  }
+  @media (max-width: 760px) {
+    .paths {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

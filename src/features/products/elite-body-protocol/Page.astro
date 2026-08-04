@@ -1,0 +1,14 @@
+---
+import ProductPage from '../shared/ProductPage.astro';
+import { PRODUCT } from './content';
+
+/**
+ * /elite-body — checkout page for the Elite Body Protocol, the first product
+ * of the standards/performance lane. It deliberately stands alone: no
+ * breadcrumb into the social-growth storefront and no cross-sell strip,
+ * because the buyer arrives here from fitness content and should see one
+ * offer, not a catalogue.
+ */
+---
+
+<ProductPage product={PRODUCT} breadcrumb={null} />

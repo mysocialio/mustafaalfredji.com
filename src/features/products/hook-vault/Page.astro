@@ -1,0 +1,9 @@
+---
+import ProductPage from '../shared/ProductPage.astro';
+import { CARDS } from '../catalog';
+import { PRODUCT } from './content';
+
+/** /products/hook-vault — checkout page for the hook library. */
+---
+
+<ProductPage product={PRODUCT} others={[CARDS.viralThreadsGpt, CARDS.socialMediaBlueprint]} />

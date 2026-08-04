@@ -1,17 +1,21 @@
 ---
+import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import { BRAND_LOGOS, INVESTOR_LOGOS, PROOF } from '@/features/home/lib/content';
+import { PROOF } from '@/features/home/lib/content';
 
 /**
  * The evidence archive, told as a story instead of a grid. One vertical rail
  * runs the whole account — brass dots mark its chapters: the age-15 origin,
  * today's scale, the range of the work, the business record. A slate pulse
  * rides the rail from origin to present. After the story: the capability
- * line, then the external validation strip (brand and investor logos).
+ * line, then the ask.
+ *
+ * The brand wall moved to the proof strip near the top of the page — it was
+ * the strongest three-second asset on the site and it lived ~700 words down.
  */
 ---
 
-<section id="proof" class="proof" aria-labelledby="proof-heading">
+<section id="proof" class="proof" data-cta-section="proof" aria-labelledby="proof-heading">
   <Container wide>
     <header class="proof__header">
       <p class="ma-kicker">{PROOF.kicker}</p>
@@ -159,54 +163,9 @@ import { BRAND_LOGOS, INVESTOR_LOGOS, PROOF } from '@/features/home/lib/content'
       <p class="capability__line">{PROOF.capability.line}</p>
     </div>
 
-    <div class="validation">
-      <div class="validation__group">
-        <p class="validation__label">{PROOF.validation.brandsLabel}</p>
-        <ul class="logo-grid logo-grid--brands" role="list">
-          {BRAND_LOGOS.map(logo => (
-            <li class="logo-slot">
-              {logo.src ? (
-                <Fragment>
-                  <i
-                    class="logo-mark"
-                    aria-hidden="true"
-                    style={`--logo-url: url(${logo.src}); --mark-scale: ${logo.scale ?? 1};`}
-                  />
-                  <span class="ma-visually-hidden">{logo.alt}</span>
-                </Fragment>
-              ) : (
-                <span>{logo.name}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="validation__group">
-        <p class="validation__label">{PROOF.validation.investorsLabel}</p>
-        <ul class="logo-grid logo-grid--investors" role="list">
-          {INVESTOR_LOGOS.map(logo => (
-            <li class:list={['logo-slot', logo.kind === 'photo' && logo.src && 'logo-slot--photo']}>
-              {logo.src && logo.kind === 'photo' ? (
-                <Fragment>
-                  <img class="logo-photo" src={logo.src} alt="" aria-hidden="true" loading="lazy" />
-                  <span class="ma-visually-hidden">{logo.alt}</span>
-                </Fragment>
-              ) : logo.src ? (
-                <Fragment>
-                  <i
-                    class="logo-mark"
-                    aria-hidden="true"
-                    style={`--logo-url: url(${logo.src}); --mark-scale: ${logo.scale ?? 1};`}
-                  />
-                  <span class="ma-visually-hidden">{logo.alt}</span>
-                </Fragment>
-              ) : (
-                <span>{logo.name}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div class="proof__cta">
+      <Button href={PROOF.cta.href} data-cta={PROOF.cta.id}>{PROOF.cta.label}</Button>
+      <p class="proof__cta-microcopy">{PROOF.cta.microcopy}</p>
     </div>
   </Container>
 </section>
@@ -553,86 +512,24 @@ import { BRAND_LOGOS, INVESTOR_LOGOS, PROOF } from '@/features/home/lib/content'
     text-wrap: balance;
   }
 
-  /* ---- External validation ------------------------------------------------ */
-
-  .validation {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: clamp(var(--ma-space-8), 5vw, var(--ma-space-16));
+  /* Same rule-above idiom as .capability — the third movement of the same
+   * composition. */
+  .proof__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-block-start: clamp(var(--ma-space-12), 6vw, var(--ma-space-16));
     padding-block-start: clamp(var(--ma-space-8), 4vw, var(--ma-space-12));
     border-block-start: 1px solid var(--ma-border);
-  }
-
-  .validation__label {
-    margin: 0;
-    color: var(--ma-text-meta);
-    font-size: var(--ma-type-label-size);
-    font-weight: var(--ma-weight-bold);
-    letter-spacing: var(--ma-tracking-wide);
-    text-transform: uppercase;
-  }
-
-  .logo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-    gap: var(--ma-space-3);
-    margin: var(--ma-space-5) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .logo-grid--investors {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .logo-slot {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 5 / 2;
-    padding: var(--ma-space-2);
-    border: 1px dashed var(--ma-border);
-    border-radius: var(--ma-radius-sm);
-  }
-
-  .logo-slot span {
-    color: var(--ma-text-meta);
-    font-family: var(--ma-font-mono);
-    font-size: var(--ma-text-xs);
-    letter-spacing: var(--ma-tracking-wide);
     text-align: center;
-    text-transform: uppercase;
   }
 
-  /* Angel investors stand in with a real portrait, not a company mark: a
-   * grayscale circular avatar keeps them to the single-tone rule without
-   * pretending a person is a brand. */
-  .logo-slot--photo {
-    aspect-ratio: 1 / 1;
-  }
-
-  .logo-photo {
-    display: block;
-    width: 68%;
-    height: 68%;
-    border-radius: var(--ma-radius-pill);
-    object-fit: cover;
-    filter: grayscale(1);
-  }
-
-  .logo-mark {
-    display: block;
-    width: calc(72% * var(--mark-scale, 1));
-    height: calc(58% * var(--mark-scale, 1));
-    background-color: var(--ma-text-meta);
-    mask-image: var(--logo-url);
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    mask-position: center;
-    -webkit-mask-image: var(--logo-url);
-    -webkit-mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-position: center;
+  .proof__cta-microcopy {
+    max-width: 30rem;
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.6;
   }
 
   /* ---- Motion -------------------------------------------------------------
@@ -686,20 +583,12 @@ import { BRAND_LOGOS, INVESTOR_LOGOS, PROOF } from '@/features/home/lib/content'
       grid-template-columns: minmax(0, 1fr);
       row-gap: var(--ma-space-4);
     }
-
-    .validation {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   @media (max-width: 560px) {
     .today__stats {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--ma-space-6);
-    }
-
-    .logo-grid--investors {
-      grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
     }
   }
 </style>

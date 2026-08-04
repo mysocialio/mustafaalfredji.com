@@ -1,0 +1,35 @@
+---
+import LandingSection from '@/components/landing/LandingSection.astro';
+import LinkRows from '@/components/landing/LinkRows.astro';
+import { CARDS } from '@/features/products/catalog';
+import { PRODUCTS } from '@/features/social-growth/lib/content';
+
+/**
+ * The self-serve tier: link rows into the /products shop, priced and
+ * thumbnailed.
+ *
+ * A row's price and thumbnail come from the product's own content file
+ * rather than from this page's copy — one image, one number, one source, so
+ * the storefront and this section can never show a different price or a
+ * stale cover for the same product. Anything the catalog does not know
+ * about carries its own art and price inline; today that is the Hook
+ * Framework, which is free, sits first, and has its own thumbnail because it
+ * has no product folder to borrow one from.
+ */
+const CARD_BY_HREF = new Map<string, (typeof CARDS)[keyof typeof CARDS]>(
+  Object.values(CARDS).map(card => [card.href, card]),
+);
+
+const items = PRODUCTS.items.map(item => {
+  const card = CARD_BY_HREF.get(item.href);
+  return {
+    ...item,
+    price: 'price' in item ? item.price : card?.price,
+    thumbnail: 'thumbnail' in item ? item.thumbnail : card?.thumbnail,
+  };
+});
+---
+
+<LandingSection id="products" kicker={PRODUCTS.kicker} heading={PRODUCTS.heading}>
+  <LinkRows items={items} />
+</LandingSection>

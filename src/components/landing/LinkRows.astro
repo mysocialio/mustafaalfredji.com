@@ -1,4 +1,7 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
 /**
  * Shared row-list primitive: full-width linked rows with title, description
  * and a trailing CTA. The landing pages use it for offers, audiences and
@@ -10,22 +13,42 @@ export type LinkRowItem = {
   cta: string;
   href: string;
   external?: boolean;
+  /** Optional, so rows that are navigation stay navigation. When a row is
+   * something you can buy, the price rides next to its name — that is where
+   * a price list is read, not tucked beside the call to action. */
+  price?: string;
+  /** Optional, so plain navigation rows stay text-only. When every row in a
+   * list carries one, the whole list switches to the thumbnailed layout —
+   * a list is either a shelf of things or a set of links, never a mix. */
+  thumbnail?: ImageMetadata;
+  /** Decorative by default: the title sitting right next to the image
+   * already says what it is, so an empty alt avoids reading it out twice. */
+  thumbnailAlt?: string;
 };
 
 type Props = { items: readonly LinkRowItem[] };
 
 const { items } = Astro.props;
+const hasThumbs = items.some(item => item.thumbnail);
 ---
 
-<div class="link-rows">
+<div class="link-rows" data-thumbs={hasThumbs}>
   {items.map(item => (
     <a
       href={item.href}
       target={item.external ? '_blank' : undefined}
       rel={item.external ? 'noopener noreferrer' : undefined}
     >
+      {item.thumbnail && (
+        <div class="link-rows__media">
+          <Image src={item.thumbnail} alt={item.thumbnailAlt ?? ''} widths={[240, 480]} sizes="128px" />
+        </div>
+      )}
       <div>
-        <h3>{item.title}</h3>
+        <h3>
+          {item.title}
+          {item.price && <span class="link-rows__price">{item.price}</span>}
+        </h3>
         <p>{item.description}</p>
       </div>
       <span>
@@ -55,6 +78,29 @@ const { items } = Astro.props;
       padding var(--ma-duration-standard) var(--ma-ease-standard);
   }
 
+  /* Every row is showcasing something you can look at, so the thumbnail
+   * leads: a fixed-width shelf column, then the text taking whatever is
+   * left, then the CTA — same three-part rhythm the storefront cards use,
+   * just laid out as a row instead of a grid of cards. */
+  .link-rows[data-thumbs='true'] > a {
+    grid-template-columns: 128px minmax(0, 1fr) auto;
+  }
+
+  .link-rows__media {
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-sunken);
+  }
+
+  .link-rows__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .link-rows > a:hover,
   .link-rows > a:focus-visible {
     background: var(--ma-surface-subtle);
@@ -70,6 +116,18 @@ const { items } = Astro.props;
     line-height: 1.1;
   }
 
+  /* Set in mono against the editorial title, so the number reads as data
+   * rather than as part of the name. */
+  .link-rows__price {
+    margin-inline-start: var(--ma-space-4);
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
   .link-rows p {
     max-width: 44rem;
     margin: var(--ma-space-3) 0 0;
@@ -95,6 +153,18 @@ const { items } = Astro.props;
     .link-rows > a {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--ma-space-4);
+    }
+
+    /* The thumbnail stays a fixed shelf-width object, top-left, rather than
+     * stretching full-width — on a narrow screen a 16:9 banner over every
+     * row reads as an ad unit; a small consistent thumbnail still reads as
+     * a shelf. */
+    .link-rows[data-thumbs='true'] > a {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+
+    .link-rows[data-thumbs='true'] > a > span {
+      grid-column: 1 / -1;
     }
 
     .link-rows > a > span {

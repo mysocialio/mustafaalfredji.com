@@ -1,0 +1,13 @@
+---
+import ProductPage from '../shared/ProductPage.astro';
+import { CARDS } from '../catalog';
+import { PRODUCT } from './content';
+
+/**
+ * /products/social-media-blueprint — checkout page for the self-serve
+ * strategy system. Distinct from /social-growth/blueprint, the done-with-you
+ * service; the body copy makes that split explicit.
+ */
+---
+
+<ProductPage product={PRODUCT} others={[CARDS.viralThreadsGpt, CARDS.hookVault]} />

@@ -7,21 +7,23 @@ import MirrorSection from '@/features/home/components/MirrorSection.astro';
 import OffersSection from '@/features/home/components/OffersSection.astro';
 import ProofSection from '@/features/home/components/ProofSection.astro';
 import ProofStripSection from '@/features/home/components/ProofStripSection.astro';
-import RecognitionSection from '@/features/home/components/RecognitionSection.astro';
 import TheManSection from '@/features/home/components/TheManSection.astro';
 import { PAGE } from '@/features/home/lib/content';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { personSchema } from '@/lib/seo';
+import { organizationSchemas, personSchema } from '@/lib/seo';
 ---
 
-<BaseLayout title={PAGE.title} description={PAGE.description} schema={personSchema()}>
+<BaseLayout
+  title={PAGE.title}
+  description={PAGE.description}
+  schema={[personSchema(), ...organizationSchemas()]}
+>
   <SiteHeader />
   <main id="main-content">
     <HeroSection />
     <ProofStripSection />
-    <RecognitionSection />
     <MirrorSection />
     <JarSection />
     <OffersSection />

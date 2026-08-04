@@ -8,9 +8,12 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <Container wide>
     <div class="site-footer__top">
-      <div class="site-footer__identity">
+      <div class="site-footer__identity" data-cta-section="footer">
         <a href="/">{SITE.name}</a>
         <p>Clarity. Standards. Execution.</p>
+        <a class="site-footer__cta" href="/apply" data-cta="footer-apply">
+          Work With Me <span aria-hidden="true">→</span>
+        </a>
       </div>
 
       <nav class="site-footer__nav" aria-label="Footer navigation">
@@ -93,6 +96,27 @@ const year = new Date().getFullYear();
     color: var(--ma-text-muted-on-inverse);
     font-family: var(--ma-font-deck);
     font-size: var(--ma-text-xl);
+  }
+
+  /* The footer used to be the one region of the site with no way into the
+   * funnel. Selector is `> a.site-footer__cta` so it outranks the wordmark
+   * rule above, which would otherwise uppercase it into a second wordmark. */
+  .site-footer__identity > a.site-footer__cta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--ma-space-2);
+    margin-block-start: var(--ma-space-6);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    letter-spacing: normal;
+    text-decoration: underline;
+    text-decoration-color: var(--ma-border-inverse);
+    text-transform: none;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-footer__identity > a.site-footer__cta span {
+    color: var(--ma-detail);
   }
 
   .site-footer__nav {

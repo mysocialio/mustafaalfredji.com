@@ -1,0 +1,14 @@
+---
+import ProductPage from '../shared/ProductPage.astro';
+import { CARDS } from '../catalog';
+import { PRODUCT } from './content';
+
+/**
+ * /products/brand-doctrine — checkout page for the brand documentation
+ * system, the operating-system layer of the product line. Cross-sells the
+ * execution products that plug into it: the Short-Form System and the
+ * Hook Vault.
+ */
+---
+
+<ProductPage product={PRODUCT} others={[CARDS.shortFormSystem, CARDS.hookVault]} />

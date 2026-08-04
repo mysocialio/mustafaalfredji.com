@@ -1,13 +1,41 @@
 name = "mustafaalfredji-com"
 compatibility_date = "2026-07-26"
 
-# Static Assets only Worker: no `main`, so Cloudflare serves `dist/` directly
-# from its edge with no Worker invocation. `404-page` makes unmatched paths
-# render the prerendered `dist/404.html` with a real 404 status.
+# Mostly-static Worker. Every page is prerendered at build time and served from
+# the edge as an asset; the Worker only runs for paths that are not an asset —
+# today that is exactly one route, `POST /api/apply`, which needs a server
+# because it holds the Resend key and the Meta CAPI token.
+#
+# Deliberately no `main`: `@astrojs/cloudflare` injects its own entrypoint
+# (`@astrojs/cloudflare/entrypoints/server`) and the `ASSETS` binding during the
+# build. Setting `main` by hand points at a file that does not exist until after
+# the build, which breaks `astro check` and `astro dev`.
+
+# Keep the workers.dev URL alive explicitly. Wrangler disables it by default
+# when this key is absent, which — combined with a route that fails to deploy —
+# can leave the Worker with no reachable hostname at all.
+workers_dev = true
+
+# The adapter puts prerendered output in `dist/client/` and the Worker in
+# `dist/server/`. Pointing `directory` at `./dist` would serve the build's
+# folder listing and 404 every page.
 [assets]
-directory = "./dist"
+directory = "./dist/client"
 not_found_handling = "404-page"
 
-# NOTE: `PUBLIC_*` values are baked into the bundle at build time by Vite, not
-# read at runtime, so they belong in `.env` / CI environment variables rather
-# than in a `[vars]` block here. A static Worker has no runtime env.
+# The custom domain is attached in the Cloudflare dashboard, not here.
+#
+# Declaring it as `[[routes]] custom_domain = true` makes Wrangler create the
+# DNS records itself, which needs zone-level permission. The OAuth token used
+# for CLI deploys carries only account + workers scopes, so the request to
+# .../domains/records fails — and because a failed trigger deploy aborts the
+# whole trigger step, the Worker can end up with no routes at all.
+#
+# See docs/deployment-and-launch.md, step 2.
+
+# Env vars are split by when they are read, so neither belongs in a `[vars]`
+# block here:
+#   - `PUBLIC_*` is inlined into the bundle at build time by Vite, so it goes
+#     in `.env` / the CI build environment.
+#   - Server secrets for `/api/apply` are read at request time and belong in
+#     `wrangler secret put` (see `src/lib/server-env.ts`).

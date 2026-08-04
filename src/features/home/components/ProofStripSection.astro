@@ -1,6 +1,256 @@
 ---
-import StatStrip from '@/components/landing/StatStrip.astro';
-import { PROOF_STRIP } from '@/features/home/lib/content';
+import Container from '@/components/ui/Container.astro';
+import { BRAND_LOGOS, PROOF, PROOF_STRIP } from '@/features/home/lib/content';
+
+/**
+ * Credibility in three seconds, in the order a stranger actually asks for it:
+ * how big, then who vouches. The brand wall used to sit ~700 words down the
+ * page inside the evidence archive — most visitors never reached it. Numbers
+ * answer "is this real"; recognisable marks answer it faster.
+ */
+const featuredProof = PROOF_STRIP[2];
+const supportingProof = [PROOF_STRIP[0], PROOF_STRIP[1], PROOF_STRIP[3]];
 ---
 
-<StatStrip items={PROOF_STRIP} />
+<section class="proof-strip" aria-labelledby="proof-title">
+  <Container wide>
+    <div class="proof-strip__layout">
+      <header class="proof-strip__feature">
+        <p class="proof-strip__eyebrow">Proof, built in public</p>
+        <h2 id="proof-title">{featuredProof.value}</h2>
+        <p>{featuredProof.label}</p>
+      </header>
+
+      <dl class="proof-strip__supporting">
+        {supportingProof.map(item => (
+          <div>
+            <dd>{item.value}</dd>
+            <dt>{item.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="proof-strip__brands">
+      <p class="proof-strip__brands-label">{PROOF.validation.brandsLabel}</p>
+      <ul class="proof-strip__logos" role="list">
+        {BRAND_LOGOS.map(logo => (
+          <li>
+            {logo.src ? (
+              <Fragment>
+                <i
+                  class="proof-strip__mark"
+                  aria-hidden="true"
+                  style={`--logo-url: url(${logo.src}); --mark-scale: ${logo.scale ?? 1};`}
+                />
+                <span class="ma-visually-hidden">{logo.alt}</span>
+              </Fragment>
+            ) : (
+              <span class="proof-strip__mark-text">{logo.name}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .proof-strip {
+    border-block: 1px solid var(--ma-border);
+    background: var(--ma-surface-info);
+  }
+
+  .proof-strip__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+
+  .proof-strip__feature {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(15rem, 22vw, 19rem);
+    padding: clamp(var(--ma-space-8), 5vw, var(--ma-space-14))
+      clamp(var(--ma-space-6), 5vw, var(--ma-space-12));
+    border-right: 1px solid var(--ma-border);
+  }
+
+  .proof-strip__eyebrow,
+  .proof-strip__feature p,
+  .proof-strip__supporting dd,
+  .proof-strip__supporting dt {
+    margin: 0;
+  }
+
+  .proof-strip__eyebrow {
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .proof-strip__feature h2 {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-info-strong);
+    font-family: var(--ma-font-display);
+    font-size: clamp(4.25rem, 8.4vw, 8rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: 0.82;
+  }
+
+  .proof-strip__feature h2 + p {
+    max-width: 15rem;
+    margin-top: var(--ma-space-5);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+
+  .proof-strip__supporting {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .proof-strip__supporting > div {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.78fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--ma-space-6);
+    padding-inline: clamp(var(--ma-space-6), 5vw, var(--ma-space-12));
+  }
+
+  .proof-strip__supporting > div + div {
+    border-top: 1px solid var(--ma-border);
+  }
+
+  .proof-strip__supporting dd {
+    color: var(--ma-info-strong);
+    font-family: var(--ma-font-deck);
+    font-size: clamp(2.35rem, 4.3vw, 4rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 0.92;
+    white-space: nowrap;
+  }
+
+  .proof-strip__supporting dt {
+    max-width: 16rem;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+
+  /* ---- The brand wall -----------------------------------------------------
+   * A flowing strip, not the dashed slot grid used in the evidence archive:
+   * up here the job is peripheral recognition while scrolling past, so the
+   * marks get room and no chrome. Single-tone via mask, per the palette rule
+   * that logos never introduce their own colour.
+   * ---------------------------------------------------------------------- */
+
+  .proof-strip__brands {
+    padding: clamp(var(--ma-space-8), 4vw, var(--ma-space-10))
+      clamp(var(--ma-space-6), 5vw, var(--ma-space-12));
+    border-block-start: 1px solid var(--ma-border);
+  }
+
+  .proof-strip__brands-label {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .proof-strip__logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(var(--ma-space-6), 3vw, var(--ma-space-10));
+    margin: var(--ma-space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proof-strip__logos > li {
+    display: grid;
+    place-items: center;
+    height: clamp(1.5rem, 2.4vw, 1.9rem);
+  }
+
+  .proof-strip__mark {
+    display: block;
+    width: calc(clamp(4.5rem, 7vw, 6rem) * var(--mark-scale, 1));
+    height: 100%;
+    background-color: var(--ma-text-meta);
+    mask-image: var(--logo-url);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-image: var(--logo-url);
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+  }
+
+  .proof-strip__mark-text {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    .proof-strip__layout {
+      display: block;
+    }
+
+    .proof-strip__brands {
+      padding-inline: var(--ma-space-6);
+    }
+
+    .proof-strip__logos {
+      gap: var(--ma-space-6);
+    }
+
+    .proof-strip__feature {
+      min-height: 0;
+      padding: var(--ma-space-10) var(--ma-space-6) var(--ma-space-8);
+      border-right: 0;
+    }
+
+    .proof-strip__feature h2 {
+      font-size: clamp(4.6rem, 23vw, 6.7rem);
+    }
+
+    .proof-strip__supporting {
+      border-top: 1px solid var(--ma-border);
+    }
+
+    .proof-strip__supporting > div {
+      grid-template-columns: minmax(6.25rem, 0.76fr) minmax(0, 1fr);
+      gap: var(--ma-space-4);
+      min-height: 5.8rem;
+      padding: var(--ma-space-4) var(--ma-space-6);
+    }
+
+    .proof-strip__supporting dd {
+      font-size: clamp(2.35rem, 11vw, 3.4rem);
+      white-space: normal;
+      overflow-wrap: break-word;
+      line-height: 1;
+    }
+  }
+</style>

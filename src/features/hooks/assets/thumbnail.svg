@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Three connected nodes labelled Hook, Tension and Payoff, the last one highlighted in brass">
+  <!-- Quiet Sovereign palette: bone canvas, slate for the two working nodes,
+       brass for the one that pays — the same chain the page itself draws. -->
+  <rect width="1600" height="900" fill="#F5F1EA"/>
+
+  <!-- The rail -->
+  <line x1="330" y1="450" x2="1270" y2="450" stroke="#CFC6BA" stroke-width="3"/>
+
+  <!-- Node 1: Hook / Catch -->
+  <circle cx="330" cy="450" r="72" fill="#FBF8F3" stroke="#536A83" stroke-width="3"/>
+  <text x="330" y="440" fill="#3A3E44" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="30" letter-spacing="2" text-anchor="middle">01</text>
+  <text x="330" y="620" fill="#17191C" font-family="Georgia, serif" font-size="40" text-anchor="middle">Hook</text>
+  <text x="330" y="662" fill="#7A7163" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="4" text-anchor="middle">CATCH</text>
+
+  <!-- Node 2: Tension / Hold -->
+  <circle cx="800" cy="450" r="72" fill="#FBF8F3" stroke="#536A83" stroke-width="3"/>
+  <text x="800" y="440" fill="#3A3E44" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="30" letter-spacing="2" text-anchor="middle">02</text>
+  <text x="800" y="620" fill="#17191C" font-family="Georgia, serif" font-size="40" text-anchor="middle">Tension</text>
+  <text x="800" y="662" fill="#7A7163" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="4" text-anchor="middle">HOLD</text>
+
+  <!-- Node 3: Payoff / Pay — the one node in brass, since it is the one that pays -->
+  <circle cx="1270" cy="450" r="80" fill="#FBF8F3" stroke="#A78450" stroke-width="4"/>
+  <circle cx="1270" cy="450" r="98" fill="none" stroke="#A78450" stroke-width="2" opacity="0.35"/>
+  <text x="1270" y="440" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="30" letter-spacing="2" text-anchor="middle">03</text>
+  <text x="1270" y="628" fill="#17191C" font-family="Georgia, serif" font-size="40" text-anchor="middle">Payoff</text>
+  <text x="1270" y="670" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="4" text-anchor="middle">PAY</text>
+
+  <!-- The kicker, top-left -->
+  <text x="330" y="220" fill="#7A7163" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="26" letter-spacing="6">THE HOOK FRAMEWORK</text>
+  <text x="330" y="280" fill="#17191C" font-family="Georgia, serif" font-size="46">Ten proven patterns.</text>
+</svg>

@@ -1,0 +1,62 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { CLOSE } from '@/features/rebuild/lib/content';
+---
+
+<section class="rebuild-close" aria-labelledby="rebuild-close-heading">
+  <Container>
+    <div class="rebuild-close__inner">
+      <p class="ma-kicker">{CLOSE.kicker}</p>
+      <h2 id="rebuild-close-heading">{CLOSE.heading}</h2>
+      <p>{CLOSE.body}</p>
+      <div class="rebuild-close__actions">
+        <Button href={CLOSE.cta.href}>{CLOSE.cta.label}</Button>
+        <Button href={CLOSE.secondaryCta.href} variant="secondary">
+          {CLOSE.secondaryCta.label}
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .rebuild-close {
+    padding-block: clamp(var(--ma-space-24), 10vw, var(--ma-space-32));
+    border-block-start: 1px solid var(--ma-border);
+    background: var(--ma-bg);
+    text-align: center;
+  }
+
+  .rebuild-close__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .rebuild-close h2 {
+    max-width: 46rem;
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h1-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+    text-wrap: balance;
+  }
+
+  .rebuild-close__inner > p:not(.ma-kicker) {
+    max-width: 42rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .rebuild-close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ma-space-4);
+    margin-block-start: var(--ma-space-10);
+  }
+</style>

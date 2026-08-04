@@ -22,7 +22,7 @@ const links = [
 ];
 ---
 
-<header class="site-header" data-site-header>
+<header class="site-header" data-site-header data-cta-section="nav">
   <Container wide>
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="site-nav__brand" href="/" aria-label="Mustafa Alfredji home">
@@ -96,10 +96,14 @@ const links = [
           <a href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>About</a>
         </div>
 
-        <a class="site-nav__cta site-nav__cta--menu" href="/apply">Work With Me</a>
+        <a class="site-nav__cta site-nav__cta--menu" href="/apply" data-cta="nav-menu">
+          Work With Me
+        </a>
       </div>
 
-      <a class="site-nav__cta site-nav__cta--top" href="/apply">Work With Me</a>
+      <a class="site-nav__cta site-nav__cta--top" href="/apply" data-cta="nav-top">
+        Work With Me
+      </a>
     </nav>
   </Container>
 </header>

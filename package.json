@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run validate && astro build && cp AGENTS.md public/AGENTS.md && cp AGENTS.md dist/AGENTS.md",
+    "build": "npm run validate && npm run typecheck && astro build && cp AGENTS.md public/AGENTS.md && cp AGENTS.md dist/client/AGENTS.md",
     "preview": "astro preview",
     "typecheck": "astro check",
     "validate": "tsx scripts/validate-site.ts",
@@ -19,9 +19,11 @@
     "blog:registry": "tsx scripts/generate-blog-registry.ts",
     "deploy": "npm run build && wrangler deploy",
     "cf:preview": "npm run build && wrangler dev",
-    "fonts": "python3 scripts/build-webfonts.py"
+    "fonts": "python3 scripts/build-webfonts.py",
+    "og": "python3 scripts/generate-og-image.py"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.1.7",
     "@astrojs/mdx": "^7.0.3",
     "@astrojs/react": "^6.0.1",
     "@astrojs/rss": "^4.0.19",

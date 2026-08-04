@@ -4,6 +4,7 @@
  * only CSS import in the project. Every page renders through it.
  */
 import AdvertisingConsentBanner from '@/components/analytics/AdvertisingConsentBanner';
+import CtaTracker from '@/components/analytics/CtaTracker.astro';
 import MetaMeasurement from '@/components/analytics/MetaMeasurement';
 import PostHog from '@/components/analytics/PostHog.astro';
 import Seo from '@/components/seo/Seo.astro';
@@ -48,6 +49,8 @@ const CRITICAL_FONTS = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <Seo
@@ -60,6 +63,7 @@ const CRITICAL_FONTS = [
     />
 
     <PostHog />
+    <CtaTracker />
 
     {
       CRITICAL_FONTS.map((href) => (
@@ -70,8 +74,10 @@ const CRITICAL_FONTS = [
   <body class:list={['min-h-dvh bg-grad-page text-ma-text antialiased', bodyClass]}>
     <a class="ma-skip-link" href="#main-content">Skip to content</a>
     <slot />
-    <!-- Consent-gated Meta Pixel: load after idle so it never competes with LCP. -->
-    <MetaMeasurement client:idle />
-    <AdvertisingConsentBanner client:idle />
+    <!-- Both components depend entirely on browser consent state. Skipping
+         their empty server render avoids a second React dispatcher in Astro's
+         development SSR graph while keeping measurement consent-gated. -->
+    <MetaMeasurement client:only="react" />
+    <AdvertisingConsentBanner client:only="react" />
   </body>
 </html>

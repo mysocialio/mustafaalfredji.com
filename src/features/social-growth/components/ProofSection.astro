@@ -1,0 +1,95 @@
+---
+import LandingSection from '@/components/landing/LandingSection.astro';
+import { PROOF } from '@/features/social-growth/lib/content';
+
+/** Two chapters: at fifteen, and today. Display-size numbers carry it. */
+---
+
+<LandingSection kicker={PROOF.kicker} heading={PROOF.heading}>
+  <div class="proof">
+    <div class="proof__chapter">
+      <p class="proof__chapter-label">01 · {PROOF.origin.chapter}</p>
+      <p class="proof__body">{PROOF.origin.body}</p>
+      <dl>
+        {PROOF.origin.stats.map(stat => (
+          <div>
+            <dd>{stat.value}</dd>
+            <dt>{stat.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="proof__chapter">
+      <p class="proof__chapter-label">02 · {PROOF.today.chapter}</p>
+      <dl>
+        {PROOF.today.stats.map(stat => (
+          <div>
+            <dd>{stat.value}</dd>
+            <dt>{stat.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</LandingSection>
+
+<style>
+  /* ---- Proof: two chapters ------------------------------------------------ */
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-grid-gap);
+    margin-block-start: var(--ma-space-10);
+  }
+  .proof__chapter {
+    padding-block-start: var(--ma-space-4);
+    border-block-start: 1px solid var(--ma-border);
+  }
+  .proof__chapter-label {
+    margin: 0;
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+  .proof__body {
+    max-width: 26rem;
+    margin: var(--ma-space-4) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.35;
+  }
+  .proof dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-6) var(--ma-space-4);
+    margin: var(--ma-space-6) 0 0;
+  }
+  .proof dd,
+  .proof dt {
+    margin: 0;
+  }
+  .proof dd {
+    font-family: var(--ma-font-display);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1;
+  }
+  .proof dt {
+    margin-block-start: var(--ma-space-2);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  @media (max-width: 900px) {
+    .proof {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--ma-space-10);
+    }
+  }
+</style>

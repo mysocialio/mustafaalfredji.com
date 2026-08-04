@@ -25,8 +25,17 @@ type SiteConfig = {
   readonly twitterHandle: string | null;
   /** Short role line used in the `Person` structured data. */
   readonly jobTitle: string;
+  /**
+   * Canonical biography. Two sentences, used verbatim in `Person` structured
+   * data and intended to be reused unchanged on every off-site profile —
+   * search engines and answer engines reconcile an identity partly by seeing
+   * the same description in the same words across sources.
+   */
+  readonly bio: string;
   /** Profile URLs that identify the same person, for `sameAs`. */
   readonly sameAs: readonly string[];
+  /** Organizations the person founded, emitted as `Organization` nodes. */
+  readonly organizations: ReadonlyArray<{ name: string; url: string; description: string }>;
 };
 
 const FALLBACK_URL = 'https://mustafaalfredji.com';
@@ -34,13 +43,38 @@ const FALLBACK_URL = 'https://mustafaalfredji.com';
 export const SITE: SiteConfig = {
   name: 'Mustafa Alfredji',
   url: (import.meta.env.PUBLIC_SITE_URL ?? FALLBACK_URL).replace(/\/+$/, ''),
-  defaultTitle: 'Mustafa Alfredji — Choose the Transformation That Matters Now',
+  defaultTitle: 'Mustafa Alfredji — Personal Branding, AI Strategy & Elite Standards',
   description:
     'Choose a path to rebuild yourself, build authority around your expertise, or rebuild your business around AI.',
   locale: 'en',
   ogLocale: 'en_US',
-  ogImage: null,
-  twitterHandle: null,
+  ogImage: '/og-default.png',
+  twitterHandle: '@mustafaalfredji',
   jobTitle: 'Founder & Operator',
-  sameAs: [],
+  bio:
+    'Mustafa Alfredji is a Swedish founder and strategist, and the founder of ' +
+    'MySocial and Elite Standard. He builds AI systems and personal-brand ' +
+    'strategy for creators, founders, and brands.',
+  sameAs: [
+    'https://www.instagram.com/mustafaalfredji/',
+    'https://www.tiktok.com/@memusti',
+    'https://www.linkedin.com/in/mustafa-alfredji-636b05b6',
+    'https://www.youtube.com/@mustafaalfredji',
+    'https://www.threads.com/@mustafaalfredji',
+    'https://x.com/mustafaalfredji',
+  ],
+  organizations: [
+    {
+      name: 'MySocial',
+      url: 'https://mysocial.io',
+      description:
+        'AI-powered platform that helps creators grow their audience, land brand deals, and manage their social media careers.',
+    },
+    {
+      name: 'Elite Standard',
+      url: 'https://elitestandard.ai',
+      description:
+        'Software for building personal standards, structure, and physical performance.',
+    },
+  ],
 };

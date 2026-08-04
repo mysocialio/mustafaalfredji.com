@@ -6,6 +6,7 @@
  * into one offer — strategy is Mustafa, memory is MySocial, products let
  * people move alone, and VIP is for creators ready to build bigger.
  */
+import hookFrameworkThumbnail from '@/features/hooks/assets/thumbnail.svg';
 
 /** Every destination this page routes to, in one place. */
 export const LINKS = {
@@ -17,6 +18,7 @@ export const LINKS = {
   agencies: '/social-growth/agencies',
   strategy: '/social-growth/blueprint',
   vip: '/social-growth/vip',
+  hooks: '/hooks',
   hookVault: '/products/hook-vault',
   blueprintProduct: '/products/social-media-blueprint',
   viralThreadsGpt: '/products/viral-threads-gpt',
@@ -127,9 +129,11 @@ export const SYSTEM = {
 export const PATHS = {
   kicker: 'Choose what you are building',
   heading: 'Find the Right Path for You.',
+  /** Each door's diagram argues its promise; drawn at rest, replayed on hover. */
   items: [
     {
       label: 'Creators',
+      graphic: 'creators',
       heading: 'Build a business around your audience.',
       text: 'Grow across the right platforms, understand what your audience wants and turn attention into products, software and better brand deals.',
       cta: 'Solutions for Creators',
@@ -137,6 +141,7 @@ export const PATHS = {
     },
     {
       label: 'Founders',
+      graphic: 'founders',
       heading: 'Turn your personal brand into leads.',
       text: 'Build authority around what you know and create content that reaches the right buyers for your company.',
       cta: 'Solutions for Founders',
@@ -144,6 +149,7 @@ export const PATHS = {
     },
     {
       label: 'Brands',
+      graphic: 'brands',
       heading: 'Make social media drive real growth.',
       text: 'Build organic attention around your products and use content, audience behaviour and AI to make better marketing decisions.',
       cta: 'Solutions for Brands',
@@ -151,6 +157,7 @@ export const PATHS = {
     },
     {
       label: 'Agencies',
+      graphic: 'agencies',
       heading: 'Give every client a smarter social system.',
       text: 'Bring client content, results, comments and ideas into one shared memory and create better strategies without rebuilding from zero.',
       cta: 'Solutions for Agencies',
@@ -242,10 +249,25 @@ export const START = {
 
 /* ---- Section 8 — Digital Products ----------------------------------------- */
 
+/**
+ * Prices are not written here — they resolve from each product's own file at
+ * render, so this page can never quote a number the product page has moved
+ * on from. The exception is the one item that has no product file: the Hook
+ * Framework is a free pillar page, and "Free" is its price.
+ */
 export const PRODUCTS = {
   kicker: 'Digital products',
   heading: 'Move Alone, With a System.',
   items: [
+    {
+      title: 'The Hook Framework',
+      description:
+        'The full hook → tension → payoff framework: ten proven hook patterns with the psychology and research behind each, plus a copy-ready version for your AI. No email, no signup.',
+      cta: 'Read the Hook Framework',
+      href: LINKS.hooks,
+      price: 'Free',
+      thumbnail: hookFrameworkThumbnail,
+    },
     {
       title: 'Viral Threads GPT',
       description:

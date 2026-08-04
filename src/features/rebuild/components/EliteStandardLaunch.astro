@@ -1,0 +1,220 @@
+---
+import { LINKS } from '@/features/rebuild/lib/content';
+---
+
+<a
+  class="elite-launch"
+  href={LINKS.eliteStandard}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Join the Elite Standard early-access waitlist"
+>
+  <div class="elite-launch__copy">
+    <p class="elite-launch__status">
+      <span>New product</span>
+      <strong>Waitlist open</strong>
+    </p>
+
+    <h2>Meet Elite Standard — the App That Helps Your Standards Survive Real Life.</h2>
+    <p class="elite-launch__body">
+      A personal operating system that remembers your goals, patterns and commitments — then
+      helps you choose the next clear action when motivation drops or pressure rises.
+    </p>
+
+    <span class="elite-launch__cta">Join the early-access waitlist <i aria-hidden="true">↗</i></span>
+  </div>
+
+  <div class="elite-launch__product" aria-hidden="true">
+    <span class="elite-launch__access">Early access</span>
+    <div class="elite-launch__mark">
+      <i></i><i></i>
+      <img src="/logos/elite-standard.png" alt="" width="112" height="112" />
+    </div>
+    <strong>Elite Standard</strong>
+    <small>Remember · Decide · Follow through</small>
+  </div>
+</a>
+
+<style>
+  .elite-launch {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 0.8fr);
+    margin-block-start: clamp(var(--ma-space-10), 5vw, var(--ma-space-16));
+    overflow: hidden;
+    border: 1px solid var(--ma-border-inverse);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-graphite);
+    box-shadow: var(--ma-shadow-md);
+    color: var(--ma-text-on-inverse);
+    text-decoration: none;
+    transition:
+      border-color var(--ma-duration-standard) var(--ma-ease-standard),
+      box-shadow var(--ma-duration-standard) var(--ma-ease-standard),
+      transform var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .elite-launch:hover,
+  .elite-launch:focus-visible {
+    border-color: color-mix(in srgb, var(--ma-aged-brass) 72%, var(--ma-border-inverse));
+    box-shadow: var(--ma-shadow-lg);
+    transform: translateY(-3px);
+  }
+
+  .elite-launch:focus-visible {
+    outline: none;
+    box-shadow: var(--ma-focus-ring), var(--ma-shadow-lg);
+  }
+
+  .elite-launch__copy {
+    padding: clamp(var(--ma-space-7), 5vw, var(--ma-space-12));
+  }
+
+  .elite-launch__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-3);
+    align-items: center;
+    margin: 0;
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .elite-launch__status strong {
+    padding: var(--ma-space-2) var(--ma-space-3);
+    border: 1px solid color-mix(in srgb, var(--ma-aged-brass) 62%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ma-aged-brass) 14%, transparent);
+    color: var(--ma-bone);
+    font-weight: var(--ma-weight-semibold);
+    line-height: 1;
+  }
+
+  .elite-launch h2 {
+    max-width: 42rem;
+    margin: var(--ma-space-5) 0 0;
+    font-family: var(--ma-font-deck);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.03;
+    text-wrap: balance;
+  }
+
+  .elite-launch__body {
+    max-width: 40rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted-on-inverse);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .elite-launch__cta {
+    display: inline-flex;
+    gap: var(--ma-space-2);
+    align-items: center;
+    margin-block-start: var(--ma-space-7);
+    padding-block-end: 3px;
+    border-block-end: 1px solid color-mix(in srgb, var(--ma-aged-brass) 66%, transparent);
+    color: var(--ma-text-on-inverse);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .elite-launch__cta i {
+    color: var(--ma-aged-brass);
+    font-style: normal;
+  }
+
+  .elite-launch__product {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    min-height: 22rem;
+    padding: var(--ma-space-8);
+    overflow: hidden;
+    border-inline-start: 1px solid var(--ma-border-inverse);
+    background:
+      radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--ma-aged-brass) 18%, transparent), transparent 34%),
+      var(--ma-material-smoked-glass);
+    text-align: center;
+  }
+
+  .elite-launch__access {
+    position: absolute;
+    top: var(--ma-space-6);
+    right: var(--ma-space-6);
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .elite-launch__mark {
+    position: relative;
+    display: grid;
+    width: min(76%, 15rem);
+    aspect-ratio: 1;
+    place-items: center;
+  }
+
+  .elite-launch__mark i {
+    position: absolute;
+    width: 68%;
+    aspect-ratio: 1;
+    border: 1px solid var(--ma-border-inverse);
+    border-radius: 50%;
+  }
+
+  .elite-launch__mark i:nth-child(2) {
+    width: 100%;
+    border-style: dashed;
+    opacity: 0.48;
+  }
+
+  .elite-launch__mark img {
+    position: relative;
+    z-index: 1;
+    width: clamp(84px, 10vw, 112px);
+    height: clamp(84px, 10vw, 112px);
+    border-radius: 50%;
+    box-shadow: 0 0 46px color-mix(in srgb, var(--ma-aged-brass) 30%, transparent);
+  }
+
+  .elite-launch__product > strong {
+    margin-block-start: var(--ma-space-5);
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-2xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  .elite-launch__product > small {
+    margin-block-start: var(--ma-space-2);
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .elite-launch { grid-template-columns: 1fr; }
+
+    .elite-launch__product {
+      min-height: 18rem;
+      border-block-start: 1px solid var(--ma-border-inverse);
+      border-inline-start: 0;
+    }
+
+    .elite-launch__mark { width: min(56%, 13rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .elite-launch { transition: none; }
+  }
+</style>

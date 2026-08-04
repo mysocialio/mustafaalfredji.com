@@ -1,4 +1,5 @@
 ---
+import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import { JAR } from '@/features/home/lib/content';
 
@@ -9,7 +10,7 @@ import { JAR } from '@/features/home/lib/content';
  */
 ---
 
-<section class="jar" aria-labelledby="jar-heading">
+<section class="jar" data-cta-section="jar" aria-labelledby="jar-heading">
   <Container wide>
     <div class="jar__inner">
       <div class="jar__copy">
@@ -21,6 +22,12 @@ import { JAR } from '@/features/home/lib/content';
         <h2 id="jar-heading">{JAR.headline}</h2>
         {JAR.body.map(line => <p class="jar__body">{line}</p>)}
         <p class="jar__close">{JAR.close}</p>
+
+        <div class="jar__actions">
+          <Button href={JAR.cta.href} variant="secondary" data-cta={JAR.cta.id}>
+            {JAR.cta.label}
+          </Button>
+        </div>
       </div>
 
       <figure
@@ -170,6 +177,16 @@ import { JAR } from '@/features/home/lib/content';
     font-family: var(--ma-font-editorial);
     font-size: var(--ma-text-xl);
     letter-spacing: var(--ma-tracking-tight);
+  }
+
+  /* "That's what I bring." is a promise with nothing attached to it, so the
+   * ask belongs directly underneath. Secondary, not primary: the action
+   * primary token is graphite, and so is this band. */
+  .jar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-4);
+    margin-block-start: var(--ma-space-8);
   }
 
   /* ---- The chart ---------------------------------------------------------

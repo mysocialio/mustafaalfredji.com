@@ -125,9 +125,20 @@ At build time the site also emits machine-readable twins of every page:
 
 ## Environment
 
-Every variable is `PUBLIC_*` and inlined at build time — see `.env.example`.
-There is no server runtime, so there are no secrets and no runtime config. When
-adding a variable, update `.env.example` and `src/env.d.ts` together.
+Two kinds of variable, and the difference matters — see `.env.example`.
+
+`PUBLIC_*` values are inlined into the browser bundle at build time, so set
+them in the build environment.
+
+Everything else is a **server secret** read at request time by `/api/apply`
+(`RESEND_API_KEY`, `APPLY_FROM_EMAIL`, `META_CONVERSIONS_API_TOKEN`). These
+live in Cloudflare via `wrangler secret put`, never in the repo. Read them
+through `serverEnv()` in `src/lib/server-env.ts` — never as
+`import.meta.env.SECRET_NAME`, which Vite inlines at build time and which
+silently deletes the surrounding code as dead code. That file explains the
+failure in full.
+
+When adding a variable, update `.env.example` and `src/env.d.ts` together.
 
 ## Deploying
 
@@ -135,7 +146,14 @@ adding a variable, update `.env.example` and `src/env.d.ts` together.
 npm run deploy
 ```
 
-`wrangler.toml` declares an assets-only Worker: no `main`, so Cloudflare serves
-`dist/` straight from the edge and unmatched paths render `404.html` with a
-real 404 status. Because `PUBLIC_*` values are baked in at build time, set them
-in the build environment rather than in `[vars]`.
+Almost every route is still prerendered and served straight from the edge.
+`@astrojs/cloudflare` exists for exactly one route — `POST /api/apply`, which
+opts out with a literal `export const prerender = false` — because it holds the
+Resend key and the Meta CAPI token.
+
+`wrangler.toml` deliberately has no `main`: the adapter injects its own
+entrypoint and the `ASSETS` binding during the build. Prerendered output lands
+in `dist/client/`, which is what `[assets] directory` points at.
+
+New to the deploy, or setting it up again? **`docs/deployment-and-launch.md`**
+is the checklist, including what is still outstanding.

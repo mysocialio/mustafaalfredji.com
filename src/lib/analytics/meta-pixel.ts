@@ -35,6 +35,7 @@ declare global {
 type QueuedEvent = {
   name: string;
   eventId: string;
+  parameters: Record<string, string | number | boolean>;
 };
 
 /** Window event name for firing Meta conversions from anywhere in the UI. */
@@ -98,14 +99,18 @@ export function setMetaAdvancedMatching(next: MetaAdvancedMatching): void {
  * Fire a Meta standard or custom event. Pass a stable `eventId` when you also
  * send a server-side Conversion API event so Meta can dedupe.
  */
-export function trackMetaEvent(name: string, eventId: string): void {
+export function trackMetaEvent(
+  name: string,
+  eventId: string,
+  parameters: Record<string, string | number | boolean> = {},
+): void {
   if (!name || !eventId) return;
   if (!measurementEnabled || !window.fbq || !scriptRequested) {
-    queuedEvents.push({ name, eventId });
+    queuedEvents.push({ name, eventId, parameters });
     return;
   }
   applyAdvancedMatching();
-  window.fbq('track', name, {}, { eventID: eventId });
+  window.fbq('track', name, parameters, { eventID: eventId });
 }
 
 export function disableMetaPixel(): void {
@@ -132,7 +137,7 @@ function flushQueuedEvents(): void {
   const pending = queuedEvents;
   queuedEvents = [];
   for (const event of pending) {
-    window.fbq('track', event.name, {}, { eventID: event.eventId });
+    window.fbq('track', event.name, event.parameters, { eventID: event.eventId });
   }
 }
 

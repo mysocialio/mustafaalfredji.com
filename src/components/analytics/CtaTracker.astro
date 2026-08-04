@@ -1,0 +1,64 @@
+---
+/**
+ * Top-of-funnel instrumentation.
+ *
+ * One delegated listener for every element carrying a `data-cta` identifier.
+ * Autocapture stays off on purpose: a CTA is measured because somebody named
+ * it, not because a click happened to land on it. Both events fired here are
+ * already declared in the catalog — nothing new is invented at the call site.
+ *
+ * No island, no hydration: Astro compiles this to a deferred module script
+ * that shares the layout's single PostHog instance. With the key unset the
+ * vendor chunk is never fetched, so the cost is the listener and nothing more.
+ */
+---
+
+<script>
+  import { EVENTS } from '@/lib/analytics/events';
+  import { trackEvent } from '@/lib/analytics/posthog';
+
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+
+    const el = event.target.closest<HTMLElement>('[data-cta]');
+    if (!el) return;
+
+    const anchor = el.closest('a');
+    const rawHref = anchor?.getAttribute('href') ?? '';
+
+    // In-page jumps have no origin to resolve against, and a malformed href
+    // should lose the destination rather than the whole event.
+    let url: URL | null = null;
+    if (rawHref && !rawHref.startsWith('#')) {
+      try {
+        url = new URL(rawHref, window.location.href);
+      } catch {
+        url = null;
+      }
+    }
+
+    // Section attribution is declared too, with the anchor id as a fallback
+    // so a section that only has an `id` still reports something usable.
+    const section =
+      el.closest<HTMLElement>('[data-cta-section]')?.dataset.ctaSection ??
+      el.closest('section')?.id ??
+      'unknown';
+
+    // Every value is a string — EventProperties allows primitives only.
+    const properties = {
+      cta_id: el.dataset.cta ?? '',
+      location: section,
+      destination: url ? `${url.pathname}${url.search}` : rawHref,
+      intent: url?.searchParams.get('intent') ?? '',
+    };
+
+    void trackEvent(EVENTS.CTA_CLICKED, properties);
+
+    if (url && url.origin !== window.location.origin) {
+      void trackEvent(EVENTS.OUTBOUND_LINK_CLICKED, {
+        ...properties,
+        destination: `${url.host}${url.pathname}`,
+      });
+    }
+  });
+</script>

@@ -1,143 +1,51 @@
 ---
 import LandingHero from '@/components/landing/LandingHero.astro';
-import LandingSection from '@/components/landing/LandingSection.astro';
-import LinkRows from '@/components/landing/LinkRows.astro';
-import NumberedGrid from '@/components/landing/NumberedGrid.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
+import TheManSection from '@/features/home/components/TheManSection.astro';
+import CloseSection from '@/features/rebuild/components/CloseSection.astro';
+import EliteStandardLaunch from '@/features/rebuild/components/EliteStandardLaunch.astro';
+import FitSection from '@/features/rebuild/components/FitSection.astro';
+import OutcomesSection from '@/features/rebuild/components/OutcomesSection.astro';
+import OutcomeStrip from '@/features/rebuild/components/OutcomeStrip.astro';
+import PillarsSection from '@/features/rebuild/components/PillarsSection.astro';
+import RecognitionSection from '@/features/rebuild/components/RecognitionSection.astro';
+import StartingPointsShelf from '@/features/rebuild/components/StartingPointsShelf.astro';
+import { HERO, PAGE } from '@/features/rebuild/lib/content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 /**
- * /rebuild — the consumer transformation page.
+ * /rebuild — one complete personal-transformation journey.
  *
- * Introduces the Elite Standard ecosystem and routes the visitor into the
- * most suitable product, programme or software experience. Launch stub: the
- * Rebuild Assessment routes to /apply until the real assessment ships.
+ * The narrative borrows the proven rhythm of /social-growth: aspiration →
+ * recognition → system → outcomes → routes in → embodied proof → close.
+ * Elite Standard is introduced in the hero while the broader offer set waits
+ * until the visitor understands the five inner pillars and their outer results.
  */
-
-const AREAS = [
-  { title: 'Identity', text: 'Know who you are becoming and what you no longer accept.' },
-  { title: 'Standards', text: 'Define the rules that protect your future decisions.' },
-  { title: 'Self-command', text: 'Act from values rather than temporary emotion.' },
-  {
-    title: 'Life structure',
-    text: 'Align your routines, environment and relationships with the person you are building.',
-  },
-  {
-    title: 'Body',
-    text: 'Develop the strength, discipline and physical presence that reflect your internal standard.',
-  },
-] as const;
-
-const OFFERS = [
-  {
-    title: 'The Standards Reset',
-    description:
-      'Stop restarting every time life becomes difficult. A focused programme for defining your standards and rebuilding consistency.',
-    cta: 'Explore the Standards Reset',
-    href: 'https://elitestandard.ai/standards-reset',
-    external: true,
-  },
-  {
-    title: 'Elite Standard',
-    description:
-      'Turn self-awareness into consistent action. A personal-performance system that remembers your patterns, goals, standards and next moves.',
-    cta: 'Explore Elite Standard',
-    href: 'https://elitestandard.ai',
-    external: true,
-  },
-  {
-    title: 'Elite Body',
-    description:
-      'Build a body that reflects your standards. Structured training, nutrition and progression systems.',
-    cta: 'Explore Elite Body',
-    href: 'https://elitestandard.ai/body',
-    external: true,
-  },
-  {
-    title: 'The Rebuild Programme',
-    description:
-      'Build the next version of yourself with structure and support — identity, self-trust, standards, routines and momentum.',
-    cta: 'Join the Rebuild Programme',
-    href: '/apply?intent=rebuild',
-  },
-] as const;
 ---
 
-<BaseLayout
-  title="Rebuild Yourself — Mustafa Alfredji"
-  description="Strengthen your self-trust, standards, emotional discipline, routines, relationships and body with a system that turns awareness into action."
->
+<BaseLayout title={PAGE.title} description={PAGE.description}>
   <SiteHeader />
   <main id="main-content">
     <LandingHero
-      eyebrow="For people rebuilding who they are"
-      heading="Rebuild Yourself From the Inside Out."
-      lede="Strengthen your self-trust, standards, emotional discipline, routines, relationships and body with a system that turns awareness into action."
-      cta={{ label: 'Discover My Starting Point', href: '/apply?intent=rebuild' }}
-      microcopy="Short application · I read every one"
-    />
+      eyebrow={HERO.eyebrow}
+      heading={HERO.heading}
+      lede={HERO.lede}
+      cta={HERO.cta}
+      secondaryCta={HERO.secondaryCta}
+      microcopy={HERO.microcopy}
+    >
+      <EliteStandardLaunch />
+    </LandingHero>
 
-    <LandingSection heading="You understand the pattern. But you still live inside it.">
-      <div class="rebuild__prose">
-        <p>
-          You may already know why you overgive, lose consistency, abandon
-          your boundaries or return to situations you have outgrown.
-        </p>
-        <p>
-          The problem is no longer awareness. The problem is that the new
-          identity has not yet become a system you can live by.
-        </p>
-      </div>
-    </LandingSection>
-
-    <LandingSection kicker="The method" heading="Rebuild through five connected areas.">
-      <NumberedGrid items={AREAS} />
-    </LandingSection>
-
-    <LandingSection kicker="Ways to start" heading="Pick your starting point.">
-      <LinkRows items={OFFERS} />
-
-      <p class="rebuild__private">
-        A limited number of private implementation engagements are available
-        for people who require more direct support.
-        <a href="/apply?intent=rebuild">Apply for Private Implementation →</a>
-      </p>
-    </LandingSection>
+    <OutcomeStrip />
+    <RecognitionSection />
+    <TheManSection />
+    <PillarsSection />
+    <OutcomesSection />
+    <StartingPointsShelf />
+    <FitSection />
+    <CloseSection />
   </main>
   <SiteFooter />
 </BaseLayout>
-
-<style>
-  .rebuild__prose {
-    max-width: 44rem;
-    margin-block-start: var(--ma-space-6);
-  }
-
-  .rebuild__prose p {
-    margin: 0;
-    color: var(--ma-text-muted);
-    font-size: var(--ma-text-md);
-    line-height: var(--ma-line-relaxed);
-  }
-
-  .rebuild__prose p + p {
-    margin-block-start: var(--ma-space-4);
-  }
-
-  .rebuild__private {
-    max-width: 44rem;
-    margin: var(--ma-space-10) 0 0;
-    color: var(--ma-text-meta);
-    font-size: var(--ma-text-sm);
-    line-height: 1.7;
-  }
-
-  .rebuild__private a {
-    margin-inline-start: var(--ma-space-2);
-    color: var(--ma-text);
-    font-weight: var(--ma-weight-semibold);
-    text-decoration: underline;
-    text-decoration-color: var(--ma-link-decoration);
-  }
-</style>

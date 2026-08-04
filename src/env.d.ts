@@ -3,9 +3,10 @@
 /**
  * Build-time environment variables.
  *
- * Only `PUBLIC_*` values exist here: the site is fully static, so Vite inlines
- * these into the bundle and nothing is read at runtime. Keep in sync with
- * `.env.example`.
+ * `PUBLIC_*` values are inlined into the browser bundle by Vite. The
+ * unprefixed ones below are server-only secrets read by `/api/apply`, the
+ * single server-rendered route — they are baked into the Worker at build time
+ * and must never gain a `PUBLIC_` prefix. Keep in sync with `.env.example`.
  */
 interface ImportMetaEnv {
   /** Canonical origin. Drives canonical links, Open Graph URLs, and sitemap. */
@@ -16,6 +17,21 @@ interface ImportMetaEnv {
   readonly PUBLIC_POSTHOG_HOST: string | undefined;
   /** Meta (Facebook) Pixel ID. Consent-gated; no-op when unset. */
   readonly PUBLIC_META_PIXEL_ID: string | undefined;
+
+  /* --- Server-only: `/api/apply`. Never expose these to the browser. --- */
+
+  /** Resend API key. Without it the application form returns an error. */
+  readonly RESEND_API_KEY: string | undefined;
+  /** Verified Resend sender, e.g. `Mustafa <hello@mustafaalfredji.com>`. */
+  readonly APPLY_FROM_EMAIL: string | undefined;
+  /** Inbox for applications. Defaults to mustafa@mysocial.io. */
+  readonly APPLY_TO_EMAIL: string | undefined;
+  /** Meta Conversions API access token — a write credential for the ad account. */
+  readonly META_CONVERSIONS_API_TOKEN: string | undefined;
+  /** Graph API version for CAPI calls. Defaults to v23.0. */
+  readonly META_GRAPH_API_VERSION: string | undefined;
+  /** Set only while using Events Manager → Test Events. Remove for real traffic. */
+  readonly META_TEST_EVENT_CODE: string | undefined;
 }
 
 interface ImportMeta {

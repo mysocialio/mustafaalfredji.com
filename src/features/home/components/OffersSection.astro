@@ -1,4 +1,5 @@
 ---
+import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import AiLeverageLoop from '@/features/home/components/offers/AiLeverageLoop';
 import SocialRevenueLoop from '@/features/home/components/offers/SocialRevenueLoop';
@@ -15,7 +16,12 @@ import { OFFERS } from '@/features/home/lib/content';
  */
 ---
 
-<section id="offers" class="offers" aria-labelledby="offers-heading">
+<section
+  id="offers"
+  class="offers"
+  data-cta-section="offers"
+  aria-labelledby="offers-heading"
+>
   <Container wide>
     <header class="offers__header">
       <p class="ma-kicker">{OFFERS.kicker}</p>
@@ -78,9 +84,16 @@ import { OFFERS } from '@/features/home/lib/content';
       ))}
     </div>
 
+    <div class="offers__actions">
+      <Button href={OFFERS.cta.href} data-cta={OFFERS.cta.id}>
+        {OFFERS.cta.label}
+      </Button>
+      <p class="offers__actions-microcopy">{OFFERS.cta.microcopy}</p>
+    </div>
+
     <div class="offers__custom">
       <p>{OFFERS.custom.text}</p>
-      <a href={OFFERS.custom.href}>
+      <a href={OFFERS.custom.href} data-cta="offers-custom">
         {OFFERS.custom.cta} <i aria-hidden="true">→</i>
       </a>
     </div>
@@ -297,6 +310,31 @@ import { OFFERS } from '@/features/home/lib/content';
     from {
       opacity: 0;
     }
+  }
+
+  /* ---- The one action ---------------------------------------------------
+   * The three rows above route to reading pages. This routes to the funnel,
+   * so it has to out-rank them: a filled button against three text links,
+   * centred on its own axis with a rule above it separating the two kinds
+   * of choice.
+   * ---------------------------------------------------------------------- */
+
+  /* No rule of its own: the last row's border-bottom already closes the
+   * list, and a second hairline below it reads as an empty box. */
+  .offers__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block-start: clamp(var(--ma-space-10), 5vw, var(--ma-space-14));
+    text-align: center;
+  }
+
+  .offers__actions-microcopy {
+    max-width: 30rem;
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.6;
   }
 
   /* ---- The custom-enquiry strip ----------------------------------------- */

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Five stacked doctrine layers feeding one master brand document">
+  <!-- Quiet Sovereign palette: bone canvas, clay mist layer cards, graphite text
+       bars, one oxblood title and a brass thread as the only accents. -->
+  <rect width="1600" height="900" fill="#F5F1EA"/>
+
+  <!-- The doctrine stack: five layers, stepped like strata -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="5">
+    <g transform="translate(200 168)">
+      <rect width="480" height="96" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="57" fill="#A78450">01</text>
+      <rect x="110" y="30" width="210" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="110" y="60" width="300" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+    <g transform="translate(216 286)">
+      <rect width="480" height="96" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="57" fill="#A78450">02</text>
+      <rect x="110" y="30" width="250" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="110" y="60" width="270" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+    <g transform="translate(232 404)">
+      <rect width="480" height="96" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="57" fill="#A78450">03</text>
+      <rect x="110" y="30" width="180" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="110" y="60" width="320" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+    <g transform="translate(248 522)">
+      <rect width="480" height="96" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="57" fill="#A78450">04</text>
+      <rect x="110" y="30" width="230" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="110" y="60" width="250" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+    <g transform="translate(264 640)">
+      <rect width="480" height="96" rx="14" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="57" fill="#A78450">05</text>
+      <rect x="110" y="30" width="200" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="110" y="60" width="290" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+  </g>
+
+  <!-- The brass thread: the stack compiles into the master file -->
+  <path d="M744 452 H904" stroke="#A78450" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="744" cy="452" r="6" fill="#A78450"/>
+  <path d="M892 440 L910 452 L892 464" fill="none" stroke="#A78450" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- The master document: the only strong-stroked object on the canvas -->
+  <g transform="translate(940 150)">
+    <rect width="500" height="620" rx="20" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+    <text x="60" y="86" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="6">MASTER FILE</text>
+    <!-- oxblood title carries the only emphasis inside the document -->
+    <rect x="60" y="118" width="310" height="26" rx="13" fill="#6B3E38"/>
+    <path d="M60 178 H300" stroke="#A78450" stroke-width="3" stroke-linecap="round"/>
+    <rect x="60" y="212" width="380" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="60" y="246" width="340" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="60" y="280" width="360" height="13" rx="6.5" fill="#3A3E44"/>
+    <path d="M60 330 H440" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="60" y="362" width="300" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="60" y="392" width="350" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="60" y="422" width="270" height="12" rx="6" fill="#CFC6BA"/>
+    <path d="M60 470 H440" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="60" y="502" width="330" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="60" y="532" width="290" height="12" rx="6" fill="#CFC6BA"/>
+  </g>
+</svg>

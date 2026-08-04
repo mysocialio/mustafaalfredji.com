@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+
+import LandingSection from '@/components/landing/LandingSection.astro';
+import bodyVisual from '@/features/rebuild/assets/pillars/body.webp';
+import identityVisual from '@/features/rebuild/assets/pillars/identity.webp';
+import structureVisual from '@/features/rebuild/assets/pillars/life-structure.webp';
+import commandVisual from '@/features/rebuild/assets/pillars/self-command.webp';
+import standardsVisual from '@/features/rebuild/assets/pillars/standards.webp';
+import { PILLARS } from '@/features/rebuild/lib/content';
+
+const PILLAR_VISUALS = {
+  identity: {
+    src: identityVisual,
+    alt: 'A barcode label peeling from a fingerprint, revealing a blue line continuing freely.',
+  },
+  standards: {
+    src: standardsVisual,
+    alt: 'A folding ruler forms a doorway while a blue path continues beyond its threshold.',
+  },
+  command: {
+    src: commandVisual,
+    alt: 'A compass needle holds its direction while a nearby magnet pulls loose particles aside.',
+  },
+  structure: {
+    src: structureVisual,
+    alt: 'Scattered musical notes become a coherent phrase when they enter a five-line staff.',
+  },
+  body: {
+    src: bodyVisual,
+    alt: 'Fingerprint ridges rise into the outline of an upright human torso.',
+  },
+} as const;
+---
+
+<LandingSection kicker={PILLARS.kicker} heading={PILLARS.heading}>
+  <p class="pillars__lede">{PILLARS.lede}</p>
+
+  <ol class="pillars">
+    {PILLARS.items.map((item, index) => {
+      const visual = PILLAR_VISUALS[item.graphic];
+
+      return (
+        <li>
+          <div class="pillars__head">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+          </div>
+
+          <figure class="pillars__visual">
+            <Image
+              src={visual.src}
+              alt={visual.alt}
+              widths={[520, 760, 1040]}
+              sizes="(max-width: 620px) calc(100vw - 4rem), (max-width: 900px) 50vw, 34vw"
+              format="webp"
+              quality={86}
+            />
+          </figure>
+
+          <p class="pillars__text">{item.text}</p>
+          <p class="pillars__result"><span>Creates</span> {item.result}</p>
+        </li>
+      );
+    })}
+  </ol>
+
+  <p class="pillars__close">{PILLARS.close}</p>
+</LandingSection>
+
+<style>
+  .pillars__lede {
+    max-width: 48rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--ma-space-4);
+    margin: clamp(var(--ma-space-8), 4vw, var(--ma-space-12)) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillars li {
+    display: flex;
+    grid-column: span 2;
+    min-height: 27rem;
+    flex-direction: column;
+    padding: clamp(var(--ma-space-6), 3vw, var(--ma-space-8));
+    overflow: hidden;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+  }
+
+  .pillars li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .pillars__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ma-space-4);
+  }
+
+  .pillars__head > span {
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .pillars h3 {
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.1;
+  }
+
+  .pillars__visual {
+    aspect-ratio: 4 / 3;
+    margin-block: var(--ma-space-8);
+    overflow: hidden;
+    border: 1px solid var(--ma-border-subtle);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-bg);
+  }
+
+  .pillars__visual :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pillars__text {
+    margin: 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.65;
+  }
+
+  .pillars__result {
+    margin: auto 0 0;
+    padding-block-start: var(--ma-space-6);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .pillars__result span {
+    margin-inline-end: var(--ma-space-2);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .pillars__close {
+    max-width: 42rem;
+    margin: clamp(var(--ma-space-10), 5vw, var(--ma-space-14)) auto 0;
+    color: var(--ma-text-muted);
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 900px) {
+    .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pillars li,
+    .pillars li:nth-child(-n + 2) { grid-column: span 1; }
+    .pillars li:last-child { grid-column: 1 / -1; min-height: 23rem; }
+  }
+
+  @media (max-width: 620px) {
+    .pillars { grid-template-columns: 1fr; }
+    .pillars li,
+    .pillars li:last-child { grid-column: auto; min-height: 0; }
+  }
+</style>

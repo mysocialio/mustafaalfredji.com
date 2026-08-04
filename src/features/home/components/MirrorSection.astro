@@ -1,8 +1,10 @@
 ---
-import { RiOpenaiFill } from 'react-icons/ri';
-import { SiClaude, SiCursor, SiGooglegemini } from 'react-icons/si';
+import { Image } from 'astro:assets';
 
 import Container from '@/components/ui/Container.astro';
+import businessIntelligenceFlow from '@/features/home/assets/mirror/business-intelligence-flow-v2.png';
+import personalBrandValueToPaid from '@/features/home/assets/mirror/personal-brand-value-to-paid.png';
+import yourselfBackwardPull from '@/features/home/assets/mirror/yourself-backward-pull.png';
 import { MIRROR } from '@/features/home/lib/content';
 
 /**
@@ -19,15 +21,20 @@ import { MIRROR } from '@/features/home/lib/content';
  */
 const loopStations = MIRROR.loop.stations;
 
-const TOOLS = [
-  { name: 'Claude', Icon: SiClaude },
-  { name: 'ChatGPT', Icon: RiOpenaiFill },
-  { name: 'Gemini', Icon: SiGooglegemini },
-  { name: 'Cursor', Icon: SiCursor },
-];
+const MIRROR_VISUALS = {
+  streak: yourselfBackwardPull,
+  path: personalBrandValueToPaid,
+  tools: businessIntelligenceFlow,
+} as const;
+
 ---
 
-<section id="mirror" class="mirror" aria-labelledby="mirror-heading">
+<section
+  id="mirror"
+  class="mirror"
+  data-cta-section="mirror"
+  aria-labelledby="mirror-heading"
+>
   <Container wide>
     <header class="mirror__header">
       <p class="ma-kicker">{MIRROR.kicker}</p>
@@ -57,59 +64,25 @@ const TOOLS = [
     <div class="mirror__vignettes">
       {MIRROR.vignettes.map(vignette => (
         <article>
-          <p class="vignette__label">{vignette.label}</p>
+          <figure class="vignette__image">
+            <Image
+              src={MIRROR_VISUALS[vignette.graphic]}
+              alt={vignette.alt}
+              widths={[480, 760, 1200]}
+              sizes="(max-width: 900px) calc(100vw - 3rem), 58vw"
+              format="webp"
+              quality={84}
+            />
+          </figure>
 
-          {vignette.graphic === 'streak' && (
-            <div class="gfx gfx--streak" aria-hidden="true">
-              <div class="streak">
-                {Array.from({ length: 14 }).map((_, i) => (
-                  <i class:list={[i < 8 && 'is-kept', i === 8 && 'is-miss']}></i>
-                ))}
-              </div>
-              <div class="gfx__meta">
-                <span>Day 1</span>
-                <span class="gfx__meta-alert">Day 9 · restart</span>
-              </div>
-            </div>
-          )}
-
-          {vignette.graphic === 'path' && (
-            <div class="gfx gfx--path" aria-hidden="true">
-              <div class="path">
-                <i class="path__rail path__rail--built"></i>
-                <i class="path__rail path__rail--missing"></i>
-                <i class="path__node path__node--value"></i>
-                <i class="path__node path__node--seen"></i>
-                <i class="path__node path__node--paid"></i>
-                <i class="path__pulse path__pulse--short"></i>
-                <i class="path__pulse path__pulse--far"></i>
-              </div>
-              <div class="gfx__meta">
-                <span>Value</span>
-                <span>Seen</span>
-                <span class="gfx__meta-alert">Paid</span>
-              </div>
-            </div>
-          )}
-
-          {vignette.graphic === 'tools' && (
-            <div class="gfx gfx--tools" aria-hidden="true">
-              <div class="tools__chips">
-                {TOOLS.map(tool => (
-                  <span class="tools__chip" title={tool.name}>
-                    <tool.Icon size={15} />
-                  </span>
-                ))}
-              </div>
-              <div class="tools__meter"><i></i></div>
-              <div class="gfx__meta">
-                <span>Bottleneck</span>
-                <span class="gfx__meta-alert">Same as last year</span>
-              </div>
-            </div>
-          )}
-
-          <p class="vignette__text">{vignette.text}</p>
+          <div class="vignette__copy">
+            <p class="vignette__label">{vignette.label}</p>
+            <h3>{vignette.headline}</h3>
+            <p class="vignette__text">{vignette.text}</p>
+            <a class="vignette__cta" href={vignette.cta.href} data-cta={vignette.cta.id}>
+              {vignette.cta.label} <i aria-hidden="true">→</i>
+            </a>
+          </div>
         </article>
       ))}
     </div>
@@ -283,19 +256,29 @@ const TOOLS = [
 
   .mirror__vignettes {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--ma-space-4);
+    gap: var(--ma-space-8);
     margin-block-start: clamp(var(--ma-space-12), 6vw, var(--ma-space-16));
   }
 
   .mirror__vignettes article {
-    display: flex;
-    flex-direction: column;
-    padding: var(--ma-space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+    min-height: clamp(25rem, 34vw, 31rem);
+    overflow: hidden;
     border: 1px solid var(--ma-border);
     border-radius: var(--ma-radius-lg);
     background: var(--ma-surface-raised);
-    box-shadow: var(--ma-shadow-xs);
+  }
+
+  .mirror__vignettes article:nth-child(even) .vignette__image {
+    order: 2;
+  }
+
+  .vignette__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(var(--ma-space-7), 4vw, var(--ma-space-12));
   }
 
   .vignette__label {
@@ -307,12 +290,71 @@ const TOOLS = [
     text-transform: uppercase;
   }
 
-  .vignette__text {
-    margin: var(--ma-space-5) 0 0;
+  .vignette__copy h3 {
+    max-width: 18ch;
+    margin: var(--ma-space-4) 0 0;
     font-family: var(--ma-font-editorial);
-    font-size: var(--ma-text-lg);
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
     letter-spacing: var(--ma-tracking-tight);
-    line-height: 1.35;
+    line-height: 1.02;
+  }
+
+  .vignette__image {
+    overflow: hidden;
+    background: var(--ma-surface-sunken);
+  }
+
+  .vignette__image :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .vignette__text {
+    max-width: 34rem;
+    margin: var(--ma-space-5) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  /* The card names a problem; this is where it stops being rhetorical.
+   * `align-self` keeps the anchor at its own width inside the flex column
+   * instead of stretching the full card. */
+  .vignette__cta {
+    display: inline-flex;
+    align-items: baseline;
+    align-self: flex-start;
+    gap: var(--ma-space-2);
+    margin-block-start: var(--ma-space-6);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+    text-underline-offset: 0.25em;
+  }
+
+  .vignette__cta i {
+    color: var(--ma-detail-strong);
+    font-style: normal;
+    transition: transform var(--ma-duration-fast) var(--ma-ease-exit);
+  }
+
+  .vignette__cta:hover i {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vignette__cta i {
+      transition: none;
+    }
+
+    .vignette__cta:hover i {
+      transform: none;
+    }
   }
 
   .gfx {
@@ -998,6 +1040,80 @@ const TOOLS = [
     }
   }
 
+  /* The narrow layout becomes a timeline. Its stage markers still carry the
+   * cycle: one marker expands at a time, then the return label warms as the
+   * loop closes. Nothing is hidden, so the pattern remains legible at rest. */
+  @keyframes mobile-stage-plan {
+    0%,
+    18%,
+    100% {
+      background: var(--ma-detail-strong);
+      box-shadow: none;
+      transform: scale(1);
+    }
+
+    5%,
+    14% {
+      background: var(--ma-detail);
+      box-shadow: 0 0 0 5px var(--ma-detail-tint);
+      transform: scale(1.55);
+    }
+  }
+
+  @keyframes mobile-stage-effort {
+    0%,
+    20%,
+    45%,
+    100% {
+      background: var(--ma-detail-strong);
+      box-shadow: none;
+      transform: scale(1);
+    }
+
+    27%,
+    41% {
+      background: var(--ma-info);
+      box-shadow: 0 0 0 5px var(--ma-info-tint);
+      transform: scale(1.55);
+    }
+  }
+
+  @keyframes mobile-stage-busy {
+    0%,
+    45%,
+    70%,
+    100% {
+      background: var(--ma-detail-strong);
+      box-shadow: none;
+      transform: scale(1);
+    }
+
+    52%,
+    66% {
+      background: var(--ma-graphite-70);
+      box-shadow: 0 0 0 5px var(--ma-graphite-06);
+      transform: scale(1.55);
+    }
+  }
+
+  @keyframes mobile-stage-restart {
+    0%,
+    70%,
+    86%,
+    100% {
+      background: var(--ma-detail-strong);
+      box-shadow: none;
+      transform: scale(1);
+    }
+
+    76%,
+    83% {
+      background: var(--ma-emotion);
+      box-shadow: 0 0 0 5px var(--ma-emotion-tint);
+      transform: scale(1.55);
+    }
+  }
+
   /* The streak wave. The calendar is always complete; a brightness pulse
    * re-walks days 1–8 (delays stagger it — safe now, because nothing has
    * to happen in unison) and breaks against day 9. */
@@ -1245,8 +1361,25 @@ const TOOLS = [
    * -------------------------------------------------------------------- */
 
   @media (max-width: 900px) {
-    .mirror__vignettes {
+    .mirror__vignettes article {
       grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .mirror__vignettes article:nth-child(even) .vignette__image {
+      order: 0;
+    }
+
+    .vignette__image {
+      aspect-ratio: 4 / 3;
+    }
+
+    .vignette__copy {
+      padding: var(--ma-space-7) var(--ma-space-6) var(--ma-space-8);
+    }
+
+    .vignette__copy h3 {
+      max-width: 22ch;
     }
   }
 
@@ -1326,6 +1459,24 @@ const TOOLS = [
       content: '↺';
       font-size: var(--ma-text-md);
       line-height: 1;
+    }
+  }
+
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .mirror__loop li:nth-child(1)::before {
+      animation: mobile-stage-plan 12s var(--ma-ease-standard) infinite;
+    }
+
+    .mirror__loop li:nth-child(2)::before {
+      animation: mobile-stage-effort 12s var(--ma-ease-standard) infinite;
+    }
+
+    .mirror__loop li:nth-child(3)::before {
+      animation: mobile-stage-busy 12s var(--ma-ease-standard) infinite;
+    }
+
+    .mirror__loop li:nth-child(4)::before {
+      animation: mobile-stage-restart 12s var(--ma-ease-standard) infinite;
     }
   }
 </style>

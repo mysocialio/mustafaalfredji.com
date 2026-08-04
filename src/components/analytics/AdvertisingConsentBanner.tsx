@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import {
   readAdvertisingConsent,
@@ -17,12 +17,17 @@ const choiceButton =
  *
  * Hidden when no pixel id is configured, or when a choice is already stored.
  * Consent is written client-side — this site has no server runtime.
+ *
+ * While it is on screen it publishes its own height as `--ma-bottom-inset` on
+ * the root element, so anything else pinned to the bottom of the viewport — the
+ * /apply action bar, for one — can sit clear of it instead of underneath it.
  */
 export default function AdvertisingConsentBanner() {
   const [choice, setChoice] = useState<Choice>(null);
   const [ready, setReady] = useState(false);
   const [managing, setManaging] = useState(false);
   const [pending, setPending] = useState(false);
+  const bannerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!isMetaPixelConfigured()) {
@@ -32,6 +37,34 @@ export default function AdvertisingConsentBanner() {
     setChoice(readAdvertisingConsent());
     setReady(true);
   }, []);
+
+  /**
+   * Track the rendered height rather than hardcoding one — "Manage
+   * preferences" expands the panel, and the copy wraps differently on a narrow
+   * screen. Cleared on unmount so the inset disappears with the banner.
+   */
+  useEffect(() => {
+    const node = bannerRef.current;
+    const root = document.documentElement;
+    if (!node) {
+      root.style.removeProperty('--ma-bottom-inset');
+      return;
+    }
+
+    const publish = () => {
+      // 12px matches the banner's own `bottom-3` offset.
+      root.style.setProperty('--ma-bottom-inset', `${Math.ceil(node.offsetHeight) + 12}px`);
+    };
+
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--ma-bottom-inset');
+    };
+  }, [ready, choice, managing]);
 
   const save = (next: AdvertisingConsentChoice) => {
     setPending(true);
@@ -44,6 +77,7 @@ export default function AdvertisingConsentBanner() {
 
   return (
     <section
+      ref={bannerRef}
       className="fixed inset-x-3 bottom-3 z-300 mx-auto max-w-[720px] rounded-ma-lg border border-ma-line bg-ma-paper/95 p-4 shadow-ma-md backdrop-blur-xl sm:p-5"
       role="region"
       aria-label="Cookie choices"

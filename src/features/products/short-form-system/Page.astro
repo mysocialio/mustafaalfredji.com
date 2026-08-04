@@ -1,0 +1,14 @@
+---
+import ProductPage from '../shared/ProductPage.astro';
+import { CARDS } from '../catalog';
+import { PRODUCT } from './content';
+
+/**
+ * /products/short-form-system — checkout page for the short-form video
+ * course, the most complete product of the social-growth lane. Cross-sells
+ * the Hook Vault (deepens the hooks module) and the Blueprint (the strategy
+ * layer above the video system).
+ */
+---
+
+<ProductPage product={PRODUCT} others={[CARDS.hookVault, CARDS.socialMediaBlueprint]} />

@@ -1,0 +1,317 @@
+---
+import Container from '@/components/ui/Container.astro';
+import { HEALING } from '@/features/rebuild/lib/content';
+---
+
+<section id="healing" class="healing" aria-labelledby="healing-heading">
+  <Container wide>
+    <header class="healing__intro">
+      <div class="healing__title">
+        <p class="ma-kicker">{HEALING.kicker}</p>
+        <h2 id="healing-heading">{HEALING.heading}</h2>
+      </div>
+      <p>{HEALING.lede}</p>
+    </header>
+
+    <div class="healing__story" aria-label="How pain becomes a pattern, and how to stop carrying it forward">
+      <div class="healing__path healing__path--old">
+        <p class="healing__label">{HEALING.oldStory.label}</p>
+        <ol>
+          {HEALING.oldStory.steps.map((step, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')} · {step.label}</span>
+              <strong>{step.text}</strong>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="healing__truth">
+        <span aria-hidden="true">≠</span>
+        <p>{HEALING.distinction}</p>
+      </div>
+
+      <div class="healing__path healing__path--new">
+        <p class="healing__label">{HEALING.recovery.label}</p>
+        <ol>
+          {HEALING.recovery.steps.map((step, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')} · {step.label}</span>
+              <strong>{step.text}</strong>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <footer class="healing__ending">
+      <p class="healing__close">{HEALING.close}</p>
+      <p class="healing__scope">{HEALING.scope}</p>
+    </footer>
+  </Container>
+</section>
+
+<style>
+  .healing {
+    padding-block: clamp(var(--ma-space-14), 7vw, var(--ma-space-20));
+    border-block: 1px solid var(--ma-border);
+    background: var(--ma-surface-subtle);
+  }
+
+  .healing__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(20rem, 1.08fr);
+    gap: clamp(var(--ma-space-10), 7vw, var(--ma-space-20));
+    align-items: end;
+    max-width: 76rem;
+    margin-inline: auto;
+  }
+
+  .healing__title h2 {
+    max-width: 36rem;
+    margin: var(--ma-space-4) 0 0;
+    font-size: var(--ma-type-h2-size);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+    text-wrap: balance;
+  }
+
+  .healing__intro > p:not(.ma-kicker) {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .healing__story {
+    max-width: 76rem;
+    margin: clamp(var(--ma-space-12), 6vw, var(--ma-space-16)) auto 0;
+    border-block: 1px solid var(--ma-border);
+  }
+
+  .healing__path {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.38fr) minmax(0, 1.62fr);
+    gap: clamp(var(--ma-space-8), 5vw, var(--ma-space-14));
+    padding-block: clamp(var(--ma-space-7), 3.5vw, var(--ma-space-10));
+  }
+
+  .healing__path--old {
+    color: var(--ma-emotion);
+  }
+
+  .healing__path--new {
+    color: var(--ma-info);
+  }
+
+  .healing__label {
+    margin: 0;
+    color: currentColor;
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .healing__path ol {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(var(--ma-space-7), 4vw, var(--ma-space-12));
+    margin: 0;
+    padding: 0;
+    color: var(--ma-text);
+    list-style: none;
+  }
+
+  .healing__path ol::before {
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline: 4px 0;
+    height: 1px;
+    background: var(--ma-border);
+    content: '';
+  }
+
+  .healing__path li {
+    position: relative;
+    padding-block-start: var(--ma-space-6);
+  }
+
+  .healing__path li::before {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--ma-surface-subtle);
+    border-radius: 50%;
+    background: var(--ma-emotion);
+    box-shadow: 0 0 0 1px var(--ma-emotion);
+    content: '';
+  }
+
+  .healing__path--new li::before {
+    background: var(--ma-info);
+    box-shadow: 0 0 0 1px var(--ma-info);
+  }
+
+  .healing__path li > span,
+  .healing__path li > strong {
+    display: block;
+  }
+
+  .healing__path li > span {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .healing__path li > strong {
+    max-width: 14rem;
+    margin-block-start: var(--ma-space-3);
+    font-family: var(--ma-font-editorial);
+    font-size: clamp(1.35rem, 2.25vw, 2rem);
+    font-weight: var(--ma-weight-regular);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .healing__truth {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.32fr) minmax(0, 1.68fr);
+    gap: clamp(var(--ma-space-7), 5vw, var(--ma-space-14));
+    align-items: center;
+    margin-inline: calc(var(--ma-space-5) * -1);
+    padding: clamp(var(--ma-space-8), 4vw, var(--ma-space-12)) var(--ma-space-5);
+    background: var(--ma-graphite);
+    color: var(--ma-text-on-inverse);
+  }
+
+  .healing__truth span {
+    color: color-mix(in srgb, var(--ma-emotion) 76%, var(--ma-bone));
+    font-family: var(--ma-font-deck);
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    line-height: 0.7;
+  }
+
+  .healing__truth p {
+    max-width: 42rem;
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: clamp(1.9rem, 4.2vw, 3.7rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .healing__ending {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr);
+    gap: clamp(var(--ma-space-10), 8vw, var(--ma-space-24));
+    align-items: end;
+    max-width: 76rem;
+    margin: clamp(var(--ma-space-12), 5vw, var(--ma-space-16)) auto 0;
+  }
+
+  .healing__close {
+    max-width: 47rem;
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: clamp(1.75rem, 3vw, 2.8rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .healing__scope {
+    max-width: 29rem;
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 820px) {
+    .healing__intro,
+    .healing__path,
+    .healing__truth,
+    .healing__ending {
+      grid-template-columns: 1fr;
+    }
+
+    .healing__path,
+    .healing__truth,
+    .healing__intro {
+      gap: var(--ma-space-6);
+    }
+
+    .healing__intro > p:not(.ma-kicker) {
+      max-width: 42rem;
+    }
+
+    .healing__truth span {
+      font-size: 4rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .healing {
+      padding-block: var(--ma-space-14);
+    }
+
+    .healing__intro {
+      gap: var(--ma-space-5);
+    }
+
+    .healing__story {
+      margin-block-start: var(--ma-space-10);
+    }
+
+    .healing__path {
+      gap: var(--ma-space-5);
+      padding-block: var(--ma-space-7);
+    }
+
+    .healing__path ol {
+      grid-template-columns: 1fr;
+      gap: var(--ma-space-6);
+    }
+
+    .healing__path ol::before {
+      inset-block: 4px 0;
+      inset-inline: 4px auto;
+      width: 1px;
+      height: auto;
+    }
+
+    .healing__path li {
+      padding-block-start: 0;
+      inset-inline-start: 0;
+      padding-inline-start: var(--ma-space-7);
+    }
+
+    .healing__path li > strong {
+      max-width: none;
+    }
+
+    .healing__truth {
+      gap: var(--ma-space-4);
+      margin-inline: calc(var(--ma-space-3) * -1);
+      padding: var(--ma-space-8) var(--ma-space-5);
+    }
+
+    .healing__truth p {
+      font-size: clamp(1.9rem, 9vw, 2.6rem);
+    }
+
+    .healing__ending {
+      gap: var(--ma-space-8);
+      margin-block-start: var(--ma-space-10);
+    }
+  }
+</style>

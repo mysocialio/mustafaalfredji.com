@@ -4,22 +4,21 @@ import Container from '@/components/ui/Container.astro';
 import { CLOSE } from '@/features/home/lib/content';
 
 /**
- * The final ask. Two framings of the same action, side by side, both
- * routing to the application — with a quiet three-line reassurance
- * underneath tying back to the three ways to work together.
+ * The final ask. One button — an earlier version offered two labels pointing
+ * at the same URL, which reads as a decision without giving anything to
+ * decide between. The reassurance beneath it is what `/apply` actually does.
  */
 ---
 
-<section class="close" aria-labelledby="close-heading">
+<section class="close" data-cta-section="close" aria-labelledby="close-heading">
   <Container>
     <div class="close__inner">
       <h2 id="close-heading">{CLOSE.headline}</h2>
       <p class="close__body">{CLOSE.body}</p>
 
       <div class="close__actions">
-        <Button href={CLOSE.primaryCta.href}>{CLOSE.primaryCta.label}</Button>
-        <Button href={CLOSE.secondaryCta.href} variant="secondary">
-          {CLOSE.secondaryCta.label}
+        <Button href={CLOSE.primaryCta.href} data-cta={CLOSE.primaryCta.id}>
+          {CLOSE.primaryCta.label}
         </Button>
       </div>
 

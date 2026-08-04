@@ -15,11 +15,29 @@ export const LINKS = {
   founderGrowth: '/social-growth/founders',
   ai: '/ai',
   aiBlueprint: '/ai/blueprint',
-  unignorable: '/social-growth/products/unignorable',
+  products: '/products',
   standardsReset: 'https://elitestandard.ai/standards-reset',
   eliteStandard: 'https://elitestandard.ai',
   eliteBody: 'https://elitestandard.ai/body',
   mysocial: 'https://mysocial.io',
+} as const;
+
+/**
+ * The one action this page repeats. `/apply` resolves `?intent=` through
+ * `resolveIntent()` in the funnel content module and starts the visitor on
+ * step 2 with their lane already chosen — so a segmented CTA is still the
+ * same single conversion, just one question shorter.
+ *
+ * The slugs below are matched against `INTENTS[].slugs`, never invented.
+ */
+export const APPLY_CTA_LABEL = 'Tell Me What You’re Building';
+
+export const APPLY = {
+  generic: LINKS.apply,
+  rebuild: '/apply?intent=rebuild',
+  socialGrowth: '/apply?intent=social-growth',
+  ai: '/apply?intent=ai',
+  custom: '/apply?intent=custom',
 } as const;
 
 export const PAGE = {
@@ -30,14 +48,28 @@ export const PAGE = {
 
 /* ---- Section 1 — The Hero ------------------------------------------------ */
 
+/**
+ * The headline is the page's spine made visible: its three clauses map 1:1
+ * onto the three Mirror cards and the three Offers rows below, so a visitor
+ * who reads nothing else still knows which lane is theirs.
+ *
+ * The microcopy describes what the form actually does — under 30 seconds,
+ * read personally, answered within two business days. Risk reduction is only
+ * worth writing when it is a promise that can be kept.
+ */
 export const HERO = {
-  kicker: 'Mustafa Alfredji — Founder, Strategist, Builder',
-  headline: 'You’re Capable of More. Make It Show.',
-  lede: 'Build elite standards, greater demand, and smarter systems — for your life, your personal brand, or your business.',
-  primaryCta: { label: 'Work With Me', href: LINKS.apply },
+  /**
+   * One line per sentence, forced rather than left to wrap — natural reflow
+   * at in-between widths broke a sentence across two lines (e.g. "Build
+   * Yourself." then "Build Your" / "Brand. Build" / "Your Business."),
+   * which reads as noise instead of the three-lane structure it's naming.
+   */
+  headline: ['Build Yourself.', 'Build Your Brand.', 'Build Your Business.'],
+  lede: 'I’ve built all three from zero. Now I build the systems that do it for you — standards that hold, a brand that creates demand, and AI leverage inside your business.',
+  primaryCta: { label: APPLY_CTA_LABEL, href: APPLY.generic },
   secondaryCta: { label: 'See What I Offer', href: '#offers' },
   microcopy:
-    'One short application. No sales call unless there’s a real fit. I read every one.',
+    'Two taps and your email — under 30 seconds. I read every one myself and reply within two business days.',
 } as const;
 
 /* ---- Section 2 — The Scale strip ---------------------------------------- */
@@ -53,29 +85,6 @@ export const PROOF_STRIP = [
   { value: 'Since 15', label: 'Building creator businesses and technology' },
 ] as const;
 
-/* ---- Section 2b — Recognition: who this is for --------------------------- */
-
-/**
- * The visitor recognises themselves before the page names the problem.
- * Deliberately elevating, not diagnosing — they are capable and ambitious
- * already; what's missing is visibility, not identity.
- */
-export const RECOGNITION = {
-  kicker: 'Who this is for',
-  headline: 'This is for people who know there is more in them.',
-  lead: 'You Do Not Need More Potential.',
-  intro: 'You may already be intelligent, ambitious and disciplined.',
-  items: [
-    'But ability without the right standard becomes inconsistency.',
-    'Attention without a system becomes noise.',
-    'Ambition inside a slow business becomes frustration.',
-  ],
-  closing: [
-    'You are not here to become someone else.',
-    'You are here to make what is already in you show.',
-  ],
-} as const;
-
 /* ---- Section 3 — The Mirror: three vignettes ---------------------------- */
 
 export const MIRROR = {
@@ -87,21 +96,36 @@ export const MIRROR = {
     stations: ['New plan', 'Big effort', 'Life gets busy', 'Start over'],
     returnLabel: '…and back to Monday',
   },
+  /**
+   * Each vignette carries its own link because each one names a different
+   * lane, and `/apply` can be told which lane before the visitor arrives.
+   * All three must have a `cta` — the `graphic` literal union only narrows
+   * while the array stays uniform.
+   */
   vignettes: [
     {
       label: 'Yourself',
       graphic: 'streak',
+      headline: 'You keep getting pulled back.',
       text: 'You know what to do. But old habits, emotions or distractions keep pulling you back.',
+      alt: 'A woman walking forward while an anchor tied to her ankle pulls behind her.',
+      cta: { label: 'Fix this with me', href: APPLY.rebuild, id: 'mirror-rebuild' },
     },
     {
       label: 'Your personal brand',
       graphic: 'path',
+      headline: 'Your expertise is not becoming demand.',
       text: 'You may be excellent at what you do. But without a strategy, people either never see you — or see you and never pay.',
+      alt: 'A person, their content and their audience flowing through a central system toward a payment card.',
+      cta: { label: 'Fix this with me', href: APPLY.socialGrowth, id: 'mirror-social-growth' },
     },
     {
       label: 'Your business',
       graphic: 'tools',
-      text: 'Your business wants to grow. But slow tools, repeated work and messy systems are holding it back.',
+      headline: 'Your business is working harder than it should.',
+      text: 'Your business does not need more tools. It needs a better system—one that turns your knowledge, workflows and operations into real AI leverage.',
+      alt: 'Business documents, customer data and tasks flowing into a central organising system and out as one clear stream.',
+      cta: { label: 'Fix this with me', href: APPLY.ai, id: 'mirror-ai' },
     },
   ],
   closing: 'Sometimes you do not need to work harder. You need a better way.',
@@ -117,6 +141,8 @@ export const JAR = {
     'A clear plan, an outside eye, and a system that keeps you consistent — that’s what actually gets you there.',
   ],
   close: 'That’s what I bring.',
+  /** Sits on the inverse band — primary is graphite on graphite, so secondary. */
+  cta: { label: APPLY_CTA_LABEL, href: APPLY.generic, id: 'jar-primary' },
   chart: {
     label: 'Same effort, three months later',
     alone: 'On your own',
@@ -148,7 +174,7 @@ export const PATTERNS = {
       index: '03',
       name: 'Nobody sees your work',
       tell: 'You’re great at what you do, but your reach doesn’t show it.',
-      antidote: { label: 'UNIGNORABLE', href: LINKS.unignorable, external: false },
+      antidote: { label: 'Digital Products', href: LINKS.products, external: false },
     },
     {
       index: '04',
@@ -217,10 +243,21 @@ export const OFFERS = {
       href: LINKS.ai,
     },
   ],
+  /**
+   * The three rows above route to reading pages. This is the row that routes
+   * to the funnel, so it has to out-rank them visually or the section reads
+   * as four competing actions instead of one.
+   */
+  cta: {
+    label: APPLY_CTA_LABEL,
+    href: APPLY.generic,
+    id: 'offers-primary',
+    microcopy: 'Not sure which one? Say so — I’ll tell you where to start.',
+  },
   custom: {
     text: 'Looking for a brand collaboration, event, podcast, partnership, investment opportunity or something unusual?',
     cta: 'Submit a Custom Enquiry',
-    href: '/apply?intent=custom',
+    href: APPLY.custom,
   },
 } as const;
 
@@ -259,146 +296,6 @@ export const METHOD = {
     },
   ],
   closing: 'Advice changes what you know. Systems change what you do.',
-} as const;
-
-/* ---- Section 7 — The Arsenal -------------------------------------------- */
-
-export const ARSENAL = {
-  kicker: 'Ways to work with me',
-  headline: 'Pick the level of help you want.',
-  intro:
-    'Start tonight with a $99 system, use the software free, or work with me directly. Same methods, three price levels.',
-  columns: [
-    {
-      label: 'Do it with a system',
-      items: [
-        {
-          name: 'The Standards Reset',
-          price: '$99',
-          description:
-            '14 days to lock in the one habit you keep dropping. Simple daily steps, lifetime access.',
-          cta: { label: 'Start My Reset', href: LINKS.standardsReset, external: true },
-        },
-        {
-          name: 'UNIGNORABLE',
-          price: '$199',
-          description:
-            'The complete Instagram playbook for organic reach — positioning, hooks, content, and turning followers into customers. The exact strategy behind 24M quarterly views.',
-          cta: { label: 'Make Me Unignorable', href: LINKS.unignorable, external: false },
-        },
-      ],
-    },
-    {
-      label: 'Do it with software',
-      items: [
-        {
-          name: 'Elite Standard',
-          price: 'Free to start',
-          description:
-            'An AI app that tracks your standards and goals — and keeps you consistent on the days motivation fails.',
-          cta: { label: 'Start Free', href: LINKS.eliteStandard, external: true },
-        },
-        {
-          name: 'MySocial',
-          price: 'Free to start',
-          description:
-            'Gives AI a memory of your content, audience, and voice — so your drafts sound like you and every post builds on the last.',
-          cta: { label: 'Try MySocial', href: LINKS.mysocial, external: true },
-        },
-      ],
-    },
-    {
-      label: 'Do it with me',
-      items: [
-        {
-          name: 'Private work',
-          price: 'By application',
-          description:
-            'Work with me directly on your personal brand, your AI strategy, or your personal system. Limited spots — the application is how I choose.',
-          cta: { label: 'Apply', href: LINKS.apply, external: false },
-        },
-      ],
-    },
-  ],
-  microcopy: 'Not sure where to start?',
-  microcopyCta: { label: 'Take the 3-Minute Quiz', href: LINKS.pattern },
-} as const;
-
-/* ---- Section 8 — The Three Doors ---------------------------------------- */
-
-export const DOORS = {
-  headline: 'What do you want to grow?',
-  items: [
-    {
-      index: '01',
-      headline: 'Build habits and standards that stick.',
-      recognition: [
-        'You know what to do — you’re just not doing it consistently.',
-        'You’ve restarted more times than you can count.',
-        'You want structure, not another motivational video.',
-      ],
-      promise:
-        'Work with me to build your standards and your daily system — so consistency stops depending on how you feel.',
-      exits: [
-        {
-          label: 'Start tonight, on your own',
-          text: 'The Standards Reset — 14 days, one habit, $99. Or start free with the Elite Standard app.',
-          cta: { label: 'Start My Reset', href: LINKS.standardsReset, external: true },
-        },
-        {
-          label: 'Or work with me directly',
-          text: 'Private coaching and implementation, by application.',
-          cta: { label: 'Apply for Private Work', href: LINKS.apply, external: false },
-        },
-      ],
-    },
-    {
-      index: '02',
-      headline: 'Grow your reach — and turn it into customers.',
-      recognition: [
-        'You’re excellent at your work, but not enough people know it.',
-        'You post, but it doesn’t grow your following or your sales.',
-        'You want organic reach that fits who you are.',
-      ],
-      promise:
-        'Work with me on your personal branding strategy: positioning, a content system, and a clear path from views to customers.',
-      exits: [
-        {
-          label: 'Start tonight, on your own',
-          text: 'UNIGNORABLE — the complete Instagram playbook, $199. Add MySocial so every post builds on the last.',
-          cta: { label: 'Make Me Unignorable', href: LINKS.unignorable, external: false },
-        },
-        {
-          label: 'Or build it with me',
-          text: 'Positioning, content system, and conversion path, done together. By application.',
-          cta: { label: 'Apply for Brand Strategy', href: LINKS.founderGrowth, external: false },
-        },
-      ],
-    },
-    {
-      index: '03',
-      headline: 'Make AI actually work in your business.',
-      recognition: [
-        'You bought the AI tools. The work isn’t faster.',
-        'Your team’s knowledge lives in people’s heads.',
-        'You need a strategy, not another subscription.',
-      ],
-      promise:
-        'I map where AI genuinely saves you time and money, then build the systems — automations, knowledge, products — that you own.',
-      exits: [
-        {
-          label: 'It starts with a strategy, not a tool',
-          text: 'The AI Strategy Blueprint: we find the real leverage first, then build only what moves the needle.',
-          cta: { label: 'Request a Blueprint', href: LINKS.aiBlueprint, external: false },
-        },
-        {
-          label: 'Running a one-person business?',
-          text: 'MySocial may be all the system you need.',
-          cta: { label: 'See MySocial', href: LINKS.mysocial, external: true },
-        },
-      ],
-    },
-  ],
 } as const;
 
 /* ---- Section 9 — Expanded commercial proof: The Evidence Archive ---------- */
@@ -484,7 +381,13 @@ export const PROOF = {
   },
   validation: {
     brandsLabel: 'Experience across leading brands and agencies',
-    investorsLabel: 'Backed by',
+  },
+  /** Fires at the peak-credibility moment: straight after the logos. */
+  cta: {
+    label: APPLY_CTA_LABEL,
+    href: APPLY.generic,
+    id: 'proof-primary',
+    microcopy: 'Tell me where you are. I’ll tell you what I’d do first.',
   },
 } as const;
 
@@ -526,15 +429,21 @@ export const MAN = {
 
 /* ---- Section 11 — The Close ---------------------------------------------- */
 
+/**
+ * One button. The previous version offered two labels pointing at the same
+ * URL, which reads as a choice and costs a beat of hesitation without
+ * offering anything to choose between.
+ *
+ * The reassurance lines are the ones `/apply` actually keeps.
+ */
 export const CLOSE = {
   headline: 'Ready to Make It Show?',
   body: 'Choose the part of your life, your name or your business you are no longer willing to leave beneath its potential.',
-  primaryCta: { label: 'Choose Your Next Move', href: LINKS.apply },
-  secondaryCta: { label: 'Work With Mustafa', href: LINKS.apply },
+  primaryCta: { label: APPLY_CTA_LABEL, href: APPLY.generic, id: 'close-primary' },
   reassurance: [
-    'Products when you want to move alone.',
-    'Systems when you need better infrastructure.',
-    'Direct access when the problem requires my eyes on it.',
+    'Read by me, not a sales team.',
+    'Private by default.',
+    'A reply within two business days — fit or no fit.',
   ],
 } as const;
 
@@ -720,27 +629,3 @@ export const BRAND_PROOF = {
   items: BRAND_LOGOS,
 } as const;
 
-export const INVESTOR_LOGOS: readonly BrandLogo[] = [
-  {
-    name: 'Niclas Mollin',
-    src: '/logos/investors/niclas-mollin.jpeg',
-    alt: 'Niclas Mollin, angel investor',
-    kind: 'photo',
-  },
-  {
-    name: 'Jon Hauksson',
-    src: '/logos/investors/jon-hauksson.png',
-    alt: 'Jon Hauksson, angel investor',
-    kind: 'photo',
-  },
-  {
-    name: 'Fast Track Capital',
-    src: '/logos/clients/fast-track-capital.png',
-    alt: 'Fast Track Capital logo',
-  },
-  {
-    name: 'Sam Invest',
-    src: '/logos/clients/sam-invest.svg',
-    alt: 'Sam Invest logo',
-  },
-];

@@ -9,10 +9,35 @@
       "autoPort": true
     },
     {
+      "name": "astro-dev-node24",
+      "runtimeExecutable": "/Users/mustafaalfredji/.nvm/versions/node/v24.18.0/bin/node",
+      "runtimeArgs": ["node_modules/.bin/astro", "dev"],
+      "port": 4321,
+      "autoPort": true
+    },
+    {
       "name": "astro-preview",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "preview", "--", "--port", "4517"],
       "port": 4517
+    },
+    {
+      "name": "astro-preview-alt",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--port", "4630"],
+      "port": 4630
+    },
+    {
+      "name": "astro-preview-2",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--port", "4742"],
+      "port": 4742
+    },
+    {
+      "name": "astro-preview-3",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--port", "4855"],
+      "port": 4855
     }
   ]
 }

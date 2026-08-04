@@ -1,0 +1,128 @@
+---
+import LandingSection from '@/components/landing/LandingSection.astro';
+import { START } from '@/features/social-growth/lib/content';
+
+/** The altitude shelf: product, software, strategy, VIP — four ways in. */
+---
+
+<LandingSection kicker={START.kicker} heading={START.heading}>
+  <div class="start">
+    {START.items.map(item => (
+      <article>
+        <h3>{item.name}</h3>
+        <p class="start__heading">{item.heading}</p>
+        <p class="start__text">{item.text}</p>
+        <p class="start__best">
+          <strong>Best for:</strong> {item.bestFor}
+        </p>
+        <a
+          href={item.cta.href}
+          target={item.cta.external ? '_blank' : undefined}
+          rel={item.cta.external ? 'noopener noreferrer' : undefined}
+        >
+          {item.cta.label}
+          <i aria-hidden="true">{item.cta.external ? '↗' : '→'}</i>
+        </a>
+      </article>
+    ))}
+  </div>
+</LandingSection>
+
+<style>
+  .paths > a > span i,
+  .start a i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+  /* ---- The start shelf: four altitudes ----------------------------------- */
+  .start {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-block-start: var(--ma-space-10);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-sm);
+    overflow: hidden;
+  }
+  .start article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--ma-space-7) var(--ma-space-6);
+  }
+  .start article + article {
+    border-left: 1px solid var(--ma-border);
+  }
+  .start h3 {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+  .start__heading {
+    margin: var(--ma-space-4) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.2;
+  }
+  .start__text {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.6;
+  }
+  .start__best {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.6;
+  }
+  .start__best strong {
+    font-weight: var(--ma-weight-semibold);
+  }
+  .start a {
+    margin-block-start: auto;
+    padding-block-start: var(--ma-space-5);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+  /* ---- Responsive --------------------------------------------------------- */
+  @media (max-width: 1080px) {
+    .start {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .start article + article {
+      border-left: 0;
+    }
+
+    .start article:nth-child(even) {
+      border-left: 1px solid var(--ma-border);
+    }
+
+    .start article:nth-child(n + 3) {
+      border-top: 1px solid var(--ma-border);
+    }
+  }
+  @media (max-width: 760px) {
+    .start {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .start article:nth-child(even) {
+      border-left: 0;
+    }
+
+    .start article + article {
+      border-top: 1px solid var(--ma-border);
+    }
+  }
+</style>

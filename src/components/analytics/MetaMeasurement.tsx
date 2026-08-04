@@ -24,8 +24,16 @@ export default function MetaMeasurement() {
     if (readAdvertisingConsent() === 'allow') loadMetaPixel();
 
     const onMetaEvent = (event: Event) => {
-      const detail = (event as CustomEvent<{ name: string; eventId: string }>).detail;
-      if (detail?.name && detail.eventId) trackMetaEvent(detail.name, detail.eventId);
+      const detail = (
+        event as CustomEvent<{
+          name: string;
+          eventId: string;
+          parameters?: Record<string, string | number | boolean>;
+        }>
+      ).detail;
+      if (detail?.name && detail.eventId) {
+        trackMetaEvent(detail.name, detail.eventId, detail.parameters);
+      }
     };
 
     const onConsentChanged = (event: Event) => {

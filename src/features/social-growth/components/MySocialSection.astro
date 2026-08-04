@@ -1,0 +1,628 @@
+---
+import {
+  FiBarChart2,
+  FiBookmark,
+  FiFileText,
+  FiMessageCircle,
+  FiMic,
+  FiPlayCircle,
+  FiTag,
+} from 'react-icons/fi';
+
+import LandingSection from '@/components/landing/LandingSection.astro';
+import NumberedGrid from '@/components/landing/NumberedGrid.astro';
+import Button from '@/components/ui/Button.astro';
+import { MYSOCIAL } from '@/features/social-growth/lib/content';
+import { AI_TOOLS, PLATFORMS } from '@/features/social-growth/lib/graphics';
+
+/**
+ * The intake, drawn as an hourglass.
+ *
+ * Every channel you publish on, and everything they produce, narrowing into
+ * the one mark that holds it — and opening back out to the three assistants
+ * that read from it. The waist of the glass is the product: that is the
+ * argument, and it is why the wordmark sits at the pinch rather than off to
+ * one side.
+ *
+ * It runs top to bottom in five tiers — channels, the rail that collects
+ * them, the things themselves, the taper, the fan-out — on one 9s clock, so
+ * a channel firing, its material landing, the mark answering and an
+ * assistant taking delivery are all the same event seen four times.
+ *
+ * This is the substance behind the hub two sections up. That one is the
+ * schematic — five channels, a core, three agents. This one names what
+ * actually moves through it.
+ */
+const REMEMBER_ICONS = [
+  FiPlayCircle,
+  FiFileText,
+  FiMessageCircle,
+  FiBarChart2,
+  FiBookmark,
+  FiMic,
+  FiTag,
+];
+
+const REMEMBERS = MYSOCIAL.remembers.map((label, i) => ({
+  label,
+  Icon: REMEMBER_ICONS[i] ?? FiBookmark,
+}));
+
+/** The vendors — seven of them, so the row reads as "all of them". */
+const CHANNELS = [
+  PLATFORMS.instagram,
+  PLATFORMS.tiktok,
+  PLATFORMS.youtube,
+  PLATFORMS.linkedin,
+  PLATFORMS.threads,
+  PLATFORMS.x,
+  PLATFORMS.facebook,
+];
+
+/**
+ * The geometry, derived rather than eyeballed — this is the whole trick to
+ * the connections being exact.
+ *
+ * Both rows are CSS grids with `justify-items: center`, so a chip's centre
+ * sits at exactly (n + 0.5) / count of the width. The rails are drawn in
+ * stretched SVGs using the same percentages for x, so a rail's endpoint and
+ * the chip it serves are the same number, not two numbers that look close.
+ * The rail blocks carry no margin, so y = 0 is the row's bottom edge and
+ * y = height is the core's edge — every line lands on something real.
+ */
+const CYCLE = 9;
+const IN_H = 36;
+const OUT_H = 32;
+
+const centreX = (n: number, count: number) => +(((n + 0.5) / count) * 100).toFixed(3);
+
+/** Straight down out of the channel, then a single bend into the core. */
+const inRail = (i: number, count: number) => {
+  const x = centreX(i, count);
+  return `M${x} 0 C ${x} ${IN_H * 0.58}, 50 ${IN_H * 0.42}, 50 ${IN_H}`;
+};
+
+/** And the mirror on the way out: down out of the core, then out to its own. */
+const outRail = (j: number) => {
+  const x = centreX(j, 3);
+  return `M50 0 C 50 ${OUT_H * 0.5}, ${x} ${OUT_H * 0.42}, ${x} ${OUT_H}`;
+};
+
+/** A rider's window as a fraction of the cycle, for SMIL keyTimes. */
+const window_ = (start: number, travel: number) => ({
+  s: +(start / CYCLE).toFixed(4),
+  e: +((start + travel) / CYCLE).toFixed(4),
+});
+
+/** Each channel leaves as its own chip fires; all seven are in by 2.1s. */
+const IN_RIDERS = CHANNELS.map((channel, i) => ({
+  tint: channel.tint,
+  d: inRail(i, CHANNELS.length),
+  ...window_(i * 0.2, 0.9),
+}));
+
+/** And the answer goes back out, one assistant at a time. */
+const OUT_RIDERS = AI_TOOLS.map((_tool, j) => ({
+  d: outRail(j),
+  ...window_(4.9 + j * 0.25, 0.7),
+}));
+---
+
+<LandingSection kicker={MYSOCIAL.kicker} heading={MYSOCIAL.heading}>
+  <p class="mysocial__intro">{MYSOCIAL.intro}</p>
+
+  <p class="mysocial__label">{MYSOCIAL.remembersLabel}</p>
+
+  <div class="intake" aria-hidden="true">
+    {/* The channels you publish on. */}
+    <div class="intake__channels">
+      {CHANNELS.map((channel, i) => (
+        <span class="intake__vendor" style={`--tint: ${channel.tint}; --i: ${i}`} title={channel.name}>
+          <channel.Icon />
+        </span>
+      ))}
+    </div>
+
+    {/* Every one of them into the core — each rider in its channel's hue. */}
+    <svg class="intake__in" viewBox={`0 0 100 ${IN_H}`} preserveAspectRatio="none">
+      {IN_RIDERS.map((rail, i) => (
+        <path id={`in-${i}`} class="intake__rail" d={rail.d} />
+      ))}
+      {IN_RIDERS.map((rail, i) => (
+        <path class="intake__rider" style={`--tint: ${rail.tint}`} d="M0 0 L0.01 0" opacity="0">
+          <animateMotion
+            dur={`${CYCLE}s`}
+            repeatCount="indefinite"
+            keyPoints="0;0;1;1"
+            keyTimes={`0;${rail.s};${rail.e};1`}
+            calcMode="linear"
+          >
+            <mpath href={`#in-${i}`} />
+          </animateMotion>
+          <animate
+            attributeName="opacity"
+            dur={`${CYCLE}s`}
+            repeatCount="indefinite"
+            values="0;0;1;1;0;0"
+            keyTimes={`0;${rail.s};${(rail.s + 0.012).toFixed(4)};${(rail.e - 0.012).toFixed(4)};${rail.e};1`}
+          />
+        </path>
+      ))}
+    </svg>
+
+    {/* The core: the mark, and everything it is holding. */}
+    <div class="intake__core">
+      <img
+        class="intake__brand"
+        src="/logos/mysocial-logo-black.png"
+        alt=""
+        width="176"
+        height="36"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="intake__things">
+        {REMEMBERS.map((item, i) => (
+          <span style={`--i: ${i}`}>
+            <i>
+              <item.Icon size={14} />
+            </i>
+            <b>{item.label}</b>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    {/* And back out to the three that read from it. */}
+    <svg class="intake__out" viewBox={`0 0 100 ${OUT_H}`} preserveAspectRatio="none">
+      {OUT_RIDERS.map((rail, j) => (
+        <path id={`out-${j}`} class="intake__rail" d={rail.d} />
+      ))}
+      {OUT_RIDERS.map((rail, j) => (
+        <path class="intake__rider intake__rider--out" d="M0 0 L0.01 0" opacity="0">
+          <animateMotion
+            dur={`${CYCLE}s`}
+            repeatCount="indefinite"
+            keyPoints="0;0;1;1"
+            keyTimes={`0;${rail.s};${rail.e};1`}
+            calcMode="linear"
+          >
+            <mpath href={`#out-${j}`} />
+          </animateMotion>
+          <animate
+            attributeName="opacity"
+            dur={`${CYCLE}s`}
+            repeatCount="indefinite"
+            values="0;0;1;1;0;0"
+            keyTimes={`0;${rail.s};${(rail.s + 0.012).toFixed(4)};${(rail.e - 0.012).toFixed(4)};${rail.e};1`}
+          />
+        </path>
+      ))}
+    </svg>
+
+    <div class="intake__agents">
+      {AI_TOOLS.map((tool, j) => (
+        <span class="intake__agent" style={`--j: ${j}`}>
+          <span class="intake__chip" title={tool.name}>
+            <tool.Icon size={15} />
+          </span>
+          <b>{tool.name}</b>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="gfx__meta intake__meta" aria-hidden="true">
+    <span>Everything you publish</span>
+    <span class="gfx__meta-good">Never resets</span>
+  </div>
+
+  <p class="mysocial__label">{MYSOCIAL.helpsLabel}</p>
+  <NumberedGrid items={MYSOCIAL.helps} columns={2} />
+
+  <div class="action-row">
+    <Button href={MYSOCIAL.cta.href} target="_blank">{MYSOCIAL.cta.label}</Button>
+    <a
+      class="action-row__secondary"
+      href={MYSOCIAL.secondaryCta.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {MYSOCIAL.secondaryCta.label} ↗
+    </a>
+  </div>
+</LandingSection>
+
+<style>
+  .gfx__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: var(--ma-space-3);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+  .gfx__meta-good {
+    color: var(--ma-detail-strong);
+  }
+  /* ---- MySocial ---------------------------------------------------------- */
+  .mysocial__intro,
+  .vip__intro {
+    max-width: 44rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+  .mysocial__label {
+    margin: var(--ma-space-10) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+  .vip__builds span {
+    padding: 4px 12px;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-pill);
+    background: var(--ma-surface-raised);
+    color: var(--ma-text);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+  /* ---- The intake --------------------------------------------------------
+   * Channels in, the core, assistants out. Every connection is exact because
+   * nothing here is positioned by eye: the two chip rows are grids centring
+   * their items, the two rail blocks are stretched SVGs using those same
+   * centres for x, and neither rail block carries a margin — so y = 0 is the
+   * row's bottom edge and y = height is the core's edge.
+   * ------------------------------------------------------------------------ */
+  .intake {
+    --intake-chip: 30px;
+    --intake-icon: 14px;
+    --intake-in: 40px;
+    --intake-out: 34px;
+
+    margin-block-start: var(--ma-space-6);
+  }
+  /* The diagram takes the section's own measure, not the text measure — it is
+   * a figure, like the numbered grid below it, so it spans the full container
+   * and shares that left and right edge exactly, rather than sitting in a
+   * 44rem column with the right third of the section empty. */
+  @media (min-width: 60rem) {
+    .intake {
+      --intake-chip: 36px;
+      --intake-icon: 16px;
+      --intake-in: 54px;
+      --intake-out: 46px;
+    }
+  }
+  .intake__channels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    justify-items: center;
+  }
+  /* Each vendor in its own hue — the same rule the hub and the rain follow,
+   * sourced once from PLATFORMS. */
+  .intake__vendor {
+    display: grid;
+    place-items: center;
+    width: var(--intake-chip);
+    height: var(--intake-chip);
+    border: 1px solid color-mix(in srgb, var(--tint) 32%, var(--ma-border));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tint) 7%, var(--ma-surface-raised));
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--tint);
+  }
+  .intake__vendor :global(svg) {
+    width: var(--intake-icon);
+    height: var(--intake-icon);
+  }
+  /* No margins on these two, ever — the whole geometry depends on it. */
+  .intake__in,
+  .intake__out {
+    display: block;
+    width: 100%;
+    margin: 0;
+    fill: none;
+  }
+  /* The viewBox stays fixed while the rendered height changes with the
+   * breakpoint: the stage stretches, the percentages do not, so the
+   * connections stay exact at every size. */
+  .intake__in {
+    height: var(--intake-in);
+  }
+  .intake__out {
+    height: var(--intake-out);
+  }
+  .intake__rail {
+    stroke: var(--ma-border-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  /* Zero-length round-capped strokes, so a rider stays a circle however far
+   * the stage stretches. In: each channel's own hue, because what arrives is
+   * still theirs. Out: brass, because what leaves has been made worth more. */
+  .intake__rider {
+    stroke: var(--tint, var(--ma-info));
+    stroke-width: 6;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .intake__rider--out {
+    stroke: var(--ma-detail-strong);
+  }
+  /* The core is a real node, not a floating wordmark: the rails terminate on
+   * its edge. It holds the mark and, under it, everything the mark is
+   * holding — which is what makes the list an inventory rather than a
+   * caption. */
+  .intake__core {
+    padding: var(--ma-space-7) var(--ma-space-7) var(--ma-space-8);
+    border: 1px solid color-mix(in srgb, var(--ma-info) 22%, var(--ma-border));
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+  }
+  .intake__brand {
+    display: block;
+    width: clamp(176px, 18vw, 232px);
+    height: auto;
+    margin-inline: auto;
+  }
+  /* The inventory. auto-fit is what makes this device-aware without a stack
+   * of breakpoints: four across on a desktop, three on a tablet, one on a
+   * phone — the labels always get a column wide enough to stay on one or two
+   * lines, and the panel uses whatever width it is given. */
+  /* Seven items want four columns, not five: at four every label fits on one
+   * line, the rows come out even, and the single empty cell lands bottom
+   * right where a list is expected to end. auto-fit gave five and left three
+   * holes with half the labels wrapping — technically responsive, visually
+   * ragged. So the column counts are chosen, and each step down happens at
+   * the width where the longest label would otherwise break. */
+  .intake__things {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ma-space-5) var(--ma-space-6);
+    margin-block-start: var(--ma-space-7);
+    padding-block-start: var(--ma-space-7);
+    border-block-start: 1px solid var(--ma-border);
+  }
+  /* Each step up happens at the width where the next column count still
+   * clears the longest label ("Analytics and past results", 255px with its
+   * mark) on one line — measured, not guessed. */
+  @media (min-width: 41rem) {
+    .intake__things {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 66rem) {
+    .intake__things {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 86rem) {
+    .intake__things {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .intake__things span {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  /* Squares for the artifacts, circles for the actors — that is the only
+   * thing telling you the middle row is stuff rather than someone. */
+  .intake__things i {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-xs);
+    background: var(--ma-surface-sunken);
+    color: var(--ma-graphite-70);
+  }
+  .intake__things b {
+    color: var(--ma-text-muted);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-wide);
+    line-height: var(--ma-line-snug);
+  }
+  .intake__agents {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .intake__agent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .intake__chip {
+    display: grid;
+    place-items: center;
+    width: calc(var(--intake-chip) + 2px);
+    height: calc(var(--intake-chip) + 2px);
+    border: 1px solid color-mix(in srgb, var(--ma-detail) 55%, var(--ma-border));
+    border-radius: 50%;
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+    color: var(--ma-detail-strong);
+  }
+  .intake__chip :global(svg) {
+    width: var(--intake-icon);
+    height: var(--intake-icon);
+  }
+  .intake__agent b {
+    margin-block-start: 8px;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+  .intake__meta {
+    max-width: none;
+  }
+  /* SMIL runs regardless of media queries, so reduced motion hides the
+   * riders — the wired diagram is the complete story. */
+  @media (prefers-reduced-motion: reduce) {
+    .intake__rider {
+      display: none;
+    }
+  }
+  /* One 9s clock. Each channel fires at 0.2s intervals and its rider is in
+   * the core 0.9s later — all seven are home by 2.1s. The core's contents
+   * then light in order (2.3–4.1s), the mark answers at 4.4s, and the answer
+   * goes back out from 4.9s, each assistant's chip lighting at the exact
+   * moment its rider lands: 5.6s, 5.85s, 6.1s.
+   *
+   * The SMIL keyTimes are computed from this same CYCLE in the frontmatter,
+   * which is what keeps the riders and the CSS on one timeline instead of
+   * two that drift. */
+  @media (prefers-reduced-motion: no-preference) {
+    .intake__vendor {
+      animation: vendor-send 9s var(--ma-ease-standard) infinite;
+      animation-delay: calc(var(--i) * 0.2s);
+    }
+
+    .intake__things i,
+    .intake__things b {
+      animation: 9s var(--ma-ease-standard) infinite;
+      animation-delay: calc(2.3s + var(--i) * 0.3s);
+    }
+
+    .intake__things i {
+      animation-name: thing-take;
+    }
+
+    .intake__things b {
+      animation-name: thing-read;
+    }
+
+    .intake__core {
+      animation: core-hold 9s var(--ma-ease-standard) 4.4s infinite;
+    }
+
+    .intake__brand {
+      animation: brand-hold 9s var(--ma-ease-standard) 4.4s infinite;
+    }
+
+    .intake__chip {
+      animation: agent-take 9s var(--ma-ease-standard) infinite;
+      animation-delay: calc(5.6s + var(--j) * 0.25s);
+    }
+  }
+  /* A channel hands something over. */
+  @keyframes vendor-send {
+    0%,
+    8%,
+    100% {
+      border-color: color-mix(in srgb, var(--tint) 32%, var(--ma-border));
+      box-shadow: var(--ma-shadow-xs);
+      transform: translateY(0);
+    }
+
+    2.5% {
+      border-color: var(--tint);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 12%, transparent);
+      transform: translateY(-2px);
+    }
+  }
+  /* Something in the core is added to: its mark takes the slate of the
+   * system doing work, and its name comes up to full strength with it. */
+  @keyframes thing-take {
+    0%,
+    9%,
+    100% {
+      border-color: var(--ma-border);
+      background: var(--ma-surface-sunken);
+      color: var(--ma-graphite-70);
+      transform: translateY(0);
+    }
+
+    3% {
+      border-color: color-mix(in srgb, var(--ma-info) 45%, var(--ma-border));
+      background: color-mix(in srgb, var(--ma-info) 10%, var(--ma-surface-raised));
+      color: var(--ma-info-strong);
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes thing-read {
+    0%,
+    9%,
+    100% {
+      color: var(--ma-text-muted);
+    }
+
+    3% {
+      color: var(--ma-text);
+    }
+  }
+  /* The core holds all of it, and says so. */
+  @keyframes core-hold {
+    0%,
+    14%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-info) 22%, var(--ma-border));
+      box-shadow: var(--ma-shadow-xs);
+    }
+
+    4% {
+      border-color: color-mix(in srgb, var(--ma-detail) 60%, var(--ma-border));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--ma-detail) 10%, transparent);
+    }
+  }
+  /* The mark answers with it. */
+  @keyframes brand-hold {
+    0%,
+    12%,
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+      transform: translateY(0);
+    }
+
+    4% {
+      filter: drop-shadow(0 2px 7px color-mix(in srgb, var(--ma-detail) 16%, transparent));
+      transform: translateY(-2px);
+    }
+  }
+  /* And the assistant takes delivery. */
+  @keyframes agent-take {
+    0%,
+    14%,
+    100% {
+      border-color: color-mix(in srgb, var(--ma-detail) 55%, var(--ma-border));
+      box-shadow: var(--ma-shadow-xs);
+      transform: translateY(0);
+    }
+
+    4% {
+      border-color: var(--ma-detail-strong);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--ma-detail) 13%, transparent);
+      transform: translateY(-2px);
+    }
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ma-space-5);
+    margin-block-start: var(--ma-space-10);
+  }
+  .action-row__secondary {
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+</style>

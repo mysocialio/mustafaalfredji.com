@@ -147,8 +147,10 @@
 
 .ma-kicker {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   width: max-content;
+  max-width: 100%;
   color: var(--ma-text-meta);
   font-size: var(--ma-text-xs);
   font-weight: var(--ma-weight-semibold);

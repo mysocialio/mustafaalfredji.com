@@ -8,6 +8,13 @@
 export const EVENTS = {
   CTA_CLICKED: 'cta_clicked',
   OUTBOUND_LINK_CLICKED: 'outbound_link_clicked',
+  /* /apply funnel. Step metadata only — never the applicant's own words. */
+  APPLY_STARTED: 'apply_started',
+  /* Fires on arrival at each step, so drop-off is measurable per question. */
+  APPLY_STEP_VIEWED: 'apply_step_viewed',
+  APPLY_STEP_COMPLETED: 'apply_step_completed',
+  APPLY_ERROR: 'apply_error',
+  APPLY_SUBMITTED: 'apply_submitted',
 } as const;
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];

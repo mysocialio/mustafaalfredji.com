@@ -1,0 +1,99 @@
+---
+import LandingSection from '@/components/landing/LandingSection.astro';
+import { FIT } from '@/features/rebuild/lib/content';
+---
+
+<LandingSection kicker={FIT.kicker} heading={FIT.heading}>
+  <div class="fit">
+    {FIT.items.map((item, index) => (
+      <details open={index === 0}>
+        <summary>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <strong>{item.question}</strong>
+          <i aria-hidden="true"></i>
+        </summary>
+        <p>{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</LandingSection>
+
+<style>
+  .fit {
+    max-width: 54rem;
+    margin-block-start: clamp(var(--ma-space-10), 5vw, var(--ma-space-14));
+    border-block-start: 1px solid var(--ma-border);
+  }
+
+  .fit details {
+    border-block-end: 1px solid var(--ma-border);
+  }
+
+  .fit summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--ma-space-4);
+    align-items: center;
+    padding-block: var(--ma-space-6);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .fit summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fit summary > span {
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .fit summary strong {
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.25;
+  }
+
+  .fit summary i {
+    position: relative;
+    width: 14px;
+    height: 14px;
+  }
+
+  .fit summary i::before,
+  .fit summary i::after {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--ma-text);
+    content: '';
+  }
+
+  .fit summary i::after {
+    transform: rotate(90deg);
+    transition: transform var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .fit details[open] summary i::after {
+    transform: rotate(0deg);
+  }
+
+  .fit details > p {
+    max-width: 44rem;
+    margin: calc(-1 * var(--ma-space-2)) 0 0;
+    padding: 0 0 var(--ma-space-7) calc(var(--ma-space-4) + 2ch);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fit summary i::after { transition: none; }
+  }
+</style>

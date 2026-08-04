@@ -2,62 +2,61 @@
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import Container from '@/components/ui/Container.astro';
+import ApplyForm from '@/features/funnel/components/ApplyForm';
+import { COPY } from '@/features/funnel/lib/content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 /**
- * The custom application page. Interim implementation: every option is a
- * pre-addressed email until the structured form ships. Deep links from the
- * offer pages carry `?intent=` so the matching option is highlighted —
- * `data-intents` holds the space-separated intent slugs each option answers.
+ * /apply — the site's single conversion surface.
+ *
+ * Every offer page routes here with `?intent=`, and the form reads it: a
+ * visitor arriving from the AI sprint page has already answered "what do you
+ * want to discuss" by clicking, so the form starts on question two rather
+ * than asking them the same thing twice.
+ *
+ * The page itself stays prerendered like everything else. Only `POST
+ * /api/apply` runs on a server, because it holds the Resend key and the Meta
+ * CAPI token.
  */
-const OPTIONS = [
-  { label: 'Rebuilding yourself', intents: 'rebuild' },
-  { label: 'Social growth', intents: 'social-growth growth-blueprint social-system' },
-  { label: 'MySocial VIP', intents: 'vip' },
-  { label: 'AI transformation', intents: 'ai ai-blueprint ai-sprint' },
-  { label: 'Custom AI system', intents: 'custom-ai' },
-  { label: 'Brand collaboration', intents: 'collab' },
-  { label: 'Event or speaking opportunity', intents: 'speaking' },
-  { label: 'Podcast or media', intents: 'media' },
-  { label: 'Strategic partnership', intents: 'partnership' },
-  { label: 'Investment opportunity', intents: 'investment' },
-  { label: 'Other', intents: 'custom other' },
-];
-
-const mailto = (label: string) =>
-  `mailto:mustafa@mysocial.io?subject=${encodeURIComponent(`Enquiry — ${label}`)}`;
 ---
 
 <BaseLayout
-  title="Apply — Mustafa Alfredji"
-  description="Tell me what you are trying to build — rebuilding yourself, social growth, AI transformation, or something more unusual — and I'll tell you the right next step."
+  title="Apply"
+  description="Tell Mustafa Alfredji what you need in under 30 seconds and get an honest personal reply about the right next step."
 >
   <SiteHeader />
   <main id="main-content">
     <section class="apply">
       <Container wide>
-        <p class="ma-kicker">The application</p>
-        <h1>Tell me what you’re trying to build.</h1>
-        <p class="apply__lede">
-          Whether it fits one of the main offers or it’s something more
-          unusual, give me enough context to work out the right next step. I
-          read every enquiry myself, and I answer honestly.
-        </p>
-
-        <div class="apply__options">
-          <p class="apply__question">What would you like to discuss?</p>
-          <div class="apply__grid" data-apply-options>
-            {OPTIONS.map(option => (
-              <a href={mailto(option.label)} data-intents={option.intents}>
-                {option.label} <i aria-hidden="true">→</i>
-              </a>
+        <header class="apply__hero">
+          <h1>{COPY.heading}</h1>
+          <p class="apply__lede">{COPY.lede}</p>
+          <ul class="apply__assurances" aria-label="Application expectations">
+            {COPY.assurances.map(item => (
+              <li>{item}</li>
             ))}
-          </div>
-          <small>
-            Each option opens a pre-addressed email — tell me where you are and
-            what you’re aiming for. No sales call unless there’s a real fit.
-          </small>
+          </ul>
+        </header>
+
+        <div class="apply__form">
+          <ApplyForm client:load />
         </div>
+
+        <section class="apply__process" aria-labelledby="apply-process-title">
+          <div class="apply__process-heading">
+            <p class="ma-kicker">After you apply</p>
+            <h2 id="apply-process-title">A clear next step, not a sales funnel.</h2>
+          </div>
+          <ol>
+            {COPY.process.map((item, index) => (
+              <li>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
       </Container>
     </section>
   </main>
@@ -66,96 +65,670 @@ const mailto = (label: string) =>
 
 <style>
   .apply {
+    position: relative;
     min-height: calc(100svh - var(--ma-nav-height));
-    padding-block: clamp(var(--ma-space-16), 8vw, var(--ma-space-24));
+    overflow: hidden;
+    padding-block: clamp(var(--ma-space-8), 3vw, var(--ma-space-12));
+    background:
+      radial-gradient(
+        ellipse 56% 24% at 50% 0%,
+        color-mix(in srgb, var(--ma-clay-mist) 70%, transparent),
+        transparent 72%
+      ),
+      var(--ma-surface-canvas);
+  }
+
+  .apply__hero {
+    max-width: 58rem;
+    margin-inline: auto;
+    text-align: center;
   }
 
   .apply h1 {
-    max-width: 56rem;
-    margin: var(--ma-space-5) 0 0;
-    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    max-width: 15ch;
+    margin: var(--ma-space-5) auto 0;
+    font-size: clamp(2.65rem, 5vw, 4.4rem);
     letter-spacing: var(--ma-tracking-display);
     line-height: var(--ma-line-display);
+    text-wrap: balance;
   }
 
   .apply__lede {
-    max-width: 44rem;
-    margin: var(--ma-space-6) 0 0;
+    max-width: 43rem;
+    margin: var(--ma-space-5) auto 0;
     color: var(--ma-text-muted);
     font-size: var(--ma-text-lg);
     line-height: var(--ma-line-relaxed);
   }
 
-  .apply__options {
-    margin-block-start: clamp(var(--ma-space-10), 6vw, var(--ma-space-16));
+  .apply__assurances {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--ma-space-3) var(--ma-space-6);
+    margin: var(--ma-space-5) 0 0;
+    padding: 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-medium);
+    list-style: none;
   }
 
-  .apply__question {
+  .apply__assurances li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ma-space-2);
+  }
+
+  .apply__assurances li::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ma-info);
+    content: '';
+  }
+
+  .apply__form {
+    width: min(100%, 54rem);
+    margin: clamp(var(--ma-space-8), 4vw, var(--ma-space-12)) auto 0;
+  }
+
+  /* The hero's job is framing the very first arrival: what this is, who it's
+   * from, why to trust it. By step 1 that job is done — repeating it above
+   * every question is dead weight above the thing the visitor actually came
+   * back to do. Applies at every width, not just mobile: the fix isn't about
+   * reclaiming space, it's about not re-pitching someone who already
+   * answered the first question. `data-step` is published by the form itself
+   * (ApplyForm.tsx) onto this same `.apply` section, once it mounts. */
+  .apply[data-step]:not([data-step='0']) .apply__hero {
+    display: none;
+  }
+
+  .apply[data-step]:not([data-step='0']) .apply__form {
+    margin-block-start: 0;
+  }
+
+  /* The step change scrolls this element to the top of the viewport — without
+   * a margin the sticky site header sits on top of the question it just
+   * scrolled to. */
+  .apply__form :global(.apply-form) {
+    scroll-margin-top: calc(var(--ma-nav-height) + var(--ma-space-5));
+  }
+
+  .apply__form :global(.apply-form__chrome-row) {
+    display: flex;
+    align-items: center;
+    gap: var(--ma-space-4);
+  }
+
+  /* Grows to fill whatever the back button and count leave behind. */
+  .apply__form :global(.apply-form__chrome-row .apply-form__progress) {
+    flex: 1 1 auto;
+    margin-block-start: 0;
+  }
+
+  /* "Step 2 of 3" is the one stepper, everywhere — the same simplification
+   * mobile already had, now the baseline instead of a mobile-only override. */
+  .apply__form :global(.apply-form__count) {
+    display: block;
+    flex: 0 0 auto;
     margin: 0;
     color: var(--ma-text-meta);
-    font-size: var(--ma-type-label-size);
-    font-weight: var(--ma-weight-bold);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  /* Clipped, not removed: the labelled list ("Goal / Situation / Contact")
+   * stays in the accessibility tree — `aria-current` and the per-step state
+   * still do real work for screen readers — while `.apply-form__count`
+   * carries the same information visually, in a fraction of the height. */
+  .apply__form :global(.apply-form__steps) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .apply__form :global(.apply-form__progress) {
+    height: 3px;
+    margin-block-start: var(--ma-space-5);
+    overflow: hidden;
+    border-radius: var(--ma-radius-pill);
+    background: var(--ma-border-subtle);
+  }
+
+  .apply__form :global(.apply-form__progress span) {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ma-info);
+    transition: width var(--ma-duration-slow, 500ms) var(--ma-ease-standard);
+  }
+
+  .apply__form :global(.apply-form__fieldset) {
+    margin: clamp(var(--ma-space-6), 3vw, var(--ma-space-8)) 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .apply__form :global(.apply-form__panel) {
+    animation: apply-panel-in 360ms var(--ma-ease-standard) both;
+  }
+
+  .apply__form :global(.apply-form__question) {
+    max-width: 28ch;
+    margin: 0;
+    padding: 0;
+    font-family: var(--ma-font-deck);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .apply__form :global(.apply-form__helper) {
+    max-width: 42rem;
+    margin: var(--ma-space-3) 0 var(--ma-space-6);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.65;
+  }
+
+  .apply__form :global(.apply-form__choices) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-3);
+  }
+
+  .apply__form :global(.apply-form__choices > :last-child:nth-child(odd)) {
+    grid-column: 1 / -1;
+  }
+
+  .apply__form :global(.apply-form__choice) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--ma-space-3);
+    align-items: start;
+    min-height: 104px;
+    padding: var(--ma-space-5);
+    border: 1px solid var(--ma-border-subtle);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-raised);
+    color: var(--ma-text);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform var(--ma-duration-fast) var(--ma-ease-standard),
+      border-color var(--ma-duration-fast) var(--ma-ease-standard),
+      background var(--ma-duration-fast) var(--ma-ease-standard),
+      box-shadow var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  /* Hover-gated: on iOS an ungated :hover sticks after the tap, leaving the
+   * card you just left visually selected. */
+  @media (hover: hover) {
+    .apply__form :global(.apply-form__choice:hover) {
+      border-color: var(--ma-control-border-hover);
+      background: var(--ma-surface-info);
+      box-shadow: var(--ma-shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .apply__form :global(.apply-form__choice:hover .apply-form__choice-arrow) {
+      transform: translateX(3px);
+    }
+  }
+
+  .apply__form :global(.apply-form__choice:focus-visible) {
+    border-color: var(--ma-control-border-hover);
+    background: var(--ma-surface-info);
+    outline: none;
+    box-shadow: var(--ma-focus-ring);
+  }
+
+  /* The whole form is built on tapping these cards, and until now a tap
+   * produced no feedback at all until the panel swapped. */
+  .apply__form :global(.apply-form__choice:active) {
+    border-color: var(--ma-info);
+    background: var(--ma-surface-info);
+    box-shadow: none;
+    transform: scale(0.985);
+  }
+
+  .apply__form :global(.apply-form__choice[aria-pressed='true']) {
+    border-color: var(--ma-info);
+    background: var(--ma-surface-info);
+  }
+
+  .apply__form :global(.apply-form__choice-index) {
+    padding-block-start: 2px;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .apply__form :global(.apply-form__choice-copy) {
+    display: block;
+  }
+
+  .apply__form :global(.apply-form__choice-copy strong) {
+    display: block;
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    line-height: 1.35;
+  }
+
+  .apply__form :global(.apply-form__choice-copy small) {
+    display: block;
+    margin-block-start: 5px;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-xs);
+    line-height: 1.5;
+  }
+
+  .apply__form :global(.apply-form__choice-arrow) {
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-md);
+    transition: transform var(--ma-duration-fast) var(--ma-ease-standard);
+  }
+
+  .apply__form :global(.apply-form__fields) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-5);
+  }
+
+  .apply__form :global(.apply-form__field) {
+    display: block;
+    min-width: 0;
+  }
+
+  .apply__form :global(.apply-form__optional) {
+    grid-column: 1 / -1;
+  }
+
+  .apply__form :global(.apply-form__optional > summary) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ma-space-4);
+    padding: var(--ma-space-4) var(--ma-space-5);
+    border: 1px solid var(--ma-border-subtle);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-subtle);
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .apply__form :global(.apply-form__optional > summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  .apply__form :global(.apply-form__optional > summary::before) {
+    color: var(--ma-text-meta);
+    content: '+';
+    font-family: var(--ma-font-mono);
+  }
+
+  .apply__form :global(.apply-form__optional[open] > summary::before) {
+    content: '−';
+  }
+
+  .apply__form :global(.apply-form__optional > summary:focus-visible) {
+    outline: none;
+    box-shadow: var(--ma-focus-ring);
+  }
+
+  .apply__form :global(.apply-form__optional > summary small) {
+    margin-inline-start: auto;
+    color: var(--ma-text-meta);
+    font-size: 0.68rem;
+    font-weight: var(--ma-weight-medium);
     letter-spacing: var(--ma-tracking-wide);
     text-transform: uppercase;
   }
 
-  .apply__grid {
+  .apply__form :global(.apply-form__optional-fields) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-5);
+    padding: var(--ma-space-5);
+    border: 1px solid var(--ma-border-subtle);
+    border-block-start: 0;
+    border-radius: 0 0 var(--ma-radius-md) var(--ma-radius-md);
+  }
+
+  .apply__form :global(.apply-form__optional[open] > summary) {
+    border-radius: var(--ma-radius-md) var(--ma-radius-md) 0 0;
+  }
+
+  .apply__form :global(.apply-form__label) {
     display: flex;
-    flex-wrap: wrap;
+    justify-content: space-between;
     gap: var(--ma-space-3);
-    margin-block-start: var(--ma-space-5);
-  }
-
-  .apply__grid a {
-    padding: var(--ma-space-3) var(--ma-space-5);
-    border: 1px solid var(--ma-control-border);
-    border-radius: var(--ma-radius-pill);
-    background: var(--ma-surface-raised);
-    box-shadow: var(--ma-shadow-xs);
     color: var(--ma-text);
-    font-size: var(--ma-text-sm);
-    font-weight: var(--ma-weight-semibold);
-    text-decoration: none;
-    transition:
-      border-color var(--ma-duration-fast) var(--ma-ease-standard),
-      background var(--ma-duration-fast) var(--ma-ease-standard);
-  }
-
-  .apply__grid a:hover,
-  .apply__grid a:focus-visible {
-    border-color: var(--ma-border-strong);
-    background: var(--ma-surface-subtle);
-  }
-
-  .apply__grid a i {
-    margin-inline-start: var(--ma-space-2);
-    color: var(--ma-info);
-    font-style: normal;
-  }
-
-  .apply__grid a.is-selected {
-    border-color: var(--ma-detail-strong);
-    box-shadow: 0 0 0 1px var(--ma-detail-strong);
-  }
-
-  .apply__options small {
-    display: block;
-    max-width: 40rem;
-    margin-block-start: var(--ma-space-6);
-    color: var(--ma-text-meta);
     font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .apply__form :global(.apply-form__label em) {
+    color: var(--ma-text-meta);
+    font-style: normal;
+    font-weight: var(--ma-weight-regular);
+  }
+
+  /* Sizing, borders, focus ring and the 16px type all come from `.ma-input`
+   * in the design system — these fields carry both classes now. Anything
+   * re-declared here is a deliberate difference, not a copy.
+   *
+   * The old local copy set `font-size: var(--ma-text-sm)` (14px), which is
+   * under the threshold where iOS Safari zooms the viewport on focus. */
+  .apply__form :global(.apply-form__input) {
+    min-height: 50px;
+    margin-block-start: var(--ma-space-2);
+  }
+
+  .apply__form :global(.apply-form__input::placeholder) {
+    color: var(--ma-text-disabled);
+  }
+
+  .apply__form :global(.apply-form__textarea) {
+    min-height: 108px;
     line-height: 1.6;
+    resize: vertical;
+  }
+
+  .apply__form :global(.apply-form__error) {
+    margin: var(--ma-space-4) 0 0;
+    padding: var(--ma-space-3) var(--ma-space-4);
+    border-inline-start: 3px solid var(--ma-emotion);
+    background: var(--ma-emotion-tint);
+    color: var(--ma-emotion-strong);
+    font-size: var(--ma-text-sm);
+  }
+
+  /* The commit zone. On mobile this pins to the bottom of the viewport; here
+   * it is just the closing block of the form. */
+  .apply__form :global(.apply-form__bar) {
+    margin-block-start: var(--ma-space-8);
+    padding-block-start: var(--ma-space-6);
+    border-block-start: 1px solid var(--ma-divider);
+  }
+
+  /* `.ma-button--primary` supplies the fill, the 44px floor, the 16px type and
+   * the `:active` press. Width and the disabled treatment are the only local
+   * differences. */
+  .apply__form :global(.apply-form__submit) {
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+
+  .apply__form :global(.apply-form__submit:disabled) {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+  }
+
+  .apply__form :global(.apply-form__reassurance) {
+    width: min(100%, 19rem);
+    margin: var(--ma-space-2) auto 0;
+    color: var(--ma-text-meta);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* Was ~37px tall with zero horizontal padding, so the hit area was only as
+   * wide as the words. `--ma-target-min` is the project's own contract. */
+  .apply__form :global(.apply-form__back) {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--ma-space-2);
+    min-height: var(--ma-target-min);
+    margin: 0;
+    padding-inline: var(--ma-space-2);
+    margin-inline-start: calc(var(--ma-space-2) * -1);
+    border: 0;
+    border-radius: var(--ma-radius-sm);
+    background: none;
+    color: var(--ma-text-meta);
+    font-family: inherit;
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-semibold);
+    cursor: pointer;
+  }
+
+  .apply__form :global(.apply-form__back:hover) {
+    color: var(--ma-text);
+  }
+
+  .apply__form :global(.apply-form--done) {
+    max-width: 34rem;
+    margin-inline: auto;
+    padding-block: clamp(var(--ma-space-10), 8vw, var(--ma-space-20));
+    text-align: center;
+  }
+
+  .apply__form :global(.apply-form__success-mark) {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto var(--ma-space-5);
+    place-items: center;
+    border: 1px solid var(--ma-info);
+    border-radius: 50%;
+    background: var(--ma-surface-info);
+    color: var(--ma-info-strong);
+    font-size: var(--ma-text-lg);
+  }
+
+  .apply__form :global(.apply-form__success-heading) {
+    margin: 0;
+    font-family: var(--ma-font-deck);
+    font-size: var(--ma-text-3xl);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.1;
+  }
+
+  .apply__form :global(.apply-form__success-body) {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.7;
+  }
+
+  .apply__process {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+    gap: clamp(var(--ma-space-8), 6vw, var(--ma-space-16));
+    width: min(100%, 68rem);
+    margin: clamp(var(--ma-space-16), 9vw, var(--ma-space-24)) auto 0;
+    padding-block-start: var(--ma-space-10);
+    border-block-start: 1px solid var(--ma-divider);
+  }
+
+  .apply__process-heading h2 {
+    margin: var(--ma-space-4) 0 0;
+    font-family: var(--ma-font-deck);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .apply__process ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ma-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .apply__process li {
+    padding-block-start: var(--ma-space-3);
+    border-block-start: 2px solid var(--ma-border-subtle);
+  }
+
+  .apply__process li > span {
+    display: block;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .apply__process li strong {
+    display: block;
+    margin-block-start: var(--ma-space-4);
+    font-size: var(--ma-text-sm);
+  }
+
+  .apply__process li p {
+    margin: var(--ma-space-2) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-xs);
+    line-height: 1.65;
+  }
+
+  @keyframes apply-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .apply__form :global(.apply-form__choices),
+    .apply__form :global(.apply-form__fields),
+    .apply__form :global(.apply-form__optional-fields),
+    .apply__process,
+    .apply__process ol {
+      grid-template-columns: 1fr;
+    }
+
+    .apply__form :global(.apply-form__choices > :last-child:nth-child(odd)) {
+      grid-column: auto;
+    }
+
+    .apply__process ol {
+      gap: var(--ma-space-5);
+    }
+
+    /* ---- The mobile stepper -------------------------------------------------
+     * One question per screen. The page hero used to eat 709px of an 812px
+     * viewport, so the visitor's first sight of `/apply` was a headline and a
+     * progress bar with no action in it. Here the question becomes the hero,
+     * the three step labels collapse to a count, and the submit pins to the
+     * bottom of the screen.
+     * ---------------------------------------------------------------------- */
+
+    .apply {
+      /* `clip` rather than `hidden`: both contain the background gradient, but
+       * `hidden` makes this element a scroll container, which silently stops
+       * the sticky action bar below from ever sticking. */
+      overflow: clip;
+      padding-block-start: var(--ma-space-6);
+    }
+
+    .apply__hero {
+      text-align: left;
+    }
+
+    .apply h1 {
+      max-width: none;
+      margin-block-start: var(--ma-space-3);
+      font-size: var(--ma-text-lg);
+      font-weight: var(--ma-weight-regular);
+      letter-spacing: var(--ma-tracking-tight);
+      line-height: 1.3;
+    }
+
+    /* The stepper says "three quick steps" more credibly than a sentence
+     * claiming it does, and the sentence costs ~92px. */
+    .apply__lede {
+      display: none;
+    }
+
+    /* One wrapped row instead of a stacked list — the same reassurance in
+     * roughly a third of the height. */
+    .apply__assurances {
+      justify-content: flex-start;
+      gap: var(--ma-space-2) var(--ma-space-4);
+      margin-block-start: var(--ma-space-4);
+    }
+
+    .apply__form {
+      margin-block-start: var(--ma-space-6);
+    }
+
+    .apply__form :global(.apply-form__fieldset) {
+      margin-block-start: var(--ma-space-6);
+    }
+
+    .apply__form :global(.apply-form__question) {
+      font-size: var(--ma-text-2xl);
+    }
+
+    .apply__form :global(.apply-form__question:focus-visible) {
+      outline: none;
+    }
+
+    .apply__form :global(.apply-form__helper) {
+      margin-block-end: var(--ma-space-5);
+    }
+
+    .apply__form :global(.apply-form__choice) {
+      min-height: var(--ma-target-min);
+      padding: var(--ma-space-4);
+    }
+
+    /* Sticky rather than fixed: it stays in normal flow, so it does not jump
+     * when the iOS keyboard opens and it cannot cover content above it.
+     * `--ma-bottom-inset` is published by the consent banner while it is on
+     * screen, so the bar clears it instead of hiding underneath it. */
+    .apply__form :global(.apply-form__bar) {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      margin-block-start: var(--ma-space-6);
+      padding-block: var(--ma-space-4);
+      padding-block-end: calc(
+        var(--ma-space-4) + var(--ma-bottom-inset, 0px) + env(safe-area-inset-bottom, 0px)
+      );
+      border-block-start: 1px solid var(--ma-divider);
+      background: var(--ma-surface-canvas);
+    }
+
+    .apply__form :global(.apply-form__submit),
+    .apply__form :global(.apply-form__reassurance) {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apply__form :global(.apply-form__panel) {
+      animation: none;
+    }
+
+    .apply__form :global(.apply-form__choice),
+    .apply__form :global(.apply-form__submit),
+    .apply__form :global(.apply-form__choice-arrow),
+    .apply__form :global(.apply-form__progress span) {
+      transition: none;
+    }
   }
 </style>
-
-<script>
-  // Highlight the option matching the ?intent= the visitor arrived with.
-  const intent = new URLSearchParams(window.location.search).get('intent');
-
-  if (intent) {
-    const option = document.querySelector<HTMLAnchorElement>(
-      `[data-apply-options] a[data-intents~="${CSS.escape(intent)}"]`
-    );
-    option?.classList.add('is-selected');
-  }
-</script>

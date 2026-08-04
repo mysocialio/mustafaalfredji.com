@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+
+import LandingSection from '@/components/landing/LandingSection.astro';
+import clarityVisual from '@/features/rebuild/assets/outcomes/get-clarity.png';
+import presenceVisual from '@/features/rebuild/assets/outcomes/enjoy-present.png';
+import reliefVisual from '@/features/rebuild/assets/outcomes/feel-better.png';
+import growthVisual from '@/features/rebuild/assets/outcomes/grow-bigger.png';
+import { OUTCOMES } from '@/features/rebuild/lib/content';
+
+const OUTCOME_VISUALS = {
+  clarity: {
+    src: clarityVisual,
+    alt: 'Three tangled ink lines pass through a brass guide and emerge as distinct paths.',
+  },
+  relief: {
+    src: reliefVisual,
+    alt: 'A stained paper layer lifts to reveal a calm blue line continuing beneath it.',
+  },
+  growth: {
+    src: growthVisual,
+    alt: 'A blue cord leaves a constricting loop and becomes part of a larger supporting structure.',
+  },
+  presence: {
+    src: presenceVisual,
+    alt: 'A blue line frames four brass moments already present while an empty frame waits ahead.',
+  },
+} as const;
+---
+
+<LandingSection id="outcomes" kicker={OUTCOMES.kicker} heading={OUTCOMES.heading}>
+  <p class="outcomes__lede">{OUTCOMES.lede}</p>
+
+  <ol class="outcomes">
+    {OUTCOMES.items.map((item, index) => {
+      const visual = OUTCOME_VISUALS[item.graphic];
+
+      return (
+        <li>
+          <div class="outcomes__head">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+          </div>
+
+          <figure class="outcomes__visual">
+            <Image
+              src={visual.src}
+              alt={visual.alt}
+              widths={[520, 760, 1040]}
+              sizes="(max-width: 620px) calc(100vw - 3rem), (max-width: 900px) 50vw, 42vw"
+              format="webp"
+              quality={86}
+            />
+          </figure>
+
+          <p>{item.text}</p>
+        </li>
+      );
+    })}
+  </ol>
+
+  <p class="outcomes__note">{OUTCOMES.note}</p>
+</LandingSection>
+
+<style>
+  .outcomes__lede {
+    max-width: 48rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(var(--ma-space-8), 5vw, var(--ma-space-14)) var(--ma-grid-gap);
+    margin: clamp(var(--ma-space-10), 5vw, var(--ma-space-14)) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .outcomes li {
+    padding-block-start: var(--ma-space-5);
+    border-block-start: 2px solid var(--ma-border);
+  }
+
+  .outcomes__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ma-space-4);
+  }
+
+  .outcomes__head > span {
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .outcomes h3 {
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-2xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.15;
+  }
+
+  .outcomes__visual {
+    aspect-ratio: 4 / 3;
+    margin: var(--ma-space-6) 0 0;
+    overflow: hidden;
+    border: 1px solid var(--ma-border-subtle);
+    background: var(--ma-bg);
+  }
+
+  .outcomes__visual :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .outcomes li p {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.65;
+  }
+
+  .outcomes__note {
+    max-width: 48rem;
+    margin: clamp(var(--ma-space-10), 5vw, var(--ma-space-14)) 0 0;
+    padding: var(--ma-space-5) var(--ma-space-6);
+    border-inline-start: 3px solid var(--ma-detail);
+    background: var(--ma-detail-tint);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 700px) {
+    .outcomes { grid-template-columns: 1fr; }
+  }
+</style>

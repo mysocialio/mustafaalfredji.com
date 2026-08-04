@@ -1,0 +1,409 @@
+---
+import { Image } from 'astro:assets';
+
+import LandingSection from '@/components/landing/LandingSection.astro';
+import bodyThumbnail from '@/features/products/elite-body-protocol/thumbnail.svg';
+import { START } from '@/features/rebuild/lib/content';
+---
+
+<LandingSection id="start" kicker={START.kicker} heading={START.heading}>
+  <p class="starting__lede">{START.lede}</p>
+
+  <div class="starting">
+    {START.items.filter((item) => item.available).map((item, index) => (
+      <a
+        class:list={['starting__row', `starting__row--${item.type}`]}
+        href={item.href}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noopener noreferrer' : undefined}
+      >
+        <div class:list={['starting__media', `starting__media--${item.type}`]} aria-hidden="true">
+          {item.type === 'reset' && (
+            <div class="reset-art">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <i></i><i></i><i></i>
+              <strong>RESET</strong>
+            </div>
+          )}
+
+          {item.type === 'standard' && (
+            <div class="standard-art">
+              <i></i><i></i>
+              <img src="/logos/elite-standard.png" alt="" />
+            </div>
+          )}
+
+          {item.type === 'body' && (
+            <Image
+              src={bodyThumbnail}
+              alt=""
+              widths={[480, 960]}
+              sizes="(max-width: 760px) calc(100vw - 48px), 144px"
+            />
+          )}
+
+          {item.type === 'private' && (
+            <div class="private-art">
+              <span>REBUILD</span>
+              <i class="private-art__fall"></i>
+              <i class="private-art__rise"></i>
+              <b></b>
+            </div>
+          )}
+        </div>
+
+        <div class="starting__copy">
+          <p class="starting__eyebrow">{item.eyebrow}</p>
+          <h3>
+            {item.title}
+            {item.badge && <span class="starting__badge">{item.badge}</span>}
+          </h3>
+          <p class="starting__description">{item.description}</p>
+          <p class="starting__best"><strong>Best for:</strong> {item.bestFor}</p>
+        </div>
+
+        <span class="starting__cta">
+          {item.cta} <i aria-hidden="true">{item.external ? '↗' : '→'}</i>
+        </span>
+      </a>
+    ))}
+  </div>
+</LandingSection>
+
+<style>
+  .starting__lede {
+    max-width: 48rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .starting {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ma-space-6);
+    margin-block-start: var(--ma-space-10);
+  }
+
+  .starting__row {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface);
+    color: var(--ma-text);
+    text-decoration: none;
+    touch-action: manipulation;
+    transition:
+      background var(--ma-duration-standard) var(--ma-ease-standard),
+      border-color var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .starting__row:hover,
+  .starting__row:focus-visible {
+    background: var(--ma-surface-subtle);
+    border-color: var(--ma-border-strong);
+  }
+
+  .starting__row:focus-visible {
+    outline: none;
+    box-shadow: inset var(--ma-focus-ring);
+  }
+
+  .starting__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--ma-surface-sunken);
+  }
+
+  .starting__media--body :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .starting__copy {
+    flex: 1;
+    min-width: 0;
+    padding: var(--ma-space-7) var(--ma-space-6) 0;
+  }
+
+  .starting__eyebrow {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .starting h3 {
+    margin: var(--ma-space-2) 0 0;
+    font-family: var(--ma-font-editorial);
+    font-size: clamp(2rem, 3vw, 2.65rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.1;
+  }
+
+  .starting__badge {
+    margin-inline-start: var(--ma-space-4);
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .starting__description {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.55;
+  }
+
+  .starting__best {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.5;
+  }
+
+  .starting__best strong {
+    color: var(--ma-text);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .starting__cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    margin: var(--ma-space-7) var(--ma-space-6) var(--ma-space-6);
+    padding-block-start: var(--ma-space-4);
+    border-block-start: 1px solid var(--ma-border);
+    font-size: var(--ma-text-md);
+    font-weight: var(--ma-weight-semibold);
+    text-align: start;
+  }
+
+  .starting__cta i {
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-info);
+    font-style: normal;
+  }
+
+  .starting__media--standard,
+  .starting__media--private {
+    background: var(--ma-graphite);
+  }
+
+  .standard-art,
+  .private-art,
+  .reset-art {
+    position: absolute;
+    inset: 0;
+  }
+
+  .standard-art {
+    display: grid;
+    place-items: center;
+    background: var(--ma-material-smoked-glass);
+  }
+
+  .standard-art img {
+    position: relative;
+    z-index: 1;
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--ma-aged-brass) 28%, transparent);
+  }
+
+  .standard-art i {
+    position: absolute;
+    width: 58%;
+    aspect-ratio: 1;
+    border: 1px solid var(--ma-border-inverse);
+    border-radius: 50%;
+  }
+
+  .standard-art i:nth-child(2) {
+    width: 82%;
+    border-style: dashed;
+    opacity: 0.55;
+  }
+
+  .reset-art {
+    background: var(--ma-material-paper);
+  }
+
+  .reset-art span {
+    position: absolute;
+    inset-block-start: var(--ma-space-3);
+    inset-inline-start: var(--ma-space-3);
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+  }
+
+  .reset-art strong {
+    position: absolute;
+    inset-inline-end: var(--ma-space-3);
+    inset-block-end: var(--ma-space-3);
+    font-family: var(--ma-font-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: 0.04em;
+    line-height: 0.8;
+  }
+
+  .reset-art i {
+    position: absolute;
+    inset-block-start: 48%;
+    height: 2px;
+    background: var(--ma-border);
+  }
+
+  .reset-art i:nth-of-type(1) { inset-inline-start: 8%; width: 20%; }
+  .reset-art i:nth-of-type(2) { inset-inline-start: 34%; width: 28%; background: var(--ma-info); }
+  .reset-art i:nth-of-type(3) { inset-inline-start: 68%; width: 24%; background: var(--ma-detail); }
+
+  .private-art span {
+    position: absolute;
+    inset-block-start: var(--ma-space-3);
+    inset-inline-end: var(--ma-space-3);
+    color: var(--ma-text-muted-on-inverse);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .private-art i {
+    position: absolute;
+    display: block;
+    height: 1px;
+    transform-origin: left;
+  }
+
+  .private-art__fall {
+    inset-block-start: 30%;
+    inset-inline-start: 8%;
+    width: 38%;
+    background: color-mix(in srgb, var(--ma-emotion) 64%, var(--ma-bone));
+    transform: rotate(24deg);
+  }
+
+  .private-art__rise {
+    inset-block-start: 68%;
+    inset-inline-start: 42%;
+    width: 48%;
+    background: color-mix(in srgb, var(--ma-info) 68%, var(--ma-bone));
+    transform: rotate(-24deg);
+  }
+
+  .private-art b {
+    position: absolute;
+    inset-block-start: 22%;
+    inset-inline-end: 7%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ma-detail);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ma-detail) 16%, transparent);
+  }
+
+  @media (max-width: 760px) {
+    .starting {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ma-space-5);
+      margin-block-start: var(--ma-space-8);
+    }
+
+    .starting__row {
+      min-height: auto;
+    }
+
+    .starting__row:hover,
+    .starting__row:focus-visible {
+      padding: 0;
+      background: var(--ma-surface);
+    }
+
+    .starting__row:active {
+      opacity: 0.88;
+    }
+
+    .starting__media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .starting__copy {
+      padding: var(--ma-space-6) var(--ma-space-5) 0;
+    }
+
+    .starting h3 {
+      margin-block-start: var(--ma-space-2);
+      font-size: clamp(1.9rem, 9vw, 2.45rem);
+      line-height: 0.98;
+    }
+
+    .starting__description {
+      margin-block-start: var(--ma-space-4);
+      font-size: var(--ma-text-md);
+      line-height: var(--ma-line-relaxed);
+    }
+
+    .starting__best {
+      margin-block-start: var(--ma-space-4);
+      font-size: var(--ma-text-sm);
+      line-height: 1.55;
+    }
+
+    .starting__cta {
+      min-height: 3.25rem;
+      margin: var(--ma-space-6) var(--ma-space-5) var(--ma-space-5);
+      padding-block-start: var(--ma-space-4);
+      border-block-start: 1px solid var(--ma-border);
+      font-size: var(--ma-text-md);
+      text-align: start;
+    }
+
+    .starting__badge {
+      display: inline-block;
+      margin-inline-start: var(--ma-space-3);
+      font-size: 0.625rem;
+    }
+
+    .reset-art strong {
+      inset-inline-end: var(--ma-space-5);
+      inset-block-end: var(--ma-space-5);
+      font-size: clamp(2.35rem, 11vw, 3.7rem);
+    }
+
+    .reset-art span {
+      inset-block-start: var(--ma-space-5);
+      inset-inline-start: var(--ma-space-5);
+    }
+
+    .private-art span {
+      inset-block-start: var(--ma-space-5);
+      inset-inline-end: var(--ma-space-5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .starting__row { transition: none; }
+  }
+</style>

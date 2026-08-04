@@ -9,13 +9,19 @@
 import { SITE } from '@/lib/site';
 
 /**
- * Compose a page title. The home page passes its own full title, so an exact
- * match with the default is returned untouched instead of being suffixed.
+ * Compose a page title, appending the site name.
+ *
+ * Idempotent: a title that already carries the site name at either end is
+ * returned untouched, so a page spelling out its own full title — as the home
+ * page does — cannot produce "… — Mustafa Alfredji — Mustafa Alfredji".
  */
 export function buildTitle(title: string): string {
   if (!title || title === SITE.name) return SITE.defaultTitle;
-  if (title === SITE.defaultTitle) return title;
-  return `${title} — ${SITE.name}`;
+  const branded =
+    title === SITE.defaultTitle ||
+    title.startsWith(`${SITE.name} — `) ||
+    title.endsWith(` — ${SITE.name}`);
+  return branded ? title : `${title} — ${SITE.name}`;
 }
 
 /** Resolve a path or absolute URL against the canonical origin. */
@@ -38,25 +44,71 @@ export function canonicalUrl(pathname: string, origin: string = SITE.url): strin
   return url.href;
 }
 
+/**
+ * Stable node identifiers. Every reference to the person across every page
+ * resolves to one `@id`, so a crawler merges the author of a post, the founder
+ * of MySocial, and the subject of the home page into a single entity instead
+ * of three lookalikes.
+ */
+export const personId = (origin: string = SITE.url): string => `${origin}/#person`;
+const organizationId = (url: string): string => `${url.replace(/\/+$/, '')}/#organization`;
+
 /** schema.org `Person` node describing the site owner. */
 export function personSchema(origin: string = SITE.url): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': personId(origin),
     name: SITE.name,
     url: `${origin}/`,
     jobTitle: SITE.jobTitle,
-    description: SITE.description,
+    description: SITE.bio,
     ...(SITE.sameAs.length > 0 ? { sameAs: [...SITE.sameAs] } : {}),
+    ...(SITE.organizations.length > 0
+      ? {
+          worksFor: SITE.organizations.map(org => ({
+            '@type': 'Organization',
+            '@id': organizationId(org.url),
+            name: org.name,
+            url: org.url,
+          })),
+        }
+      : {}),
   };
 }
 
-/** `Person` reference used as author/publisher inside other nodes. */
+/**
+ * schema.org `Organization` nodes for the companies the person founded, each
+ * pointing back at the `Person` node so the relationship is stated from both
+ * directions.
+ */
+export function organizationSchemas(
+  origin: string = SITE.url,
+): Array<Record<string, unknown>> {
+  return SITE.organizations.map(org => ({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId(org.url),
+    name: org.name,
+    url: org.url,
+    description: org.description,
+    founder: { '@id': personId(origin) },
+  }));
+}
+
+/**
+ * `Person` reference used as author/publisher inside other nodes. Carries the
+ * identifying fields rather than a bare name so the author of a post is
+ * resolvable on its own page, without requiring the home page to be crawled.
+ */
 function personRef(origin: string): Record<string, unknown> {
   return {
     '@type': 'Person',
+    '@id': personId(origin),
     name: SITE.name,
     url: `${origin}/`,
+    jobTitle: SITE.jobTitle,
+    ...(SITE.sameAs.length > 0 ? { sameAs: [...SITE.sameAs] } : {}),
   };
 }
 

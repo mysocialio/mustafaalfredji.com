@@ -1,0 +1,102 @@
+---
+import LandingSection from '@/components/landing/LandingSection.astro';
+import Button from '@/components/ui/Button.astro';
+import { VIP } from '@/features/social-growth/lib/content';
+---
+
+<LandingSection kicker={VIP.kicker} heading={VIP.heading}>
+  <p class="vip__intro">{VIP.intro}</p>
+  <div class="vip__builds" aria-label="What VIP creators can build">
+    {VIP.builds.map(item => (
+      <span>{item}</span>
+    ))}
+  </div>
+
+  <div class="vip__how">
+    {VIP.how.map(line => (
+      <p>{line}</p>
+    ))}
+  </div>
+
+  <p class="mysocial__label">{VIP.commercialLabel}</p>
+  <ul class="vip__commercial" role="list">
+    {VIP.commercial.map(option => (
+      <li>{option}</li>
+    ))}
+  </ul>
+
+  <div class="action-row">
+    <Button href={VIP.cta.href}>{VIP.cta.label}</Button>
+  </div>
+</LandingSection>
+
+<style>
+  /* ---- MySocial ---------------------------------------------------------- */
+  .mysocial__intro,
+  .vip__intro {
+    max-width: 44rem;
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+  .mysocial__memory span,
+  .vip__builds span {
+    padding: 4px 12px;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-pill);
+    background: var(--ma-surface-raised);
+    color: var(--ma-text);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-type-label-size);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ma-space-5);
+    margin-block-start: var(--ma-space-10);
+  }
+  .action-row__secondary {
+    color: var(--ma-text);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--ma-link-decoration);
+  }
+  /* ---- MySocial VIP ------------------------------------------------------- */
+  .vip__builds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-2);
+    max-width: 44rem;
+    margin-block-start: var(--ma-space-5);
+  }
+  .vip__how {
+    max-width: 44rem;
+    margin-block-start: var(--ma-space-8);
+  }
+  .vip__how p {
+    margin: 0;
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1.4;
+  }
+  .vip__how p + p {
+    margin-block-start: var(--ma-space-2);
+  }
+  .vip__commercial {
+    margin: var(--ma-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vip__commercial li {
+    padding-block: var(--ma-space-3);
+    border-block-end: 1px solid var(--ma-border-subtle);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    max-width: 28rem;
+  }
+</style>
