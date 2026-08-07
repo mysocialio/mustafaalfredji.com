@@ -6,6 +6,7 @@ import Container from '@/components/ui/Container.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { absoluteUrl, breadcrumbSchema, canonicalUrl, faqSchema, productSchema } from '@/lib/seo';
 import { LINKS } from './links';
 import type { ProductCard, ProductContent } from './types';
 
@@ -34,9 +35,41 @@ const {
   others = [],
 } = Astro.props;
 const { checkout, thumbnail } = product;
+
+/* Structured data: every product page gets a Product node (with an Offer when
+ * a numeric price is set), plus breadcrumbs and any FAQ entries the body
+ * declares — the same content the visitor reads, restated for crawlers. */
+const pageUrl = canonicalUrl(product.href);
+const faqEntries = product.body.flatMap(section => section.faq ?? []);
+const schema = [
+  productSchema({
+    name: product.title,
+    description: product.description,
+    url: pageUrl,
+    imageUrl: absoluteUrl(thumbnail.src),
+    price: checkout.amount,
+    priceCurrency: checkout.currency,
+  }),
+  ...(breadcrumb
+    ? [
+        breadcrumbSchema([
+          { name: breadcrumb.label, url: canonicalUrl(breadcrumb.href) },
+          { name: product.title, url: pageUrl },
+        ]),
+      ]
+    : []),
+  ...(faqEntries.length > 0 ? [faqSchema(faqEntries)] : []),
+];
+
+/* Conversion value for the ViewContent event fired on load (see script). */
+const productMeta = JSON.stringify({
+  name: product.title,
+  value: checkout.amount ?? 0,
+  currency: checkout.currency ?? 'USD',
+});
 ---
 
-<BaseLayout title={product.title} description={product.description} image={thumbnail.src}>
+<BaseLayout title={product.title} description={product.description} image={thumbnail.src} schema={schema}>
   <SiteHeader />
   <main id="main-content">
     <div class="product">
@@ -45,7 +78,7 @@ const { checkout, thumbnail } = product;
           <a class="product__breadcrumb" href={breadcrumb.href}>← {breadcrumb.label}</a>
         )}
 
-        <article class="product__card">
+        <article class="product__card" data-product-meta={productMeta}>
           <div class="product__cover">
             <Image src={thumbnail} alt={product.thumbnailAlt} widths={[720, 1200, 1600]} sizes="(max-width: 1279px) 100vw, 1100px" />
           </div>
@@ -56,7 +89,7 @@ const { checkout, thumbnail } = product;
               <div class="product__meta">
                 <span class="product__price">{checkout.price}</span>
                 <a class="product__byline" href="/about">By Mustafa Alfredji</a>
-                <span class="product__kind">Digital download</span>
+                <span class="product__kind">{product.kind ?? 'Digital download'}</span>
               </div>
             </header>
 
@@ -77,6 +110,21 @@ const { checkout, thumbnail } = product;
                         ))}
                       </ul>
                     )}
+                    {section.faq && (
+                      <dl class="product__faq">
+                        {section.faq.map(item => (
+                          <div>
+                            <dt>{item.question}</dt>
+                            <dd>{item.answer}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    {section.link && (
+                      <p class="product__section-link">
+                        <a href={section.link.href}>{section.link.label} →</a>
+                      </p>
+                    )}
                     {section.visual && (
                       <div class="product__visual">
                         <slot name={section.visual} />
@@ -90,10 +138,19 @@ const { checkout, thumbnail } = product;
             <aside class="product__aside" aria-label="Checkout">
               <div class="product__aside-inner">
                 <p class="product__aside-price">{checkout.price}</p>
-                <Button variant="emotional" href={checkout.href} class="product__buy">
+                <Button
+                  variant="emotional"
+                  href={checkout.href}
+                  class="product__buy"
+                  data-cta="product-buy"
+                  data-meta-event="InitiateCheckout"
+                  data-meta-value={checkout.amount}
+                  data-meta-currency={checkout.currency}
+                >
                   {checkout.cta}
                 </Button>
                 <small class="product__note">{checkout.note}</small>
+                {checkout.guarantee && <p class="product__guarantee">{checkout.guarantee}</p>}
 
                 <div class="product__includes">
                   <p>What you get</p>
@@ -138,6 +195,35 @@ const { checkout, thumbnail } = product;
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<script>
+  import { META_EVENTS } from '@/lib/analytics/events';
+  import { META_EVENT_NAME } from '@/lib/analytics/meta-pixel';
+
+  // ViewContent on load — the top of the purchase funnel. Dispatched through
+  // MetaMeasurement, so it queues until consent and no-ops without a pixel id.
+  const card = document.querySelector<HTMLElement>('[data-product-meta]');
+  if (card) {
+    const meta = JSON.parse(card.dataset.productMeta ?? '{}') as {
+      name?: string;
+      value?: number;
+      currency?: string;
+    };
+    window.dispatchEvent(
+      new CustomEvent(META_EVENT_NAME, {
+        detail: {
+          name: META_EVENTS.VIEW_CONTENT,
+          eventId: crypto.randomUUID(),
+          parameters: {
+            content_name: meta.name ?? '',
+            value: meta.value ?? 0,
+            currency: meta.currency ?? 'USD',
+          },
+        },
+      }),
+    );
+  }
+</script>
 
 <style>
   .product {
@@ -291,6 +377,50 @@ const { checkout, thumbnail } = product;
     color: var(--ma-text-meta);
     font-size: var(--ma-text-xs);
     text-align: center;
+  }
+
+  /* The refund promise: quiet, bordered, right under the ask. */
+  .product__guarantee {
+    margin: var(--ma-space-4) 0 0;
+    padding: var(--ma-space-3) var(--ma-space-4);
+    border: 1px dashed var(--ma-border-strong);
+    border-radius: var(--ma-radius-md);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-xs);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .product__section-link a {
+    color: var(--ma-text);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: none;
+  }
+
+  .product__section-link a:hover {
+    text-decoration: underline;
+  }
+
+  /* FAQ: question/answer pairs separated by hairlines, no accordion — the
+   * answers are the objection handling, hiding them defeats the point. */
+  .product__faq {
+    margin: var(--ma-space-5) 0 0;
+  }
+
+  .product__faq > div {
+    padding-block: var(--ma-space-4);
+    border-block-start: 1px solid var(--ma-border);
+  }
+
+  .product__faq dt {
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .product__faq dd {
+    margin: var(--ma-space-2) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: 1.65;
   }
 
   .product__includes {

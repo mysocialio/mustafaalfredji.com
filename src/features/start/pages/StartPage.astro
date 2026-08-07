@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AiSection from '../components/AiSection.astro';
+import EliteSection from '../components/EliteSection.astro';
+import FeaturedOffer from '../components/FeaturedOffer.astro';
+import MySocialSection from '../components/MySocialSection.astro';
+import ProductShelf from '../components/ProductShelf.astro';
+import SessionSection from '../components/SessionSection.astro';
+import StartFooter from '../components/StartFooter.astro';
+import StartHeader from '../components/StartHeader.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { PAGE } from '../lib/content';
+import { orderSections } from '../lib/order-sections';
+
+/**
+ * /start — the fixed bio link.
+ *
+ * One URL that never changes; the featured slot changes instead. Every section
+ * appears for every visitor — `?src=` only reorders them, because an offer
+ * that is wrong for this visitor still belongs on the page, just lower.
+ */
+const rawSrc = Astro.url.searchParams.get('src');
+const src = rawSrc?.trim() || null;
+const sections = orderSections(src);
+---
+
+<BaseLayout title={PAGE.title} description={PAGE.description}>
+  <StartHeader />
+
+  <main id="main-content" data-cta-section="start">
+    {sections.map(id => (
+      <Fragment>
+        {id === 'featured' && <FeaturedOffer />}
+        {id === 'elite' && <EliteSection />}
+        {id === 'shop' && <ProductShelf />}
+        {id === 'mysocial' && <MySocialSection />}
+        {id === 'session' && <SessionSection src={src} />}
+        {id === 'ai' && <AiSection />}
+      </Fragment>
+    ))}
+  </main>
+
+  <StartFooter src={src} />
+  <StickyCta />
+</BaseLayout>

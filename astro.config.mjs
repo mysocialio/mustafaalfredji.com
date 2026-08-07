@@ -43,6 +43,8 @@ export default defineConfig({
   redirects: {
     '/personal-brand-strategy': '/social-growth',
     '/ai-transformation': '/ai',
+    // Product slug rename (2026-08).
+    '/products/viral-threads-gpt': '/products/threads-growth-system',
   },
   integrations: [
     react(),

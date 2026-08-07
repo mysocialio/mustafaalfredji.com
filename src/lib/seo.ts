@@ -171,6 +171,46 @@ export function faqSchema(
   };
 }
 
+/**
+ * schema.org `Product` node for a digital product page. The `Offer` is only
+ * emitted when a numeric price is known — a price string like "$149" is for
+ * humans; structured data wants the number and its currency.
+ */
+export function productSchema(input: {
+  name: string;
+  description: string;
+  /** Absolute canonical URL of the product page. */
+  url: string;
+  /** Absolute URL of the product image, if any. */
+  imageUrl?: string;
+  price?: number;
+  priceCurrency?: string;
+  origin?: string;
+}): Record<string, unknown> {
+  const origin = input.origin ?? SITE.url;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    ...(input.imageUrl ? { image: input.imageUrl } : {}),
+    brand: { '@type': 'Person', '@id': personId(origin), name: SITE.name },
+    ...(typeof input.price === 'number'
+      ? {
+          offers: {
+            '@type': 'Offer',
+            price: input.price,
+            priceCurrency: input.priceCurrency ?? 'USD',
+            url: input.url,
+            availability: 'https://schema.org/InStock',
+            seller: personRef(origin),
+          },
+        }
+      : {}),
+  };
+}
+
 /** schema.org `HowTo` node. Steps are plain-text, in order. */
 export function howToSchema(name: string, steps: readonly string[]): Record<string, unknown> {
   return {

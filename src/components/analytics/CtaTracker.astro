@@ -15,6 +15,7 @@
 
 <script>
   import { EVENTS } from '@/lib/analytics/events';
+  import { META_EVENT_NAME } from '@/lib/analytics/meta-pixel';
   import { trackEvent } from '@/lib/analytics/posthog';
 
   document.addEventListener('click', event => {
@@ -59,6 +60,29 @@
         ...properties,
         destination: `${url.host}${url.pathname}`,
       });
+    }
+
+    // Buy buttons declare a Meta event alongside their `data-cta` (see
+    // Button.astro). PostHog gets an explicit funnel step; the pixel event is
+    // dispatched through MetaMeasurement, which queues it behind consent.
+    if (el.dataset.metaEvent) {
+      const value = Number(el.dataset.metaValue);
+      if (el.dataset.metaEvent === 'InitiateCheckout') {
+        void trackEvent(EVENTS.CHECKOUT_STARTED, properties);
+      }
+      window.dispatchEvent(
+        new CustomEvent(META_EVENT_NAME, {
+          detail: {
+            name: el.dataset.metaEvent,
+            eventId: crypto.randomUUID(),
+            parameters: {
+              value: Number.isFinite(value) ? value : 0,
+              currency: el.dataset.metaCurrency ?? 'USD',
+              content_name: document.title,
+            },
+          },
+        }),
+      );
     }
   });
 </script>

@@ -16,6 +16,12 @@
       "autoPort": true
     },
     {
+      "name": "astro-dev-4399",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "4399"],
+      "port": 4399
+    },
+    {
       "name": "astro-preview",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "preview", "--", "--port", "4517"],

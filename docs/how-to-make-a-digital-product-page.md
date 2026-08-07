@@ -88,7 +88,7 @@ export const CARD = {
 
 Body sections support `heading`, `paragraphs`, `list` (items render as
 "**lead** — text"), and `visual` — a named slot the page shell can fill with a
-scoped-CSS graphic (see `viral-threads-gpt/Page.astro` for a working example,
+scoped-CSS graphic (see `threads-growth-system/Page.astro` for a working example,
 and the motion-visuals skill for how to build one).
 
 Copy conventions: typographic apostrophes (`’`), British spellings
@@ -163,6 +163,69 @@ placeholder with the live payment link and drop the TODO comment.
 ## Where the actual product lives
 
 When a product's deliverable is digital files (documents, prompt packs,
-templates), keep the source of truth in the product's folder under
-`deliverable/`. It ships through the payment platform, not the site build —
-so nothing under `deliverable/` may be imported by site code.
+templates), the source of truth is the product's local `deliverable/` folder
+plus the uploaded R2 object. Two hard rules:
+
+- **`deliverable/` is gitignored.** This repository is public; committing a
+  paid product publishes it for free. The folder exists only on the machines
+  that author it.
+- **Nothing under `deliverable/` may be imported by site code.** It ships
+  through the fulfillment pipeline below, never through the site build.
+
+## Selling and fulfillment
+
+The site fulfils its own sales: Stripe hosts checkout, the Worker verifies
+and delivers. No database — the Stripe Checkout session ID is the license,
+and the fulfillment email is the buyer's permanent copy of it.
+
+The flow:
+
+1. Buy button → Stripe Payment Link (`checkout.href` in `content.ts`).
+2. Stripe redirects to `/products/{slug}/thanks?session_id={CHECKOUT_SESSION_ID}`.
+3. The thanks page (shared shell: `shared/ThankYouPage.astro`) pockets the
+   session ID, scrubs it from the URL, and points Download at
+   `GET /api/download?session_id=…`.
+4. `/api/download` verifies the session against Stripe (paid + a price in
+   the `FULFILLMENT` map in `src/features/products/api/stripe.ts`) and
+   delivers per the entry's `delivery` kind: `r2` streams a zip from the
+   private `PRODUCT_FILES` bucket; `redirect` 302s to a private env-held URL
+   (unlisted GPTs — the thanks page uses `mode="access"` and the email says
+   "access" instead of "download").
+5. `POST /api/stripe-webhook` (`checkout.session.completed`) emails the
+   buyer their permanent thanks-page link via Resend. Non-2xx on failure so
+   Stripe retries.
+
+### Adding a sellable product
+
+1. Author the deliverable under `{product}/deliverable/` (gitignored).
+2. Add a packaging entry in `scripts/package-deliverable.ts`, run
+   `npm run package:products -- {slug}`, and upload the zip with the printed
+   `wrangler r2 object put` command.
+3. Add a `FULFILLMENT` entry in `src/features/products/api/stripe.ts` and
+   its price env key in `src/lib/server-env.ts` + `.env.example`.
+4. Add the thanks route: `src/pages/products/{slug}/thanks.astro` wrapping
+   `ThankYouPage`.
+5. Stripe dashboard (test mode first, then live):
+   - Product + one-time Price. Copy the `price_…` ID into the env/secret.
+   - Payment Link from that price; set the confirmation to **redirect** to
+     `https://mustafaalfredji.com/products/{slug}/thanks?session_id={CHECKOUT_SESSION_ID}`.
+   - Webhook endpoint `https://mustafaalfredji.com/api/stripe-webhook` for
+     `checkout.session.completed` (+ `checkout.session.async_payment_succeeded`);
+     copy the signing secret.
+6. Secrets: `wrangler secret put STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET`
+   / `STRIPE_PRICE_{PRODUCT}`. Locally, test-mode values go in `.env` and
+   `stripe listen --forward-to localhost:4321/api/stripe-webhook` supplies
+   the webhook secret.
+7. Paste the live Payment Link into `checkout.href` and drop the TODO.
+
+### Lifetime updates
+
+Re-package and re-upload to the same R2 key. Every existing buyer link (the
+session-ID URL from their email) now serves the new bytes. No deploy needed.
+
+### Known trade-offs (v1)
+
+- Refunded sessions can still download (`payment_status` stays `paid`) —
+  acceptable alongside the 30-day guarantee.
+- Meta InitiateCheckout/Purchase undercount versus Stripe (consent gating);
+  the Stripe dashboard is the source of truth for conversion math.

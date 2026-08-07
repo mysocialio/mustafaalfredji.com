@@ -1,0 +1,142 @@
+---
+import { FaLinkedinIn } from 'react-icons/fa6';
+import { SiInstagram, SiThreads, SiTiktok } from 'react-icons/si';
+
+import { FOOTER, PROFILE, type SocialPlatform, withSrc } from '../lib/content';
+
+/**
+ * About · Products · Apply, plus the social icons that used to sit in the
+ * header. Icons only — follower counts belong nowhere near a buying decision.
+ * Rendered statically; react-icons never hydrates here.
+ */
+
+const SOCIAL_ICONS: Record<
+  SocialPlatform,
+  typeof SiInstagram | typeof SiTiktok | typeof SiThreads | typeof FaLinkedinIn
+> = {
+  instagram: SiInstagram,
+  tiktok: SiTiktok,
+  threads: SiThreads,
+  linkedin: FaLinkedinIn,
+};
+
+type Props = {
+  /** Channel scent, forwarded onto the /apply link. */
+  src?: string | null;
+};
+
+const { src = null } = Astro.props;
+---
+
+<footer class="start-footer" data-cta-section="start-footer">
+  <nav aria-label="Storefront">
+    <ul class="start-footer__links">
+      {FOOTER.links.map(link => (
+        <li>
+          <a
+            href={withSrc(link.href, src)}
+            target={'external' in link && link.external ? '_blank' : undefined}
+            rel={'external' in link && link.external ? 'noopener noreferrer' : undefined}
+            data-cta={link.dataCta}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <ul class="start-footer__social" aria-label="Social profiles">
+    {PROFILE.social.map(item => {
+      const Icon = SOCIAL_ICONS[item.platform];
+      return (
+        <li>
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta={item.dataCta}
+            aria-label={item.label}
+          >
+            <Icon size={20} aria-hidden={true} />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <p class="start-footer__copy">© {new Date().getFullYear()} Mustafa Alfredji</p>
+</footer>
+
+<style>
+  .start-footer {
+    /* Clear the mobile sticky bar so the copyright is never trapped under it. */
+    padding: var(--ma-space-10) var(--ma-page-gutter)
+      calc(var(--ma-space-12) + var(--ma-bottom-inset, 0px) + env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid var(--ma-border);
+    text-align: center;
+  }
+
+  .start-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .start-footer__links {
+    gap: var(--ma-space-2) var(--ma-space-6);
+  }
+
+  .start-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ma-target-min);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-medium);
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .start-footer__links a:hover,
+  .start-footer__links a:focus-visible {
+    color: var(--ma-text);
+  }
+
+  .start-footer__social {
+    gap: var(--ma-space-2);
+    margin-block-start: var(--ma-space-4);
+  }
+
+  .start-footer__social a {
+    display: grid;
+    place-items: center;
+    width: var(--ma-target-min);
+    height: var(--ma-target-min);
+    border-radius: var(--ma-radius-md);
+    color: var(--ma-text-meta);
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: color var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .start-footer__social a:hover,
+  .start-footer__social a:focus-visible {
+    color: var(--ma-text);
+  }
+
+  .start-footer__social a :global(svg) {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  .start-footer__copy {
+    margin: var(--ma-space-6) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+  }
+</style>

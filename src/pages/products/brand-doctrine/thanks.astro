@@ -1,0 +1,12 @@
+---
+import { PRODUCT } from '@/features/products/brand-doctrine/content';
+import ThankYouPage from '@/features/products/shared/ThankYouPage.astro';
+---
+
+<ThankYouPage
+  product={PRODUCT}
+  nextStep={{
+    href: '/blog/load-your-brand-into-a-claude-or-chatgpt-project/',
+    label: 'Set up your Claude or ChatGPT Project',
+  }}
+/>

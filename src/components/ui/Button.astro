@@ -21,6 +21,14 @@ type Props = {
    * somebody named it — not because a click happened to land on it.
    */
   'data-cta'?: string;
+  /**
+   * Meta standard event fired on click (e.g. `InitiateCheckout`), with its
+   * conversion value. Only read by the CTA tracker when `data-cta` is also
+   * set — same declared-not-inferred rule as above.
+   */
+  'data-meta-event'?: string;
+  'data-meta-value'?: number;
+  'data-meta-currency'?: string;
 };
 
 const {
@@ -33,6 +41,9 @@ const {
   class: className = '',
   'aria-label': ariaLabel,
   'data-cta': dataCta,
+  'data-meta-event': dataMetaEvent,
+  'data-meta-value': dataMetaValue,
+  'data-meta-currency': dataMetaCurrency,
 } = Astro.props;
 
 const classes = ['ma-button', `ma-button--${variant}`, className];
@@ -50,6 +61,9 @@ const resolvedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
       id={id}
       aria-label={ariaLabel}
       data-cta={dataCta}
+      data-meta-event={dataMetaEvent}
+      data-meta-value={dataMetaValue}
+      data-meta-currency={dataMetaCurrency}
       class:list={classes}
     >
       <slot />
@@ -60,6 +74,9 @@ const resolvedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
       id={id}
       aria-label={ariaLabel}
       data-cta={dataCta}
+      data-meta-event={dataMetaEvent}
+      data-meta-value={dataMetaValue}
+      data-meta-currency={dataMetaCurrency}
       class:list={classes}
     >
       <slot />

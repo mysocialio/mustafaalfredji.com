@@ -32,6 +32,19 @@ interface ImportMetaEnv {
   readonly META_GRAPH_API_VERSION: string | undefined;
   /** Set only while using Events Manager → Test Events. Remove for real traffic. */
   readonly META_TEST_EVENT_CODE: string | undefined;
+
+  /* --- Server-only: `/api/download` + `/api/stripe-webhook`. --- */
+
+  /** Restricted Stripe key (read Checkout Sessions). `sk_test_…` locally. */
+  readonly STRIPE_SECRET_KEY: string | undefined;
+  /** Signing secret for the Stripe webhook endpoint (`whsec_…`). */
+  readonly STRIPE_WEBHOOK_SECRET: string | undefined;
+  /** Price ID of the Brand Doctrine System one-time price (`price_…`). */
+  readonly STRIPE_PRICE_BRAND_DOCTRINE: string | undefined;
+  /** Price ID of the Threads Growth System one-time price (`price_…`). */
+  readonly STRIPE_PRICE_THREADS_GROWTH_SYSTEM: string | undefined;
+  /** Private URL of the unlisted Threads Growth System GPT. Server-only. */
+  readonly GPT_URL_THREADS_GROWTH_SYSTEM: string | undefined;
 }
 
 interface ImportMeta {

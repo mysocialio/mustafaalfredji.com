@@ -1,0 +1,24 @@
+---
+import { PRODUCT } from '@/features/products/creator-growth-stack/content';
+import ThankYouPage from '@/features/products/shared/ThankYouPage.astro';
+
+/**
+ * Item ids must match the fulfillment registry in
+ * `@/features/products/api/stripe.ts` — they become `?item=` on the verified
+ * download URL.
+ */
+---
+
+<ThankYouPage
+  product={PRODUCT}
+  mode="access"
+  items={[
+    { id: 'threads-growth-system', label: 'The Threads Growth System' },
+    { id: 'brand-doctrine', label: 'The Brand Doctrine System' },
+    { id: 'hook-vault', label: 'The Hook Vault' },
+  ]}
+  nextStep={{
+    href: '/blog/load-your-brand-into-a-claude-or-chatgpt-project/',
+    label: 'Set up your Claude or ChatGPT Project',
+  }}
+/>

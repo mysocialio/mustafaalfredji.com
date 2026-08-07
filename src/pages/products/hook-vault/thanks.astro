@@ -1,0 +1,13 @@
+---
+import { PRODUCT } from '@/features/products/hook-vault/content';
+import ThankYouPage from '@/features/products/shared/ThankYouPage.astro';
+---
+
+<ThankYouPage
+  product={PRODUCT}
+  leadText="Hit download, unzip the folder, and open START-HERE.md — the hook bank is ready to read straight away, and the AI documentation loads into Claude or ChatGPT in a couple of minutes."
+  nextStep={{
+    href: '/blog/load-your-brand-into-a-claude-or-chatgpt-project/',
+    label: 'Set up your Claude or ChatGPT Project',
+  }}
+/>

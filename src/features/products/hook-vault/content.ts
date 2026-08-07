@@ -6,26 +6,29 @@ import thumbnail from './thumbnail.svg';
 export const PRODUCT = {
   title: 'The Hook Vault',
   description:
-    'A practical library of hooks, patterns and writing structures built to earn attention — organised so the right opening is minutes away, never a blank page.',
+    'A hook bank of winning openings across niches, plus the AI documentation that turns them into your hooks — so the right opening is minutes away, never a blank page.',
   tagline:
-    'A practical library of hooks, patterns and writing structures built to earn attention — organised so the right opening is minutes away, never a blank page.',
+    'Two things in one download: a large bank of hooks that already earned attention, sorted by niche and by the reaction they provoke — and the AI documentation that teaches Claude or ChatGPT to write new ones in your voice, instead of returning the same recycled openings everyone else is posting.',
   href: LINKS.hookVault,
   thumbnail,
   thumbnailAlt:
     'A stack of hook cards, with one lifted forward and its opening line highlighted.',
   checkout: {
-    // TODO: replace price and href with the live payment link before launch.
     price: '$49',
+    amount: 49,
+    currency: 'USD',
     cta: 'Buy the Hook Vault',
-    href: '#',
+    href: 'https://buy.stripe.com/4gMeVeejG2cR40o9Vf0ZW06',
     includes: [
-      'The complete hook library, organised by intent',
-      'The patterns behind hooks that keep working',
-      'Writing structures for full posts',
+      'The hook bank: winning openings organised by niche and by the reaction they earn',
+      'The AI documentation: context files that teach Claude or ChatGPT to write hooks in your voice',
+      'The patterns behind hooks that keep working, so you can generate your own',
+      'Writing structures that carry a hook through to the point and the action after it',
       'The usage system: hook → idea → platform',
       'Lifetime access, including updates',
     ],
-    note: 'One-time payment · Instant digital access',
+    note: 'One-time payment · Instant download · Works with Claude and ChatGPT',
+    guarantee: '30-day money-back guarantee. One email, no questions.',
   },
   body: [
     {
@@ -38,8 +41,12 @@ export const PRODUCT = {
       heading: 'What’s inside',
       list: [
         {
-          lead: 'The hook library',
-          text: 'opening lines organised by the reaction they earn: curiosity, tension, recognition, proof. You search by intent instead of scrolling.',
+          lead: 'The hook bank',
+          text: 'a large library of openings that already earned attention, organised by niche and by the reaction they provoke: curiosity, tension, recognition, proof. You search by intent instead of scrolling.',
+        },
+        {
+          lead: 'The AI documentation',
+          text: 'context files you load into Claude or ChatGPT so it writes hooks on these patterns in your voice — not the generic openings a cold prompt returns.',
         },
         {
           lead: 'The patterns',
@@ -73,7 +80,7 @@ export const PRODUCT = {
 export const CARD = {
   title: PRODUCT.title,
   description:
-    'A practical library of hooks, patterns and writing structures built to earn attention.',
+    'A hook bank of winning openings across niches, plus the AI documentation to write your own.',
   price: PRODUCT.checkout.price,
   href: PRODUCT.href,
   thumbnail,

@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import { FaHouse } from 'react-icons/fa6';
+import { SiInstagram, SiThreads, SiTiktok } from 'react-icons/si';
+
+import { CROSS_PROMOTE, PROFILE, PROFILE_PIC, PROOF_INLINE, type SocialPlatform } from '../lib/content';
+
+/**
+ * Identity, compressed.
+ *
+ * A top bar carries the two utilities: home on the left, the channels worth
+ * cross-promoting on the right. Follower counts stay off — they read smaller
+ * than the reach numbers below and cost a third of the first mobile screen
+ * without helping anyone decide.
+ *
+ * This is the only place proof appears on the page.
+ */
+const SOCIAL_ICONS: Record<SocialPlatform, typeof SiInstagram> = {
+  instagram: SiInstagram,
+  tiktok: SiTiktok,
+  threads: SiThreads,
+  linkedin: SiInstagram,
+};
+
+const channels = PROFILE.social.filter(item => CROSS_PROMOTE.includes(item.platform));
+---
+
+<header class="start-header" data-cta-section="start-header">
+  <div class="start-header__bar">
+    <a class="start-header__home" href="/" data-cta="start-brand" aria-label="Mustafa Alfredji home">
+      <FaHouse size={18} aria-hidden={true} />
+    </a>
+
+    <ul class="start-header__channels" aria-label="Follow Mustafa">
+      {channels.map(item => {
+        const Icon = SOCIAL_ICONS[item.platform];
+        return (
+          <li>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta={item.dataCtaTop}
+              aria-label={item.label}
+            >
+              <Icon size={18} aria-hidden={true} />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <div class="start-header__identity">
+    <span class="start-header__avatar">
+      <Image
+        src={PROFILE_PIC}
+        alt=""
+        widths={[128, 192]}
+        sizes="64px"
+        width={64}
+        height={64}
+        loading="eager"
+      />
+    </span>
+    <p class="start-header__name">{PROFILE.name}</p>
+    <h1 class="start-header__headline">{PROFILE.headline}</h1>
+    <p class="start-header__bio">{PROFILE.bio}</p>
+    <ul class="start-header__proof" aria-label="Reach at a glance">
+      {PROOF_INLINE.map(item => <li>{item}</li>)}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .start-header {
+    padding: var(--ma-space-3) var(--ma-page-gutter) var(--ma-space-5);
+    border-block-end: 1px solid var(--ma-border);
+  }
+
+  /* Home on the left, the channels worth cross-promoting on the right. */
+  .start-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ma-space-4);
+  }
+
+  .start-header__home,
+  .start-header__channels a {
+    display: grid;
+    place-items: center;
+    width: var(--ma-target-min);
+    height: var(--ma-target-min);
+    border-radius: var(--ma-radius-md);
+    color: var(--ma-text-meta);
+    text-decoration: none;
+    touch-action: manipulation;
+    transition:
+      color var(--ma-duration-standard) var(--ma-ease-standard),
+      background var(--ma-duration-standard) var(--ma-ease-standard);
+  }
+
+  .start-header__home:hover,
+  .start-header__home:focus-visible,
+  .start-header__channels a:hover,
+  .start-header__channels a:focus-visible {
+    background: var(--ma-surface-subtle);
+    color: var(--ma-text);
+  }
+
+  .start-header__channels {
+    display: flex;
+    gap: var(--ma-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .start-header__home :global(svg),
+  .start-header__channels a :global(svg) {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  .start-header__identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 34rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .start-header__avatar {
+    display: block;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border: 1px solid var(--ma-border);
+    border-radius: 50%;
+    background: var(--ma-surface-subtle);
+  }
+
+  .start-header__avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .start-header__name {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .start-header__headline {
+    margin: var(--ma-space-2) 0 0;
+    font-family: var(--ma-font-display);
+    font-size: clamp(1.5rem, 4.8vw, 2.125rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+    text-wrap: balance;
+  }
+
+  .start-header__bio {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  /* The proof strip that replaced the follower tiles. */
+  .start-header__proof {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--ma-space-1) var(--ma-space-2);
+    margin: var(--ma-space-3) 0 0;
+    padding: 0;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    /* Sized to hold both claims on one line at 375px — wrapping strands the
+       separator at the end of the first line. */
+    font-size: 0.75rem;
+    letter-spacing: normal;
+    list-style: none;
+  }
+
+  /* Separator trails its item, so a wrap never orphans a "·" onto a new line. */
+  .start-header__proof li:not(:last-child)::after {
+    content: '·';
+    margin-inline-start: var(--ma-space-2);
+    color: var(--ma-border-strong);
+  }
+</style>

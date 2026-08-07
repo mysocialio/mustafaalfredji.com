@@ -20,6 +20,12 @@ async function load(): Promise<PostHog | null> {
   const key = import.meta.env.PUBLIC_POSTHOG_KEY;
   if (!key) return null;
 
+  // The key lives in the same .env used for production builds, so gate on
+  // hostname rather than key presence: local dev must never pollute the
+  // production project's data.
+  const { hostname } = window.location;
+  if (hostname === 'localhost' || hostname === '127.0.0.1') return null;
+
   const { default: posthog } = await import('posthog-js');
 
   posthog.init(key, {

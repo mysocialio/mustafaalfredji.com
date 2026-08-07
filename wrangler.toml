@@ -37,5 +37,15 @@ not_found_handling = "404-page"
 # block here:
 #   - `PUBLIC_*` is inlined into the bundle at build time by Vite, so it goes
 #     in `.env` / the CI build environment.
-#   - Server secrets for `/api/apply` are read at request time and belong in
-#     `wrangler secret put` (see `src/lib/server-env.ts`).
+#   - Server secrets for `/api/apply`, `/api/download` and `/api/stripe-webhook`
+#     are read at request time and belong in `wrangler secret put`
+#     (see `src/lib/server-env.ts`).
+
+# Paid product zips. The bucket is private — the only path to a file goes
+# through `/api/download`, which verifies a paid Stripe Checkout session first.
+# Create once with `wrangler r2 bucket create mustafaalfredji-products`; ship a
+# new product version with `wrangler r2 object put` (same key = every existing
+# buyer link serves the new bytes — that is the whole "lifetime updates" story).
+[[r2_buckets]]
+binding = "PRODUCT_FILES"
+bucket_name = "mustafaalfredji-products"

@@ -17,6 +17,7 @@
     "validate": "tsx scripts/validate-site.ts",
     "validate:strict": "tsx scripts/validate-site.ts --strict",
     "blog:registry": "tsx scripts/generate-blog-registry.ts",
+    "package:products": "tsx scripts/package-deliverable.ts",
     "deploy": "npm run build && wrangler deploy",
     "cf:preview": "npm run build && wrangler dev",
     "fonts": "python3 scripts/build-webfonts.py",

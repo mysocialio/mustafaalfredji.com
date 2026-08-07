@@ -1,0 +1,280 @@
+---
+import { Image } from 'astro:assets';
+import { FaUsers } from 'react-icons/fa6';
+
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { ACTIVE_CAMPAIGN, CAMPAIGN_SHELF_DUPLICATE, SHELF, SHELF_SECTION } from '../lib/content';
+
+/**
+ * The actual products, with actual prices and actual buy buttons.
+ *
+ * Deliberately not a router: a viral post can turn a $59–$169 purchase into
+ * revenue the same day, and every extra click between the visitor and the buy
+ * button costs a share of that. Whatever is in the featured slot is filtered
+ * out so the page never shows the same full card twice.
+ */
+const duplicate = CAMPAIGN_SHELF_DUPLICATE[ACTIVE_CAMPAIGN];
+const items = SHELF.filter(item => item.dataCta !== duplicate);
+---
+
+<section id="shop" class="shelf" aria-labelledby="shelf-heading" data-cta-section="start-shop">
+  <Container>
+    <p class="shelf__kicker">
+      <span class="shelf__kicker-icon">
+        <FaUsers size={14} aria-hidden={true} />
+      </span>
+      {SHELF_SECTION.kicker}
+    </p>
+    <h2 id="shelf-heading">{SHELF_SECTION.heading}</h2>
+
+    <div class="shelf__list" role="list">
+      {items.map(item => (
+        <article class:list={['shelf__card', item.featured && 'shelf__card--featured']} role="listitem">
+          {item.badge && <p class="shelf__badge">{item.badge}</p>}
+
+          <div class="shelf__top">
+            <div class="shelf__copy">
+              <h3>{item.title}</h3>
+              <p class="shelf__price">
+                <strong>{item.price}</strong>
+                {item.priceNote && <span>{item.priceNote}</span>}
+              </p>
+              {item.savings && <p class="shelf__savings">{item.savings}</p>}
+            </div>
+            <div class="shelf__media">
+              <Image
+                src={item.thumbnail}
+                alt={item.thumbnailAlt}
+                widths={[160, 240, 320]}
+                sizes="88px"
+                width={88}
+                height={88}
+              />
+            </div>
+          </div>
+
+          <div class="shelf__meta">
+            <p class="shelf__desc">{item.description}</p>
+            {item.contents && (
+              <p class="shelf__contents">{item.contents.join(' · ')}</p>
+            )}
+          </div>
+
+          <Button
+            variant={item.featured ? 'emotional' : 'secondary'}
+            href={item.href}
+            class="shelf__cta"
+            data-cta={item.dataCta}
+          >
+            {item.cta}
+          </Button>
+
+          <p class="shelf__reassurance">{item.reassurance}</p>
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .shelf {
+    padding-block: clamp(var(--ma-space-5), 3vw, var(--ma-space-8));
+    scroll-margin-top: var(--ma-space-8);
+  }
+
+  /* Names who the section is for before the heading says what is in it. */
+  .shelf__kicker {
+    display: flex;
+    gap: var(--ma-space-2);
+    align-items: center;
+    margin: 0;
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .shelf__kicker-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--ma-detail-tint);
+    border-radius: 50%;
+    background: var(--ma-detail-tint);
+  }
+
+  .shelf__kicker-icon :global(svg) {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  .shelf h2 {
+    max-width: 22rem;
+    margin: var(--ma-space-3) 0 0;
+    font-family: var(--ma-font-display);
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+  }
+
+  .shelf__list {
+    display: grid;
+    gap: var(--ma-space-4);
+    margin-block-start: var(--ma-space-6);
+  }
+
+  .shelf__card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--ma-space-5);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+  }
+
+  /* The bundle is the highest-value purchase, so it carries the brass edge
+     and the filled button while the singles stay quiet. */
+  .shelf__card--featured {
+    border-color: var(--ma-detail-strong);
+  }
+
+  .shelf__badge {
+    align-self: flex-start;
+    margin: 0 0 var(--ma-space-3);
+    padding: 0.2em 0.6em;
+    border-radius: var(--ma-radius-sm);
+    background: var(--ma-detail-strong);
+    color: var(--ma-text-on-accent);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .shelf__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ma-space-4);
+    align-items: start;
+  }
+
+  /* The product name is the thing being sold, so it carries the card. */
+  .shelf__copy h3 {
+    margin: 0;
+    font-family: var(--ma-font-display);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-lede);
+    text-wrap: balance;
+  }
+
+  .shelf__price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-1) var(--ma-space-2);
+    align-items: baseline;
+    margin: var(--ma-space-2) 0 0;
+  }
+
+  .shelf__price strong {
+    font-family: var(--ma-font-display);
+    font-size: var(--ma-text-2xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1;
+  }
+
+  .shelf__price span {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  /* The compare-at price says what it costs apart; this says what buying
+     together actually saves — the number that closes a bundle. */
+  .shelf__savings {
+    margin: var(--ma-space-1) 0 0;
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  /* Groups the description with the optional "what's inside" line, so the
+     gap before the button is one rule regardless of whether contents exist. */
+  .shelf__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ma-space-2);
+    margin: var(--ma-space-3) 0 var(--ma-space-5);
+  }
+
+  .shelf__desc {
+    margin: 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  /* The compact "what's inside" line — real product names, not a paragraph. */
+  .shelf__contents {
+    margin: 0;
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    letter-spacing: var(--ma-tracking-body);
+  }
+
+  .shelf__media {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    overflow: hidden;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-subtle);
+  }
+
+  .shelf__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Buy buttons align across cards of different copy lengths. */
+  .shelf__card :global(.shelf__cta) {
+    width: 100%;
+    margin-block-start: auto;
+  }
+
+  .shelf__reassurance {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  @media (min-width: 48rem) {
+    .shelf__list {
+      grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    }
+
+    /* Side by side, a one-line note next to two-line ones lifted its card's
+       buy button out of alignment. Reserve both lines. */
+    .shelf__reassurance {
+      min-height: calc(var(--ma-line-relaxed) * 2em);
+    }
+  }
+</style>

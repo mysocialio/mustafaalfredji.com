@@ -1,0 +1,312 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { ProductContent } from './types';
+
+/**
+ * Post-purchase page. Stripe redirects here with `?session_id={id}` — the
+ * session ID is the buyer's capability, so the very first inline script moves
+ * it out of the URL (into sessionStorage) before analytics can capture a
+ * pageview carrying it. The download button then calls `/api/download`, which
+ * re-verifies the session against Stripe on every click.
+ *
+ * Static and noindex: the page itself holds no secrets — without a session ID
+ * it only says "open the link from your email".
+ */
+/** One button on the page. A bundle passes several; a product passes none. */
+export type ThankYouItem = {
+  /** Matches the `id` in the fulfillment registry — becomes `?item=`. */
+  id: string;
+  label: string;
+};
+
+type Props = {
+  product: ProductContent;
+  /**
+   * How the product is fulfilled: `download` streams a zip, `access` opens a
+   * private destination (e.g. an unlisted GPT). Both go through
+   * `/api/download`, which verifies the session either way.
+   */
+  mode?: 'download' | 'access';
+  /** Override the ready-state paragraph when the default doesn't fit. */
+  leadText?: string;
+  /** Override the button label. Ignored when `items` is set. */
+  ctaLabel?: string;
+  /**
+   * Bundle contents — one verified button each. Omit for a single product,
+   * which then gets one unqualified button and a link with no `?item=`.
+   */
+  items?: readonly ThankYouItem[];
+  /** First thing to do after downloading — usually the setup tutorial. */
+  nextStep?: { href: string; label: string };
+};
+
+const { product, mode = 'download', leadText, ctaLabel, items, nextStep } = Astro.props;
+const isDownload = mode === 'download';
+const isBundle = Boolean(items?.length);
+const readyText =
+  leadText ??
+  (isBundle
+    ? 'Your purchase is verified. Every item below is yours — open them whenever you need, this page keeps working.'
+    : isDownload
+      ? 'Hit download, unzip the folder, and open START-HERE.md — you’ll be up and running in about fifteen minutes.'
+      : 'Your purchase is verified. The button below opens your private access — it stays yours, and this page keeps working whenever you need the link again.');
+const buttonLabel = ctaLabel ?? (isDownload ? `Download ${product.title}` : `Open ${product.title}`);
+const noun = isBundle ? 'access link' : isDownload ? 'download link' : 'access link';
+const slug = product.href.split('/').filter(Boolean).pop() ?? product.href;
+const purchaseMeta = JSON.stringify({
+  slug,
+  value: product.checkout.amount ?? 0,
+  currency: product.checkout.currency ?? 'USD',
+});
+---
+
+<BaseLayout
+  title={`${isDownload ? 'Your download' : 'Your access'} — ${product.title}`}
+  description={product.description}
+  noindex
+>
+  <!-- Runs during parsing, before any deferred module (PostHog included):
+       pocket the session id, then scrub it from the address bar. -->
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var sessionId = params.get('session_id');
+      if (!sessionId) return;
+      try {
+        sessionStorage.setItem('ma:download-session', sessionId);
+      } catch (_) {
+        /* Storage blocked — the fallback below re-reads the URL. */
+        window.__maDownloadSession = sessionId;
+      }
+      params.delete('session_id');
+      var query = params.toString();
+      history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+    })();
+  </script>
+
+  <SiteHeader />
+  <main id="main-content">
+    <div class="thanks">
+      <Container>
+        <article class="thanks__card" data-product={purchaseMeta}>
+          <p class="ma-kicker">Purchase confirmed</p>
+          <h1>{product.title} is yours.</h1>
+
+          <div class="thanks__state" data-state="ready" hidden>
+            <p>{readyText}</p>
+
+            {items?.length ? (
+              <ul class="thanks__items">
+                {/* The item id rides on the <li>, not the Button: the design
+                    system primitive keeps its narrow prop surface, and the
+                    script reads it from the closest wrapper. */}
+                {items.map(item => (
+                  <li data-item={item.id}>
+                    <Button
+                      variant="emotional"
+                      class="thanks__item-button"
+                      data-cta="product-download"
+                      href="#"
+                    >
+                      Open {item.label}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Button variant="emotional" id="thanks-download" data-cta="product-download" href="#">
+                {buttonLabel}
+              </Button>
+            )}
+
+            <small>
+              A permanent copy of this {noun} is in your email receipt — keep that email. The same
+              link always serves the latest version.
+            </small>
+          </div>
+
+          <div class="thanks__state" data-state="missing" hidden>
+            <p>
+              This page needs the purchase reference from your receipt. Open the {noun} in the email
+              you got after checkout, and it will unlock here.
+            </p>
+            <small>
+              Can't find the email? Reply to your Stripe receipt and I'll sort it personally.
+            </small>
+          </div>
+
+          {
+            nextStep && (
+              <div class="thanks__next">
+                <p>Next step</p>
+                <a href={nextStep.href}>{nextStep.label} →</a>
+              </div>
+            )
+          }
+        </article>
+      </Container>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  import { EVENTS, META_EVENTS } from '@/lib/analytics/events';
+  import { META_EVENT_NAME } from '@/lib/analytics/meta-pixel';
+  import { trackEvent } from '@/lib/analytics/posthog';
+
+  declare global {
+    interface Window {
+      __maDownloadSession?: string;
+    }
+  }
+
+  const card = document.querySelector<HTMLElement>('.thanks__card');
+  // One button for a product, several for a bundle — same verified endpoint,
+  // distinguished by `?item=`.
+  const downloads = [
+    ...document.querySelectorAll<HTMLAnchorElement>('[data-cta="product-download"]'),
+  ];
+
+  let sessionId: string | null = null;
+  try {
+    sessionId = sessionStorage.getItem('ma:download-session');
+  } catch {
+    sessionId = null;
+  }
+  sessionId ??=
+    window.__maDownloadSession ??
+    new URLSearchParams(window.location.search).get('session_id');
+
+  const show = (state: string) => {
+    document.querySelectorAll<HTMLElement>('.thanks__state').forEach(el => {
+      el.hidden = el.dataset.state !== state;
+    });
+  };
+
+  if (sessionId && downloads.length > 0 && card) {
+    for (const link of downloads) {
+      const item = link.closest<HTMLElement>('[data-item]')?.dataset.item;
+      link.href = `/api/download?session_id=${encodeURIComponent(sessionId)}${
+        item ? `&item=${encodeURIComponent(item)}` : ''
+      }`;
+    }
+    show('ready');
+
+    // One Purchase per session id, however often the page is refreshed. The
+    // eventID is the session id so a future server-side CAPI Purchase dedupes.
+    const firedKey = `ma:purchase-fired:${sessionId}`;
+    let alreadyFired = false;
+    try {
+      alreadyFired = Boolean(sessionStorage.getItem(firedKey));
+      if (!alreadyFired) sessionStorage.setItem(firedKey, '1');
+    } catch {
+      alreadyFired = false;
+    }
+
+    if (!alreadyFired) {
+      const meta = JSON.parse(card.dataset.product ?? '{}') as {
+        slug?: string;
+        value?: number;
+        currency?: string;
+      };
+      void trackEvent(EVENTS.PURCHASE_COMPLETED, {
+        product: meta.slug ?? '',
+        value: meta.value ?? 0,
+        currency: meta.currency ?? 'USD',
+      });
+      window.dispatchEvent(
+        new CustomEvent(META_EVENT_NAME, {
+          detail: {
+            name: META_EVENTS.PURCHASE,
+            eventId: sessionId,
+            parameters: {
+              value: meta.value ?? 0,
+              currency: meta.currency ?? 'USD',
+              content_name: meta.slug ?? '',
+            },
+          },
+        }),
+      );
+    }
+  } else {
+    show('missing');
+  }
+</script>
+
+<style>
+  .thanks {
+    padding-block: clamp(var(--ma-space-10), 6vw, var(--ma-space-16));
+  }
+
+  .thanks__card {
+    max-width: 38rem;
+    margin-inline: auto;
+    padding: clamp(var(--ma-space-7), 4vw, var(--ma-space-10));
+    border: 1px solid var(--ma-border-strong);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+  }
+
+  .thanks__card h1 {
+    margin: var(--ma-space-3) 0 var(--ma-space-5);
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .thanks__state p {
+    margin: 0 0 var(--ma-space-5);
+    color: var(--ma-text-muted);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .thanks__items {
+    display: grid;
+    gap: var(--ma-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thanks__items :global(.thanks__item-button) {
+    width: 100%;
+  }
+
+  .thanks__state small {
+    display: block;
+    margin-block-start: var(--ma-space-4);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: 1.6;
+  }
+
+  .thanks__next {
+    margin-block-start: var(--ma-space-7);
+    padding-block-start: var(--ma-space-5);
+    border-block-start: 1px solid var(--ma-border);
+  }
+
+  .thanks__next p {
+    margin: 0 0 var(--ma-space-2);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-type-label-size);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .thanks__next a {
+    color: var(--ma-text);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: none;
+  }
+
+  .thanks__next a:hover {
+    text-decoration: underline;
+  }
+</style>

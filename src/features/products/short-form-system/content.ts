@@ -16,6 +16,8 @@ export const PRODUCT = {
   checkout: {
     // TODO: replace price and href with the live payment link before launch.
     price: '$129',
+    amount: 129,
+    currency: 'USD',
     cta: 'Get the System',
     href: '#',
     includes: [

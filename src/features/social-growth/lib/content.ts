@@ -21,7 +21,7 @@ export const LINKS = {
   hooks: '/hooks',
   hookVault: '/products/hook-vault',
   blueprintProduct: '/products/social-media-blueprint',
-  viralThreadsGpt: '/products/viral-threads-gpt',
+  threadsGrowthSystem: '/products/threads-growth-system',
   mysocial: 'https://mysocial.io',
   mysocialHowItWorks: 'https://mysocial.io/how-it-works',
 } as const;
@@ -269,11 +269,11 @@ export const PRODUCTS = {
       thumbnail: hookFrameworkThumbnail,
     },
     {
-      title: 'Viral Threads GPT',
+      title: 'The Threads Growth System',
       description:
-        'A custom GPT trained on tens of thousands of viral threads — pick a goal, grow followers or drive leads.',
-      cta: 'Explore Viral Threads GPT',
-      href: LINKS.viralThreadsGpt,
+        'A custom GPT that writes high-performing Threads posts — pick a goal, grow followers or drive leads.',
+      cta: 'Explore the Threads Growth System',
+      href: LINKS.threadsGrowthSystem,
     },
     {
       title: 'The Hook Vault',

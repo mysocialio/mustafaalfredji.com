@@ -20,6 +20,7 @@ export type IntentId =
   | 'vip'
   | 'ai'
   | 'custom-ai'
+  | 'call'
   | 'collab'
   | 'speaking'
   | 'media'
@@ -72,6 +73,12 @@ export const INTENTS: ReadonlyArray<{
     label: 'MySocial VIP',
     hint: 'Building products, software and partnerships around an audience',
     slugs: ['vip'],
+  },
+  {
+    id: 'call',
+    label: '1:1 call',
+    hint: 'A focused hour — strategy, content, AI or the next decision',
+    slugs: ['call', '1-1', '1on1'],
   },
   {
     id: 'partnership',

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Three product cards bound together into one stack">
+  <!-- Quiet Sovereign palette: bone canvas, clay mist cards, graphite text bars,
+       one oxblood price and a brass bracket as the only accents. -->
+  <rect width="1600" height="900" fill="#F5F1EA"/>
+
+  <!-- The three products, fanned so all of them read at once -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="5">
+    <g transform="translate(180 210)">
+      <rect width="420" height="150" rx="16" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="58" fill="#A78450">01</text>
+      <rect x="40" y="80" width="250" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="40" y="110" width="180" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+    <g transform="translate(250 390)">
+      <rect width="420" height="150" rx="16" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="58" fill="#A78450">02</text>
+      <rect x="40" y="80" width="290" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="40" y="110" width="220" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+    <g transform="translate(320 570)">
+      <rect width="420" height="150" rx="16" fill="#EDE7DC" stroke="#CFC6BA" stroke-width="2"/>
+      <text x="40" y="58" fill="#A78450">03</text>
+      <rect x="40" y="80" width="230" height="16" rx="8" fill="#B9AE9F"/>
+      <rect x="40" y="110" width="260" height="10" rx="5" fill="#CFC6BA"/>
+    </g>
+  </g>
+
+  <!-- The brass bracket: three separate things bought as one -->
+  <path d="M812 236 H852 V694 H812" fill="none" stroke="#A78450" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M852 465 H906" stroke="#A78450" stroke-width="3" stroke-linecap="round"/>
+  <path d="M894 453 L912 465 L894 477" fill="none" stroke="#A78450" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- The stack: the only strong-stroked object on the canvas -->
+  <g transform="translate(944 236)">
+    <rect width="480" height="458" rx="20" fill="#FBF8F3" stroke="#17191C" stroke-width="2.5"/>
+    <text x="56" y="84" fill="#A78450" font-family="ui-monospace, 'SF Mono', Menlo, monospace"
+          font-size="24" letter-spacing="6">THE STACK</text>
+    <!-- oxblood carries the only emphasis: the one price that replaces three -->
+    <rect x="56" y="116" width="270" height="26" rx="13" fill="#6B3E38"/>
+    <path d="M56 176 H288" stroke="#A78450" stroke-width="3" stroke-linecap="round"/>
+    <rect x="56" y="210" width="360" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="56" y="244" width="320" height="13" rx="6.5" fill="#3A3E44"/>
+    <rect x="56" y="278" width="340" height="13" rx="6.5" fill="#3A3E44"/>
+    <path d="M56 328 H424" stroke="#CFC6BA" stroke-width="2"/>
+    <rect x="56" y="360" width="280" height="12" rx="6" fill="#CFC6BA"/>
+    <rect x="56" y="390" width="330" height="12" rx="6" fill="#CFC6BA"/>
+  </g>
+</svg>

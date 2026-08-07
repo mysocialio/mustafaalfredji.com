@@ -24,7 +24,14 @@ export type ServerEnvKey =
   | 'META_CONVERSIONS_API_TOKEN'
   | 'META_GRAPH_API_VERSION'
   | 'META_TEST_EVENT_CODE'
-  | 'PUBLIC_META_PIXEL_ID';
+  | 'PUBLIC_META_PIXEL_ID'
+  | 'STRIPE_SECRET_KEY'
+  | 'STRIPE_WEBHOOK_SECRET'
+  | 'STRIPE_PRICE_BRAND_DOCTRINE'
+  | 'STRIPE_PRICE_THREADS_GROWTH_SYSTEM'
+  | 'STRIPE_PRICE_HOOK_VAULT'
+  | 'STRIPE_PRICE_CREATOR_GROWTH_STACK'
+  | 'GPT_URL_THREADS_GROWTH_SYSTEM';
 
 /** Resolved once per isolate; `null` means "not running on Workers". */
 let cachedWorkerEnv: Record<string, unknown> | null | undefined;
@@ -47,6 +54,29 @@ async function workerEnv(): Promise<Record<string, unknown> | null> {
     cachedWorkerEnv = null;
   }
   return cachedWorkerEnv;
+}
+
+/**
+ * The subset of Cloudflare's `R2Bucket` interface this site uses. Typed inline
+ * so a single `get` call does not pull in `@cloudflare/workers-types`.
+ */
+export type ProductFilesBucket = {
+  get(key: string): Promise<{
+    body: ReadableStream;
+    size: number;
+    httpEtag: string;
+  } | null>;
+};
+
+/**
+ * Named Worker bindings (wrangler.toml), which live on the same
+ * `cloudflare:workers` env object as secrets. Returns `undefined` off-Workers —
+ * callers must treat a missing binding as "not configured", same as a missing
+ * secret.
+ */
+export async function serverBinding(name: 'PRODUCT_FILES'): Promise<ProductFilesBucket | undefined> {
+  const binding = (await workerEnv())?.[name];
+  return binding ? (binding as ProductFilesBucket) : undefined;
 }
 
 /**

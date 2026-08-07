@@ -22,6 +22,8 @@ export const PRODUCT = {
   checkout: {
     // TODO: replace price and href with the live payment link before launch.
     price: '$99',
+    amount: 99,
+    currency: 'USD',
     cta: 'Get the Protocol',
     href: '#',
     includes: [

@@ -15,6 +15,9 @@ export const EVENTS = {
   APPLY_STEP_COMPLETED: 'apply_step_completed',
   APPLY_ERROR: 'apply_error',
   APPLY_SUBMITTED: 'apply_submitted',
+  /* Product checkout funnel: buy-button click → Stripe → thanks page. */
+  CHECKOUT_STARTED: 'checkout_started',
+  PURCHASE_COMPLETED: 'purchase_completed',
 } as const;
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
@@ -31,6 +34,8 @@ export const META_EVENTS = {
   CONTACT: 'Contact',
   LEAD: 'Lead',
   VIEW_CONTENT: 'ViewContent',
+  INITIATE_CHECKOUT: 'InitiateCheckout',
+  PURCHASE: 'Purchase',
 } as const;
 
 export type MetaEventName = (typeof META_EVENTS)[keyof typeof META_EVENTS];

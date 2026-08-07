@@ -87,7 +87,7 @@ Five products, all **BUILT, NOT SELLING** — pages are complete, prices are set
 |---|---:|---|
 | **The Brand Doctrine System** | $149 | Guided AI experience that generates a 14-document brand doctrine stack — audience psychology, hidden desires, shame stories, voice, power words, hooks — compiled into a master context file for Claude/ChatGPT. The flagship; the OS the others plug into. |
 | **The Short-Form System** | $129 | Complete short-form video course: viral structure, hooks, scripting, equipment, batching, editing, publishing, repurposing, views→business. |
-| **Viral Threads GPT** | $59 | Custom GPT trained on tens of thousands of viral threads. Two modes: grow followers, drive leads. |
+| **The Threads Growth System** | $59 | Custom GPT for Meta's Threads (renamed from Viral Threads GPT, 2026-08 — a competitor owned the old name). Two modes: grow followers, drive leads. |
 | **The Hook Vault** | $49 | Hook library organised by the reaction earned (curiosity, tension, recognition, proof), plus patterns, post structures, and a usage system. |
 | **The Social Media Blueprint** | $79 | Four decisions made once: platforms, topics, formats, path to business. |
 
@@ -288,7 +288,7 @@ Sorted by price, across all engines:
 | MySocial Premium (app) | MySocial | $29/mo · $199/yr | **LIVE** |
 | The Hook Vault | Mustafa | $49 | BUILT |
 | MySocial Creator Memory | MySocial | $49/mo · $490/yr | CONFIGURED |
-| Viral Threads GPT | Mustafa | $59 | BUILT |
+| The Threads Growth System | Mustafa | $59 | BUILT |
 | The Social Media Blueprint | Mustafa | $79 | BUILT |
 | Elite Standard Pro Annual | Elite Standard | $79.99/yr | CONFIGURED |
 | Elite Body Protocol | Elite Standard | $99 launch → $149–199 | BUILT |
@@ -371,11 +371,11 @@ Found while reconciling the strategy corpus against what is actually shipped and
 
 **5. The Standards Reset is priced inconsistently.** The homepage and `/rebuild` sell it at $99; the Elite Standard strategy specifies "Elite Reset" at Free–$49. Different name, different price, same slot.
 
-**6. The highest-ticket offers have no pages.** `/brand`, `/advisory`, `/speaking` and `/start` are all called for in the domain architecture and none exist. Everything from $1,500 to $100,000+ currently routes through a generic `/apply` with no page explaining what is being bought or what it costs. (`/private` is a deliberate exception — that decision was made and should stand.)
+**6. The highest-ticket offers have no pages.** `/brand`, `/advisory` and `/speaking` are called for in the domain architecture and none exist. `/start` now ships as the link-in-bio founder storefront (four paths + priced products + Apply). Everything from $1,500 to $100,000+ still routes through a generic `/apply` with no page explaining what is being bought or what it costs. (`/private` is a deliberate exception — that decision was made and should stand.)
 
 **7. Service prices are invisible site-wide.** `/ai`, `/ai/blueprint`, `/social-growth/blueprint` and `/social-growth/vip` describe deliverables but quote no number, so every enquiry arrives unqualified on budget.
 
-**8. The creator product line post-dates the strategy.** Brand Doctrine, Short-Form System, Viral Threads GPT, Hook Vault and Social Media Blueprint appear nowhere in the July 2026 ecosystem doc. The doc needs a section for them, or the storefront needs to be reconciled against it.
+**8. The creator product line post-dates the strategy.** Brand Doctrine, Short-Form System, the Threads Growth System, Hook Vault and Social Media Blueprint appear nowhere in the July 2026 ecosystem doc. The doc needs a section for them, or the storefront needs to be reconciled against it.
 
 **9. Dormant Stripe products are still active.** Klipster AI Creator/Team plans and "Mysocial Ultra + 400 iMagic Credits" ($99/mo) remain active in live mode. Worth archiving to keep the catalogue honest.
 

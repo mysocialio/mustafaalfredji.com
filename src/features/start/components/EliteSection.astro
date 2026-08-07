@@ -1,0 +1,127 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { ELITE } from '../lib/content';
+
+/**
+ * The flagship personal product, directly under the featured slot.
+ *
+ * This is the offer for the largest audience — everyone arriving from the
+ * standards, identity and relationship content — so it gets a full card of its
+ * own rather than a row in a list. It sits beside the digital products, not
+ * instead of them: different visitor, different job.
+ */
+---
+
+<section id="elite" class="elite" aria-labelledby="elite-heading" data-cta-section="start-elite">
+  <Container>
+    <article class="elite__card">
+      <div class="elite__head">
+        <span class="elite__logo">
+          <img src="/logos/elite-standard.png" alt="" width="48" height="48" loading="lazy" />
+        </span>
+        <div>
+          <h2 id="elite-heading">{ELITE.name}</h2>
+          <p class="elite__outcome">{ELITE.headline}</p>
+        </div>
+      </div>
+
+      <p class="elite__desc">{ELITE.description}</p>
+
+      <Button
+        variant="emotional"
+        href={ELITE.href}
+        target="_blank"
+        class="elite__cta"
+        data-cta={ELITE.dataCta}
+      >
+        {ELITE.cta}
+      </Button>
+
+      <p class="elite__note">{ELITE.note}</p>
+    </article>
+  </Container>
+</section>
+
+<style>
+  .elite {
+    padding-block: clamp(var(--ma-space-4), 2vw, var(--ma-space-6));
+    scroll-margin-top: var(--ma-space-8);
+  }
+
+  .elite__card {
+    padding: var(--ma-space-6);
+    border: 1px solid var(--ma-border-strong);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-xs);
+  }
+
+  .elite__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--ma-space-4);
+    align-items: start;
+  }
+
+  .elite__logo {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-subtle);
+  }
+
+  .elite__logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    object-fit: contain;
+  }
+
+  .elite__card h2 {
+    margin: 0;
+    font-family: var(--ma-font-display);
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+  }
+
+  .elite__outcome {
+    margin: var(--ma-space-2) 0 0;
+    color: var(--ma-text);
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-lede);
+    text-wrap: balance;
+  }
+
+  .elite__desc {
+    margin: var(--ma-space-4) 0 var(--ma-space-5);
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-sm);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .elite__card :global(.elite__cta) {
+    width: 100%;
+  }
+
+  .elite__note {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  @media (min-width: 40rem) {
+    .elite__card :global(.elite__cta) {
+      width: auto;
+    }
+  }
+</style>

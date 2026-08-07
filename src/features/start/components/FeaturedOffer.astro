@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import { SiInstagram, SiThreads, SiTiktok } from 'react-icons/si';
+
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { CAMPAIGN, CAMPAIGN_LABEL, type SocialPlatform } from '../lib/content';
+
+const BRAND_ICONS: Record<SocialPlatform, typeof SiThreads> = {
+  threads: SiThreads,
+  instagram: SiInstagram,
+  tiktok: SiTiktok,
+  linkedin: SiThreads,
+};
+
+const BrandIcon = CAMPAIGN.brand ? BRAND_ICONS[CAMPAIGN.brand] : null;
+
+/**
+ * The featured campaign slot — the only card that breaks the page's calm
+ * uniformity, with a brass rule, a display-scale price and the only filled
+ * emotional CTA above the fold.
+ *
+ * Its contents come from `CAMPAIGN`, so switching what is being pushed is one
+ * line in content.ts and the bio URL never changes. Labelled "Featured now"
+ * rather than "Start here": this is what Mustafa is promoting, which is not
+ * necessarily where a given visitor should begin.
+ */
+const isPurchase = Boolean(CAMPAIGN.price);
+---
+
+<section
+  id="featured"
+  class="featured"
+  aria-labelledby="featured-heading"
+  data-cta-section="start-featured"
+>
+  <Container>
+    <article class="featured__card">
+      <p class="featured__eyebrow">{CAMPAIGN_LABEL}</p>
+
+      <div class="featured__head">
+        <div class="featured__intro">
+          <h2 id="featured-heading">{CAMPAIGN.name}</h2>
+          <p class="featured__outcome">{CAMPAIGN.headline}</p>
+        </div>
+        {CAMPAIGN.thumbnail && (
+          <div class="featured__media">
+            <Image
+              src={CAMPAIGN.thumbnail}
+              alt={CAMPAIGN.thumbnailAlt ?? ''}
+              widths={[240, 320, 480]}
+              sizes="(min-width: 48rem) 132px, 96px"
+              width={132}
+              height={132}
+              loading="eager"
+            />
+            {/* The platform the product is built for, named on the artwork. */}
+            {BrandIcon && (
+              <span class="featured__brand">
+                <BrandIcon size={16} aria-hidden={true} />
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+
+      <p class="featured__desc">{CAMPAIGN.description}</p>
+
+      <div class="featured__buy">
+        {CAMPAIGN.price && (
+          <p class="featured__price">
+            <strong>{CAMPAIGN.price}</strong>
+            {CAMPAIGN.priceNote && <span>{CAMPAIGN.priceNote}</span>}
+          </p>
+        )}
+        <Button
+          variant="emotional"
+          href={CAMPAIGN.href}
+          target={CAMPAIGN.external ? '_blank' : undefined}
+          class="featured__cta"
+          data-cta={CAMPAIGN.dataCta}
+          data-meta-event={isPurchase ? 'InitiateCheckout' : undefined}
+          data-meta-value={isPurchase ? CAMPAIGN.amount : undefined}
+          data-meta-currency={isPurchase ? CAMPAIGN.currency : undefined}
+        >
+          {CAMPAIGN.cta}
+        </Button>
+      </div>
+
+      {CAMPAIGN.reassurance && <p class="featured__reassurance">{CAMPAIGN.reassurance}</p>}
+    </article>
+  </Container>
+</section>
+
+<style>
+  .featured {
+    padding-block: clamp(var(--ma-space-5), 3vw, var(--ma-space-8));
+    scroll-margin-top: var(--ma-space-8);
+  }
+
+  .featured__card {
+    position: relative;
+    padding: var(--ma-space-6);
+    overflow: hidden;
+    border: 1px solid var(--ma-border-strong);
+    border-radius: var(--ma-radius-xl);
+    background: var(--ma-surface-raised);
+    box-shadow: var(--ma-shadow-md);
+  }
+
+  /* The single accent that marks this as the promoted offer. */
+  .featured__card::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 3px;
+    background: var(--ma-detail-strong);
+  }
+
+  .featured__eyebrow {
+    margin: 0;
+    color: var(--ma-detail-strong);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    font-weight: var(--ma-weight-bold);
+    letter-spacing: var(--ma-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  /* Mobile stacks so the headline gets the full column width — beside the
+     thumbnail it broke into four cramped lines. */
+  .featured__head {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--ma-space-3);
+    align-items: start;
+    margin-block-start: var(--ma-space-3);
+  }
+
+  .featured__card h2 {
+    margin: 0;
+    font-family: var(--ma-font-display);
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-display);
+    line-height: var(--ma-line-display);
+    text-wrap: balance;
+  }
+
+  /* The outcome sits under the name, not above it: the product is what is
+     being sold, so the product is what the card says first. */
+  .featured__outcome {
+    margin: var(--ma-space-3) 0 0;
+    color: var(--ma-text);
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-lg);
+    line-height: var(--ma-line-lede);
+    text-wrap: balance;
+  }
+
+  .featured__media {
+    position: relative;
+    flex-shrink: 0;
+    width: clamp(72px, 19vw, 132px);
+    aspect-ratio: 1;
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-subtle);
+  }
+
+  .featured__media :global(img) {
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+  }
+
+  .featured__brand {
+    position: absolute;
+    inset-block-end: -6px;
+    inset-inline-end: -6px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--ma-border);
+    border-radius: 50%;
+    background: var(--ma-surface-solid);
+    color: var(--ma-text);
+    box-shadow: var(--ma-shadow-xs);
+  }
+
+  .featured__brand :global(svg) {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+
+  .featured__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .featured__desc {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-md);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .featured__buy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ma-space-4);
+    align-items: center;
+    margin-block-start: var(--ma-space-5);
+  }
+
+  .featured__price {
+    display: flex;
+    gap: var(--ma-space-2);
+    align-items: baseline;
+    margin: 0;
+  }
+
+  .featured__price strong {
+    font-family: var(--ma-font-display);
+    font-size: clamp(2rem, 7vw, 2.75rem);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: 1;
+  }
+
+  .featured__price span {
+    color: var(--ma-text-meta);
+    font-family: var(--ma-font-mono);
+    font-size: var(--ma-text-xs);
+    letter-spacing: var(--ma-tracking-wide);
+  }
+
+  .featured__card :global(.featured__cta) {
+    flex: 1 1 12rem;
+  }
+
+  .featured__reassurance {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  @media (min-width: 40rem) {
+    .featured__card {
+      padding: var(--ma-space-8);
+    }
+
+    .featured__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .featured__intro {
+      order: -1;
+    }
+
+    .featured__card :global(.featured__cta) {
+      flex: 0 0 auto;
+    }
+  }
+</style>

@@ -16,6 +16,8 @@ export const PRODUCT = {
   checkout: {
     // TODO: replace price and href with the live payment link before launch.
     price: '$79',
+    amount: 79,
+    currency: 'USD',
     cta: 'Buy the Blueprint',
     href: '#',
     includes: [

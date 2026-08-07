@@ -1,0 +1,138 @@
+---
+import { STICKY_CTA } from '../lib/content';
+
+/**
+ * Mobile-only bar that keeps the featured offer one tap away after it scrolls
+ * off. Hidden while the featured card is on screen, so it never competes with
+ * the real CTA, and hidden entirely on desktop where the page is short enough
+ * to scroll back. Plain JS — this does not earn an island.
+ */
+---
+
+<div class="sticky-cta" data-sticky-cta hidden data-cta-section="start-sticky">
+  <div class="sticky-cta__label">
+    <span class="sticky-cta__name">{STICKY_CTA.label}</span>
+    {/* A waitlist campaign has no price — the name carries the bar alone. */}
+    {STICKY_CTA.price && <span class="sticky-cta__price">{STICKY_CTA.price}</span>}
+  </div>
+  <a
+    class="sticky-cta__button"
+    href={STICKY_CTA.href}
+    target={STICKY_CTA.external ? '_blank' : undefined}
+    rel={STICKY_CTA.external ? 'noopener noreferrer' : undefined}
+    data-cta={STICKY_CTA.dataCta}
+  >
+    {STICKY_CTA.cta}
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const featured = document.getElementById('featured');
+
+  if (bar && featured) {
+    // Desktop never shows the bar — there the page is short enough to scroll back.
+    const isMobile = window.matchMedia('(max-width: 47.999rem)');
+
+    /**
+     * The bar exists to reach the offer once it has scrolled away, so it stays
+     * hidden while the offer is on screen. Measured directly rather than read
+     * from an IntersectionObserver entry, so the state is correct on first
+     * paint instead of waiting for an initial callback.
+     */
+    const update = () => {
+      const { top, bottom } = featured.getBoundingClientRect();
+      const onScreen = bottom > 80 && top < window.innerHeight;
+      bar.hidden = onScreen || !isMobile.matches;
+    };
+
+    let ticking = false;
+    const schedule = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        update();
+      });
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    isMobile.addEventListener('change', update);
+  }
+</script>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--ma-z-nav);
+    display: flex;
+    gap: var(--ma-space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ma-space-3) var(--ma-page-gutter);
+    padding-block-end: calc(
+      var(--ma-space-3) + var(--ma-bottom-inset, 0px) + env(safe-area-inset-bottom, 0px)
+    );
+    border-block-start: 1px solid var(--ma-border);
+    background: var(--ma-surface-solid);
+    box-shadow: var(--ma-shadow-lg);
+  }
+
+  .sticky-cta[hidden] {
+    display: none;
+  }
+
+  .sticky-cta__label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .sticky-cta__name {
+    overflow: hidden;
+    color: var(--ma-text-muted);
+    font-size: var(--ma-text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sticky-cta__price {
+    font-family: var(--ma-font-display);
+    font-size: var(--ma-text-xl);
+    line-height: 1;
+  }
+
+  .sticky-cta__button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--ma-target-min);
+    padding: 12px 22px;
+    border: 1px solid var(--ma-action-emotional);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-action-emotional);
+    color: var(--ma-text-on-accent);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .sticky-cta__button:hover,
+  .sticky-cta__button:focus-visible {
+    background: var(--ma-action-emotional-hover);
+    border-color: var(--ma-action-emotional-hover);
+  }
+
+  @media (min-width: 48rem) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+</style>

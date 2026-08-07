@@ -1,0 +1,9 @@
+---
+import ProductPage from '../shared/ProductPage.astro';
+import { CARDS } from '../catalog';
+import { PRODUCT } from './content';
+
+/** /products/creator-growth-stack — checkout page for the bundle. */
+---
+
+<ProductPage product={PRODUCT} others={[CARDS.shortFormSystem, CARDS.socialMediaBlueprint]} />

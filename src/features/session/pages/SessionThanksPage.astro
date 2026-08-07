@@ -1,0 +1,431 @@
+---
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import Container from '@/components/ui/Container.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { INTAKE, NO_SESSION, PAGE, THANKS } from '../lib/content';
+
+/**
+ * Post-purchase page for the Private Strategy Session.
+ *
+ * Stripe redirects here with `?session_id={id}`. Nothing here is gated on that
+ * id — there is no file to protect — but it is still scrubbed from the URL
+ * before analytics can capture a pageview carrying it, and it gates the
+ * Purchase event so a shared link can't inflate conversions.
+ *
+ * The intake posts to the existing `/api/apply` endpoint rather than a new
+ * one: same validation, same Resend delivery, same inbox.
+ */
+const purchaseMeta = JSON.stringify(THANKS.purchase);
+---
+
+<BaseLayout title={PAGE.title} description={PAGE.description} noindex>
+  <!-- Runs during parsing, before any deferred module (PostHog included):
+       pocket the session id, then scrub it from the address bar. -->
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var sessionId = params.get('session_id');
+      if (!sessionId) return;
+      try {
+        sessionStorage.setItem('ma:session-purchase', sessionId);
+      } catch (_) {
+        window.__maSessionPurchase = sessionId;
+      }
+      params.delete('session_id');
+      var query = params.toString();
+      history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+    })();
+  </script>
+
+  <SiteHeader />
+
+  <main id="main-content" data-cta-section="session-thanks">
+    <div class="thanks">
+      <Container>
+        <article class="thanks__card" data-purchase={purchaseMeta}>
+          <!-- Arrived without a checkout session. -->
+          <div class="thanks__state" data-state="missing" hidden>
+            <p class="ma-kicker">Nothing to confirm yet</p>
+            <h1>{NO_SESSION.heading}</h1>
+            <p class="thanks__lede">{NO_SESSION.body}</p>
+            <a class="thanks__back" href={NO_SESSION.cta.href} data-cta="session-thanks-back">
+              {NO_SESSION.cta.label}
+              <i aria-hidden="true">→</i>
+            </a>
+          </div>
+
+          <div class="thanks__state" data-state="ready" hidden>
+            <p class="ma-kicker">{THANKS.kicker}</p>
+            <h1>{THANKS.heading}</h1>
+            <p class="thanks__lede">{THANKS.lede}</p>
+
+            <form class="intake" data-intake novalidate>
+              <h2>{INTAKE.heading}</h2>
+
+              <div class="intake__field">
+                <label for="intake-name">{INTAKE.fields.name.label}</label>
+                <input
+                  class="ma-input"
+                  id="intake-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength={INTAKE.fields.name.maxLength}
+                  placeholder={INTAKE.fields.name.placeholder}
+                  required
+                />
+              </div>
+
+              <div class="intake__field">
+                <label for="intake-email">{INTAKE.fields.email.label}</label>
+                <p class="intake__hint" id="intake-email-hint">{INTAKE.fields.email.hint}</p>
+                <input
+                  class="ma-input"
+                  id="intake-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  maxlength={INTAKE.fields.email.maxLength}
+                  placeholder={INTAKE.fields.email.placeholder}
+                  aria-describedby="intake-email-hint"
+                  required
+                />
+              </div>
+
+              <fieldset class="intake__field intake__field--stages">
+                <legend>{INTAKE.fields.stage.label}</legend>
+                <div class="intake__stages">
+                  {INTAKE.stages.map((stage, i) => (
+                    <label class="intake__stage">
+                      <input type="radio" name="stage" value={stage.id} checked={i === 0} />
+                      <span>{stage.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div class="intake__field">
+                <label for="intake-message">{INTAKE.fields.message.label}</label>
+                <p class="intake__hint" id="intake-message-hint">{INTAKE.fields.message.hint}</p>
+                <textarea
+                  class="ma-input"
+                  id="intake-message"
+                  name="message"
+                  rows="5"
+                  maxlength={INTAKE.fields.message.maxLength}
+                  aria-describedby="intake-message-hint"
+                  required></textarea>
+              </div>
+
+              <div class="intake__field">
+                <label for="intake-link">{INTAKE.fields.link.label}</label>
+                <p class="intake__hint" id="intake-link-hint">{INTAKE.fields.link.hint}</p>
+                <input
+                  class="ma-input"
+                  id="intake-link"
+                  name="link"
+                  type="url"
+                  maxlength={INTAKE.fields.link.maxLength}
+                  placeholder={INTAKE.fields.link.placeholder}
+                  aria-describedby="intake-link-hint"
+                />
+              </div>
+
+              <button
+                class="ma-button ma-button--emotional"
+                type="submit"
+                data-submit
+                data-idle={INTAKE.submit.idle}
+                data-sending={INTAKE.submit.sending}
+              >
+                {INTAKE.submit.idle}
+              </button>
+
+              <p class="intake__error" data-error role="alert" hidden>{INTAKE.error}</p>
+            </form>
+
+            <div class="intake__done" data-done hidden>
+              <h2>{INTAKE.success.heading}</h2>
+              <p>{INTAKE.success.body}</p>
+            </div>
+          </div>
+        </article>
+      </Container>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  import { EVENTS, META_EVENTS } from '@/lib/analytics/events';
+  import { META_EVENT_NAME } from '@/lib/analytics/meta-pixel';
+  import { trackEvent } from '@/lib/analytics/posthog';
+
+  declare global {
+    interface Window {
+      __maSessionPurchase?: string;
+    }
+  }
+
+  const card = document.querySelector<HTMLElement>('.thanks__card');
+
+  let sessionId: string | null = null;
+  try {
+    sessionId = sessionStorage.getItem('ma:session-purchase');
+  } catch {
+    sessionId = null;
+  }
+  sessionId ??=
+    window.__maSessionPurchase ?? new URLSearchParams(window.location.search).get('session_id');
+
+  const show = (state: string) => {
+    document.querySelectorAll<HTMLElement>('.thanks__state').forEach(el => {
+      el.hidden = el.dataset.state !== state;
+    });
+  };
+
+  show(sessionId ? 'ready' : 'missing');
+
+  if (sessionId && card) {
+    // One Purchase per session id, however often the page is refreshed. The
+    // eventID is the session id so a future server-side CAPI Purchase dedupes.
+    const firedKey = `ma:purchase-fired:${sessionId}`;
+    let alreadyFired = false;
+    try {
+      alreadyFired = Boolean(sessionStorage.getItem(firedKey));
+      if (!alreadyFired) sessionStorage.setItem(firedKey, '1');
+    } catch {
+      alreadyFired = false;
+    }
+
+    if (!alreadyFired) {
+      const meta = JSON.parse(card.dataset.purchase ?? '{}') as {
+        slug?: string;
+        value?: number;
+        currency?: string;
+      };
+      void trackEvent(EVENTS.PURCHASE_COMPLETED, {
+        product: meta.slug ?? '',
+        value: meta.value ?? 0,
+        currency: meta.currency ?? 'USD',
+      });
+      window.dispatchEvent(
+        new CustomEvent(META_EVENT_NAME, {
+          detail: {
+            name: META_EVENTS.PURCHASE,
+            eventId: sessionId,
+            parameters: {
+              value: meta.value ?? 0,
+              currency: meta.currency ?? 'USD',
+              content_name: meta.slug ?? '',
+            },
+          },
+        }),
+      );
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-intake]');
+  const submit = document.querySelector<HTMLButtonElement>('[data-submit]');
+  const errorEl = document.querySelector<HTMLElement>('[data-error]');
+  const done = document.querySelector<HTMLElement>('[data-done]');
+
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!submit || !errorEl || !done) return;
+
+    // Let the browser surface the first invalid field rather than posting a
+    // payload the API will only reject.
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    errorEl.hidden = true;
+    submit.disabled = true;
+    submit.textContent = submit.dataset.sending ?? 'Sending…';
+
+    const data = new FormData(form);
+    try {
+      const response = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          intent: 'call',
+          intentSlug: 'strategy-session',
+          stage: data.get('stage'),
+          name: data.get('name'),
+          email: data.get('email'),
+          message: data.get('message'),
+          link: data.get('link') || undefined,
+          pageUrl: window.location.href,
+          referrer: document.referrer,
+        }),
+      });
+
+      const body = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!response.ok || !body?.ok) throw new Error('delivery_failed');
+
+      form.hidden = true;
+      done.hidden = false;
+      void trackEvent(EVENTS.APPLY_SUBMITTED, { intent: 'call', source: 'strategy-session' });
+    } catch {
+      errorEl.hidden = false;
+      submit.disabled = false;
+      submit.textContent = submit.dataset.idle ?? 'Send this to Mustafa';
+    }
+  });
+</script>
+
+<style>
+  .thanks {
+    padding-block: clamp(var(--ma-space-10), 6vw, var(--ma-space-16));
+  }
+
+  .thanks__card {
+    max-width: 38rem;
+    margin-inline: auto;
+    padding: clamp(var(--ma-space-6), 4vw, var(--ma-space-10));
+    border: 1px solid var(--ma-border-strong);
+    border-radius: var(--ma-radius-lg);
+    background: var(--ma-surface-raised);
+  }
+
+  .thanks__card h1 {
+    margin: var(--ma-space-3) 0 var(--ma-space-4);
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    letter-spacing: var(--ma-tracking-tight);
+    line-height: var(--ma-line-tight);
+  }
+
+  .thanks__lede {
+    margin: 0;
+    color: var(--ma-text-muted);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .thanks__back {
+    display: inline-flex;
+    gap: var(--ma-space-2);
+    align-items: center;
+    min-height: var(--ma-target-min);
+    margin-block-start: var(--ma-space-5);
+    color: var(--ma-text);
+    font-weight: var(--ma-weight-semibold);
+    text-decoration: none;
+  }
+
+  .thanks__back i {
+    font-style: normal;
+  }
+
+  .intake {
+    margin-block-start: var(--ma-space-8);
+    padding-block-start: var(--ma-space-7);
+    border-block-start: 1px solid var(--ma-border);
+  }
+
+  .intake h2,
+  .intake__done h2 {
+    margin: 0 0 var(--ma-space-5);
+    font-family: var(--ma-font-editorial);
+    font-size: var(--ma-text-xl);
+    font-weight: var(--ma-weight-regular);
+    letter-spacing: var(--ma-tracking-tight);
+  }
+
+  .intake__field {
+    margin-block-end: var(--ma-space-5);
+    padding: 0;
+    border: 0;
+  }
+
+  /* Direct children only — the radio labels inside .intake__stages style
+     themselves, and this rule would otherwise override their layout. */
+  .intake__field > label,
+  .intake__field > legend {
+    display: block;
+    margin-block-end: var(--ma-space-2);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-semibold);
+  }
+
+  .intake__hint {
+    margin: 0 0 var(--ma-space-2);
+    color: var(--ma-text-meta);
+    font-size: var(--ma-text-xs);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  /* 16px minimum defeats the iOS focus zoom. */
+  .intake :global(.ma-input) {
+    width: 100%;
+    font-size: max(16px, var(--ma-text-md));
+  }
+
+  .intake textarea {
+    resize: vertical;
+  }
+
+  .intake__stages {
+    display: grid;
+    gap: var(--ma-space-2);
+  }
+
+  .intake__stage {
+    display: flex;
+    gap: var(--ma-space-3);
+    align-items: center;
+    min-height: var(--ma-target-min);
+    padding: var(--ma-space-3) var(--ma-space-4);
+    border: 1px solid var(--ma-border);
+    border-radius: var(--ma-radius-md);
+    background: var(--ma-surface-subtle);
+    font-size: var(--ma-text-sm);
+    font-weight: var(--ma-weight-regular);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .intake__stage:has(input:checked) {
+    border-color: var(--ma-border-strong);
+    background: var(--ma-surface-raised);
+  }
+
+  .intake__stage:has(input:focus-visible) {
+    outline: var(--ma-focus-ring);
+    outline-offset: var(--ma-focus-offset);
+  }
+
+  .intake button[type='submit'] {
+    width: 100%;
+  }
+
+  .intake__error {
+    margin: var(--ma-space-4) 0 0;
+    color: var(--ma-emotion-strong);
+    font-size: var(--ma-text-sm);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  .intake__done {
+    margin-block-start: var(--ma-space-8);
+    padding-block-start: var(--ma-space-7);
+    border-block-start: 1px solid var(--ma-border);
+  }
+
+  .intake__done p {
+    margin: 0;
+    color: var(--ma-text-muted);
+    line-height: var(--ma-line-relaxed);
+  }
+
+  @media (min-width: 40rem) {
+    .intake button[type='submit'] {
+      width: auto;
+    }
+  }
+</style>
